@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useFlightStore } from '~/stores/flight'
+import { useFlightStore, TAX_RATE } from '~/stores/flight'
 
 const store = useFlightStore()
 
@@ -50,7 +50,6 @@ const showTo = ref(false)
 const showDates = ref(false)
 const showPassengers = ref(false)
 
-// Filter state
 const openFilter = ref<string | null>(null)
 const filterMaxPrice = ref<number | null>(null)
 const filterStops = ref<string>('Any')
@@ -60,7 +59,7 @@ const filterSeat = ref<string>('Economy')
 const showMore = ref(false)
 
 const priceOptions = [300, 500, 600, 750, 900]
-const stopsOptions = ['Any', 'Nonstop', '1 stop']
+const stopsOptions = ['Any', 'Nonstop', '1 stop', '2 stops']
 const timeOptions = ['Any', 'Morning', 'Afternoon', 'Evening']
 const seatOptions = ['Economy', 'Premium', 'Business', 'First']
 
@@ -200,7 +199,6 @@ const passengerLabel = computed(() => {
   return parts.join(', ')
 })
 
-// Filter logic
 const filteredFlights = computed(() => {
   let list = [...store.flights]
 
@@ -215,7 +213,7 @@ const filteredFlights = computed(() => {
   if (filterTime.value !== 'Any') {
     const hour = (f: any) => {
       const t = f.time.split(' - ')[0].trim()
-      const match = t.match(/(\d+):(\d+)(AM|PM)/i)
+      const match = t.match(/(\d+):(\d+)\s*(AM|PM)/i)
       if (!match) return 12
       let h = parseInt(match[1])
       const ampm = match[3].toUpperCase()
@@ -251,20 +249,35 @@ const displayFlights = computed(() => {
   return returningFlights.value
 })
 
+const brokenLogos = ref<string[]>([])
+const hasLogo = (f: { logoSrc?: string }) => !!f.logoSrc && !brokenLogos.value.includes(f.logoSrc)
+function onLogoError(f: { logoSrc?: string }) {
+  if (f.logoSrc) brokenLogos.value.push(f.logoSrc)
+}
+
+const showAllFlights = ref(false)
+function toggleShowAll() {
+  if (!showAllFlights.value) resetFilters()
+  showAllFlights.value = !showAllFlights.value
+}
+
 function chooseFlight(f: any) {
   if (step.value === 'departing') {
+    store.selectFlight(f.id)
+    store.selectReturnFlight(null)
     savedDeparting.value = f
     step.value = 'returning'
     selectedReturningId.value = null
     savedReturning.value = null
   } else {
     selectedReturningId.value = f.id
+    store.selectReturnFlight(f.id)
     savedReturning.value = f
   }
 }
 
 function goPassengerInfo() {
-  navigateTo('/')
+  navigateTo('/passengers')
 }
 
 const activeFlight = computed(() => store.selectedFlight)
@@ -325,17 +338,15 @@ function onSearch() {
   savedDeparting.value = null
   savedReturning.value = null
   selectedReturningId.value = null
+  store.selectReturnFlight(null)
 }
 
-function resetSearch() {
-  store.setFrom('')
-  store.setTo('')
-  store.setDates('', '')
-  store.setTripType(true)
-  store.setPassengers(1, 0)
-  resetFilters()
-  navigateTo('/')
-}
+const paxCount = computed(() => store.searchParams.adults + store.searchParams.minors)
+const summarySubtotal = computed(
+  () => ((savedDeparting.value?.price ?? 0) + (savedReturning.value?.price ?? 0)) * paxCount.value,
+)
+const summaryTaxes = computed(() => Math.round(summarySubtotal.value * TAX_RATE))
+const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
 </script>
 
 <template>
@@ -425,9 +436,7 @@ function resetSearch() {
         <button type="submit" class="cs-btn">Search</button>
       </form>
 
-      <!-- Filter chips dengan dropdown -->
       <div class="filter-chips">
-        <!-- Max price -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: isFilterActive('Max price') }" @click="toggleFilterDropdown('Max price')">
             {{ filterLabel('Max price') }}
@@ -438,7 +447,6 @@ function resetSearch() {
           </ul>
         </div>
 
-        <!-- Stops -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: isFilterActive('Stops') }" @click="toggleFilterDropdown('Stops')">
             {{ filterLabel('Stops') }}
@@ -448,7 +456,6 @@ function resetSearch() {
           </ul>
         </div>
 
-        <!-- Times -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: isFilterActive('Times') }" @click="toggleFilterDropdown('Times')">
             {{ filterLabel('Times') }}
@@ -458,7 +465,6 @@ function resetSearch() {
           </ul>
         </div>
 
-        <!-- Airlines -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: isFilterActive('Airlines') }" @click="toggleFilterDropdown('Airlines')">
             {{ filterLabel('Airlines') }}
@@ -468,7 +474,6 @@ function resetSearch() {
           </ul>
         </div>
 
-        <!-- Seat class -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: isFilterActive('Seat class') }" @click="toggleFilterDropdown('Seat class')">
             {{ filterLabel('Seat class') }}
@@ -478,7 +483,6 @@ function resetSearch() {
           </ul>
         </div>
 
-        <!-- More -->
         <div class="chip-wrap">
           <button class="chip" :class="{ active: showMore }" @click="showMore = !showMore">
             More
@@ -493,8 +497,6 @@ function resetSearch() {
             <button class="reset-btn" @click="resetFilters">Reset all filters</button>
           </div>
         </div>
-
-        <button class="chip chip--back" @click="resetSearch">← Back to home</button>
       </div>
     </div>
 
@@ -504,31 +506,37 @@ function resetSearch() {
           Choose your <span>{{ step === 'departing' ? 'departing' : 'returning' }}</span> flight
         </h2>
 
-        <div
-          v-for="(f, idx) in displayFlights"
-          :key="f.id"
-          class="flight-card"
-          :class="{
-            selected: step === 'departing'
-              ? (savedDeparting?.id === f.id || (!savedDeparting && idx === 0))
-              : selectedReturningId === f.id,
-          }"
-          @click="chooseFlight(f)"
-        >
-          <div class="flight-card__logo">{{ f.logo }}</div>
-          <div class="flight-card__info">
-            <strong>{{ f.duration }}</strong>
-            <span class="flight-card__time">{{ f.airline }}</span>
-            <span v-if="idx === 0 && step === 'departing'" class="flight-card__value">value</span>
-          </div>
-          <div class="flight-card__timecol">{{ f.time }}</div>
-          <div class="flight-card__duration">
-            <span>{{ f.stops }}</span>
-            <span class="flight-card__stops">{{ f.stopDetail }}</span>
-          </div>
-          <div class="flight-card__price">
-            <strong>{{ formatPrice(f.price) }}</strong>
-            <span>round trip</span>
+        <div class="flight-table" :class="{ 'flight-table--all': showAllFlights }">
+          <div
+            v-for="(f, idx) in displayFlights"
+            :key="f.id"
+            class="flight-card"
+            :class="{
+              selected: step === 'departing'
+                ? (savedDeparting?.id === f.id || (!savedDeparting && idx === 0))
+                : selectedReturningId === f.id,
+            }"
+            @click="chooseFlight(f)"
+          >
+            <div class="flight-card__logo">
+              <img v-if="hasLogo(f)" :src="f.logoSrc" :alt="f.airline" @error="onLogoError(f)" />
+              <span v-else class="flight-card__emoji">{{ f.logo }}</span>
+            </div>
+            <div class="flight-card__info">
+              <span class="fc-main">{{ f.duration }}</span>
+              <span class="fc-sub">{{ f.airline }}</span>
+            </div>
+            <div class="flight-card__timecol">
+              <span class="fc-main">{{ f.time }}</span>
+            </div>
+            <div class="flight-card__duration">
+              <span class="fc-main">{{ f.stops }}</span>
+              <span v-if="f.stopDetail" class="fc-sub">{{ f.stopDetail }}</span>
+            </div>
+            <div class="flight-card__price">
+              <span class="fc-main">{{ formatPrice(f.price) }}</span>
+              <span class="fc-sub">round trip</span>
+            </div>
           </div>
         </div>
 
@@ -537,7 +545,7 @@ function resetSearch() {
         </div>
 
         <div class="show-all">
-          <button class="show-all__btn" @click="resetFilters">Show all flights</button>
+          <button class="show-all__btn" @click="toggleShowAll">{{ showAllFlights ? 'Show fewer flights' : 'Show all flights' }}</button>
         </div>
       </div>
 
@@ -596,7 +604,10 @@ function resetSearch() {
       <aside v-else class="sidebar sidebar--summary">
         <div v-if="savedDeparting" class="summary-card">
           <div class="summary-card__top">
-            <div class="flight-card__logo">{{ savedDeparting.logo }}</div>
+            <div class="flight-card__logo">
+              <img v-if="hasLogo(savedDeparting)" :src="savedDeparting.logoSrc" :alt="savedDeparting.airline" @error="onLogoError(savedDeparting)" />
+              <span v-else class="flight-card__emoji">{{ savedDeparting.logo }}</span>
+            </div>
             <div>
               <strong>{{ savedDeparting.airline }}</strong>
               <p>FIG4312</p>
@@ -611,7 +622,10 @@ function resetSearch() {
 
         <div v-if="savedReturning" class="summary-card">
           <div class="summary-card__top">
-            <div class="flight-card__logo">{{ savedReturning.logo }}</div>
+            <div class="flight-card__logo">
+              <img v-if="hasLogo(savedReturning)" :src="savedReturning.logoSrc" :alt="savedReturning.airline" @error="onLogoError(savedReturning)" />
+              <span v-else class="flight-card__emoji">{{ savedReturning.logo }}</span>
+            </div>
             <div>
               <strong>{{ savedReturning.airline }}</strong>
               <p>FIG4312</p>
@@ -627,15 +641,15 @@ function resetSearch() {
         <div class="summary-price">
           <div class="summary-price__row">
             <span>Subtotal</span>
-            <strong>$503</strong>
+            <strong>${{ summarySubtotal.toLocaleString('en-US') }}</strong>
           </div>
           <div class="summary-price__row">
             <span>Taxes and Fees</span>
-            <strong>$121</strong>
+            <strong>${{ summaryTaxes.toLocaleString('en-US') }}</strong>
           </div>
           <div class="summary-price__row summary-price__row--total">
             <span>Total</span>
-            <strong>$624</strong>
+            <strong>${{ summaryTotal.toLocaleString('en-US') }}</strong>
           </div>
         </div>
 
@@ -645,7 +659,6 @@ function resetSearch() {
       </aside>
     </div>
 
-    <!-- Route map diperjelas -->
     <div class="route-map">
       <div class="route-map__box">
         <svg viewBox="0 0 1000 300" class="route-map__svg" preserveAspectRatio="xMidYMid slice">
@@ -837,7 +850,6 @@ function resetSearch() {
 .chip { background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 6px 14px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
 .chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
 .chip.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
-.chip--back { margin-left: auto; border-color: var(--color-primary); color: var(--color-primary); }
 
 .filter-menu {
   position: absolute;
@@ -890,28 +902,55 @@ function resetSearch() {
 .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
 .section-title span { color: var(--color-primary); }
 
+.flight-table {
+  max-height: 486px;
+  overflow-y: auto;
+  border: 1px solid #e6e7f8;
+  border-radius: 10px;
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #cfd2ea transparent;
+}
+.flight-table--all { max-height: none; }
+.flight-table::-webkit-scrollbar { width: 6px; }
+.flight-table::-webkit-scrollbar-thumb { background: #cfd2ea; border-radius: 6px; }
+
 .flight-card {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 1fr) 96px;
   align-items: center;
-  gap: 1rem;
-  padding: 12px 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  margin-bottom: 8px;
+  min-height: 72px;
+  padding: 10px 16px 10px 18px;
+  border-bottom: 1px solid #eceef8;
   font-size: 0.8rem;
   cursor: pointer;
+  transition: background 0.15s;
 }
-.flight-card:hover { border-color: var(--color-primary); }
-.flight-card.selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(96, 93, 236, 0.2); }
-.flight-card__logo { font-size: 1.25rem; }
-.flight-card__info { display: flex; flex-direction: column; flex: 1; }
-.flight-card__time { color: var(--color-muted); font-size: 0.7rem; }
-.flight-card__value { color: var(--color-muted); font-size: 0.65rem; }
-.flight-card__timecol { flex: 1; font-size: 0.75rem; }
-.flight-card__duration { display: flex; flex-direction: column; text-align: center; flex: 1; }
-.flight-card__stops { color: var(--color-muted); font-size: 0.7rem; }
-.flight-card__price { display: flex; flex-direction: column; align-items: flex-end; }
-.flight-card__price span { color: var(--color-muted); font-size: 0.65rem; }
+.flight-card:last-child { border-bottom: none; }
+.flight-card:hover { background: #f8f8ff; }
+.flight-card.selected,
+.flight-card.selected:hover { background: #f1f0ff; }
+.flight-card.selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-primary);
+}
+.flight-card__logo { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.flight-card__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.flight-card__emoji { font-size: 1.25rem; }
+.flight-card__info,
+.flight-card__duration,
+.flight-card__price,
+.flight-card__timecol { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fc-main { font-size: 0.8rem; color: var(--color-text); white-space: nowrap; }
+.fc-sub { font-size: 0.75rem; color: #7c8db0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flight-card__duration,
+.flight-card__price { align-items: flex-end; text-align: right; }
 
 .empty {
   padding: 24px;
@@ -962,7 +1001,6 @@ function resetSearch() {
 .summary-btn { padding: 10px 16px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 .summary-btn--primary { background: var(--color-primary); border: none; color: #fff; }
 
-/* Route map diperjelas */
 .route-map { padding: 0 5% 2rem; }
 .route-map__box { border-radius: 16px; overflow: hidden; background: #eef0ff; border: 1px solid #d9dcff; box-shadow: 0 6px 24px rgba(96, 93, 236, 0.12); }
 .route-map__svg { width: 100%; height: 300px; display: block; }

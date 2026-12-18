@@ -11,6 +11,14 @@ export interface SearchParams {
   roundTrip: boolean
 }
 
+export interface PassengerData {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  seatNumber: string
+}
+
 export interface Flight {
   id: number
   airline: string
@@ -25,6 +33,7 @@ export interface Flight {
   rating: 'Buy soon' | 'Good' | 'Wait'
   ratingText: string
   avgPrice: number
+  logoSrc: string // gambar logo maskapai ('' kalau belum ada), tambahan untuk halaman payment
 }
 
 interface Hotel {
@@ -46,9 +55,24 @@ type DestinationEntry = {
   alsoSearched: Destination[]
 }
 
-function makeFlight(base: Omit<Flight, 'priceGrid' | 'priceHistory' | 'rating' | 'ratingText' | 'avgPrice'>): Flight {
+// Logo maskapai: simpan file di public/images/airlines/
+export const AIRLINE_LOGOS: Record<string, string> = {
+  'Hawaiian Airlines': '/images/airlines/hawaiian.png',
+  'Japan Airlines': '/images/airlines/japan-airlines.png',
+  'Delta': '/images/airlines/delta.png',
+  'United Airlines': '/images/airlines/united.png',
+  'Qantas': '/images/airlines/qantas.png',
+  'EVA Air': '/images/airlines/eva-air.png',
+  'Korean Air': '/images/airlines/korean-air.png',
+  'Air France': '/images/airlines/air-france.png',
+  'Air China': '/images/airlines/air-china.png',
+  'Emirates': '/images/airlines/emirates.png',
+}
+
+function makeFlight(base: Omit<Flight, 'priceGrid' | 'priceHistory' | 'rating' | 'ratingText' | 'avgPrice' | 'logoSrc'>): Flight {
   return {
     ...base,
+    logoSrc: AIRLINE_LOGOS[base.airline] ?? '',
     priceGrid: [
       [312, 512, 512, 512, 512],
       [312, 512, 512, 512, 512],
@@ -72,6 +96,15 @@ const DEFAULT_DATA: DestinationEntry = {
     makeFlight({ id: 4, airline: 'Delta', logo: '🔺', duration: '18h 52m', time: '9:47 AM - 4:15 PM', stops: '1 stop', stopDetail: '4h 05m in ICN', price: 756 }),
     makeFlight({ id: 5, airline: 'Hawaiian Airlines', logo: '🌺', duration: '16h 05m', time: '11:15 AM - 7:45 PM', stops: 'Nonstop', stopDetail: '', price: 837 }),
     makeFlight({ id: 6, airline: 'Japan Airlines', logo: '🔴', duration: '15h 45m', time: '10:55 AM - 8:15 PM', stops: 'Nonstop', stopDetail: '', price: 839 }),
+    makeFlight({ id: 7, airline: 'Delta', logo: '🔺', duration: '18h 20m', time: '1:00 PM - 9:15 PM', stops: '1 stop', stopDetail: '4h 45m in ICN', price: 886 }),
+    makeFlight({ id: 8, airline: 'EVA Air', logo: '✈️', duration: '18h 55m', time: '2:15 PM - 11:15 PM', stops: '1 stop', stopDetail: '2h 45m in HNL', price: 913 }),
+    makeFlight({ id: 9, airline: 'Korean Air', logo: '✈️', duration: '22h 37m', time: '6:45 PM - 7:15 PM', stops: '2 stops', stopDetail: '2h 45m in PVG...', price: 989 }),
+    makeFlight({ id: 10, airline: 'Japan Airlines', logo: '🔴', duration: '20h 23m', time: '7:00 AM - 4:15 PM', stops: '2 stops', stopDetail: '2h 45m in HKG...', price: 1024 }),
+    makeFlight({ id: 11, airline: 'Japan Airlines', logo: '🔴', duration: '16h 45m', time: '7:00 AM - 4:15 PM', stops: 'Nonstop', stopDetail: '', price: 1079 }),
+    makeFlight({ id: 12, airline: 'EVA Air', logo: '✈️', duration: '16h 10m', time: '7:00 AM - 4:15 PM', stops: 'Nonstop', stopDetail: '', price: 1114 }),
+    makeFlight({ id: 13, airline: 'Korean Air', logo: '✈️', duration: '14h 37m', time: '7:20 AM - 1:15 PM', stops: 'Nonstop', stopDetail: '', price: 1347 }),
+    makeFlight({ id: 14, airline: 'Air France', logo: '✈️', duration: '19h 45m', time: '9:00 AM - 1:15 PM', stops: '1 stop', stopDetail: '5h 45m in HNL', price: 1392 }),
+    makeFlight({ id: 15, airline: 'Emirates', logo: '✈️', duration: '16h 55m', time: '7:10 AM - 4:35 PM', stops: '1 stop', stopDetail: '2h 45m in HKG', price: 1403 }),
   ],
   hotels: [
     {
@@ -141,6 +174,53 @@ const DESTINATION_DATA: Record<string, DestinationEntry> = {
   },
 }
 
+export const AIRPORT_NAMES: Record<string, string> = {
+  SFO: 'California, US',
+  LAX: 'Los Angeles, US',
+  JFK: 'New York, US',
+  ATL: 'Atlanta, US',
+  ORD: 'Chicago, US',
+  MIA: 'Miami, US',
+  SEA: 'Seattle, US',
+  DEN: 'Denver, US',
+  BOS: 'Boston, US',
+  DFW: 'Dallas, US',
+  STL: 'St. Louis, US',
+  MSP: 'Minneapolis, US',
+  NRT: 'Tokyo, Japan',
+  HND: 'Tokyo, Japan',
+  ICN: 'Seoul, South Korea',
+  PEK: 'Beijing, China',
+  PVG: 'Shanghai, China',
+  HKG: 'Hong Kong',
+  SIN: 'Singapore',
+  KUL: 'Kuala Lumpur, Malaysia',
+  BKK: 'Bangkok, Thailand',
+  CGK: 'Jakarta, Indonesia',
+  DPS: 'Bali, Indonesia',
+  SUB: 'Surabaya, Indonesia',
+  KNO: 'Medan, Indonesia',
+  YIA: 'Yogyakarta, Indonesia',
+  UPG: 'Makassar, Indonesia',
+  SYD: 'Sydney, Australia',
+  MEL: 'Melbourne, Australia',
+  DXB: 'Dubai, UAE',
+  DOH: 'Doha, Qatar',
+  LHR: 'London, UK',
+  CDG: 'Paris, France',
+  AMS: 'Amsterdam, Netherlands',
+  FRA: 'Frankfurt, Germany',
+  IST: 'Istanbul, Turkey',
+  DEL: 'Delhi, India',
+  MNL: 'Manila, Philippines',
+}
+
+export type Leg = 'depart' | 'arrive'
+
+export const SEAT_UPGRADE_PRICE = 199 // kursi Business (baris 1-5) untuk tiket Economy
+export const TAX_RATE = 0.1
+export const BUSINESS_LAST_ROW = 5
+
 export const useFlightStore = defineStore('flight', () => {
   const searchParams = ref<SearchParams>({
     from: '',
@@ -152,7 +232,19 @@ export const useFlightStore = defineStore('flight', () => {
     roundTrip: true,
   })
 
+  const passenger = ref<PassengerData>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    seatNumber: '',
+  })
+
+  // Kursi per penerbangan (berangkat / pulang)
+  const seats = ref<Record<Leg, string>>({ depart: '', arrive: '' })
+
   const selectedFlightId = ref<number | null>(1)
+  const selectedReturnFlightId = ref<number | null>(null)
   const loading = ref(false)
 
   const currentData = computed<DestinationEntry>(() => {
@@ -168,6 +260,11 @@ export const useFlightStore = defineStore('flight', () => {
     return flights.value.find(f => f.id === selectedFlightId.value) ?? flights.value[0] ?? null
   })
 
+  const selectedReturnFlight = computed<Flight | null>(() => {
+    if (!selectedReturnFlightId.value) return null
+    return flights.value.find(f => f.id === selectedReturnFlightId.value) ?? null
+  })
+
   function setFrom(val: string) {
     searchParams.value.from = val
   }
@@ -175,6 +272,7 @@ export const useFlightStore = defineStore('flight', () => {
   function setTo(val: string) {
     searchParams.value.to = val
     selectedFlightId.value = flights.value[0]?.id ?? null
+    selectedReturnFlightId.value = null
   }
 
   function setDates(depart: string, ret: string) {
@@ -202,6 +300,23 @@ export const useFlightStore = defineStore('flight', () => {
     selectedFlightId.value = id
   }
 
+  function selectReturnFlight(id: number | null) {
+    selectedReturnFlightId.value = id
+  }
+
+  function setPassenger(data: Partial<PassengerData>) {
+    passenger.value = { ...passenger.value, ...data }
+  }
+
+  function setSeatNumber(seat: string) {
+    passenger.value.seatNumber = seat
+  }
+
+  function setLegSeat(leg: Leg, seat: string) {
+    seats.value[leg] = seat
+    if (leg === 'depart') passenger.value.seatNumber = seat
+  }
+
   async function searchFlights() {
     loading.value = true
     loading.value = false
@@ -209,12 +324,16 @@ export const useFlightStore = defineStore('flight', () => {
 
   return {
     searchParams,
+    passenger,
+    seats,
     flights,
     hotels,
     alsoSearched,
     loading,
     selectedFlightId,
     selectedFlight,
+    selectedReturnFlightId,
+    selectedReturnFlight,
     setFrom,
     setTo,
     setDates,
@@ -225,6 +344,10 @@ export const useFlightStore = defineStore('flight', () => {
     incMinors,
     decMinors,
     selectFlight,
+    selectReturnFlight,
+    setPassenger,
+    setSeatNumber,
+    setLegSeat,
     searchFlights,
   }
 })

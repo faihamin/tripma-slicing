@@ -1,182 +1,164 @@
+<script setup lang="ts">
+const about = ['About Tripma', 'How it works', 'Careers', 'Press', 'Blog', 'Forum']
+const partners = [
+  'Partnership programs', 'Affiliate program', 'Connectivity partners',
+  'Promotions and events', 'Integrations', 'Community', 'Loyalty program'
+]
+const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of service', 'Trust and safety', 'Accessibility']
+</script>
+
 <template>
-  <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__logo">Tripma</div>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Tripma</h3>
+        </div>
 
-      <div class="footer__cols">
-        <div class="footer__col">
+        <div class="footer-col">
           <h4>About</h4>
-          <a href="#">About Tripma</a>
-          <a href="#">How it works</a>
-          <a href="#">Careers</a>
-          <a href="#">Press</a>
-          <a href="#">Blog</a>
-          <a href="#">Forum</a>
+          <a v-for="i in about" :key="i" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer__col">
+        <div class="footer-col">
           <h4>Partner with us</h4>
-          <a href="#">Partnership programs</a>
-          <a href="#">Affiliate program</a>
-          <a href="#">Connectivity partners</a>
-          <a href="#">Promotions and events</a>
-          <a href="#">Integrations</a>
-          <a href="#">Community</a>
-          <a href="#">Loyalty program</a>
+          <a v-for="i in partners" :key="i" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer__col">
+        <div class="footer-col">
           <h4>Support</h4>
-          <a href="#">Help Center</a>
-          <a href="#">Contact us</a>
-          <a href="#">Privacy policy</a>
-          <a href="#">Terms of service</a>
-          <a href="#">Trust and safety</a>
-          <a href="#">Accessibility</a>
+          <a v-for="i in support" :key="i" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer__col">
+        <div class="footer-col">
           <h4>Get the app</h4>
           <a href="#">Tripma for Android</a>
           <a href="#">Tripma for iOS</a>
           <a href="#">Mobile site</a>
-
-          <div class="footer__apps">
-            <img
-              src="/images/app-store-badge.png"
-              alt="Download on the App Store"
-              class="store-badge"
-            />
-            <img
-              src="/images/google-play-badge.png"
-              alt="Get it on Google Play"
-              class="store-badge"
-            />
+          <div class="store-badges">
+            <a href="#" class="store-badge">
+              <img src="/images/app-store-badge.png" alt="Download on the App Store" />
+            </a>
+            <a href="#" class="store-badge">
+              <img src="/images/google-play-badge.png" alt="Get it on Google Play" />
+            </a>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="footer__bottom">
-      <div class="footer__social">
-        <a href="#" aria-label="Twitter">
-          <img src="/images/icon-twitter.png" alt="Twitter" />
-        </a>
-        <a href="#" aria-label="Instagram">
-          <img src="/images/icon-instagram.png" alt="Instagram" />
-        </a>
-        <a href="#" aria-label="Facebook">
-          <img src="/images/icon-facebook.png" alt="Facebook" />
-        </a>
+      <div class="footer-bottom">
+        <div class="social-icons">
+          <a href="#" aria-label="Twitter">
+            <img src="/images/icon-twitter.png" alt="Twitter" />
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="/images/icon-facebook.png" alt="Facebook" />
+          </a>
+          <a href="#" aria-label="Instagram">
+            <img src="/images/icon-instagram.png" alt="Instagram" />
+          </a>
+        </div>
+        <span class="copyright">© 2020 Tripma incorporated</span>
       </div>
-      <p>© 2020 Tripma incorporated</p>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.footer {
-  padding: 3.5rem 5% 1.5rem;
-  background: #fff;
+.app-footer {
   border-top: 1px solid #e5e7eb;
-  color: #6b7280;
+  padding: 3rem 5% 1.5rem;
+  background: #fff;
 }
 
-.footer__top {
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1.3fr 1fr 1.2fr;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
   gap: 2rem;
-  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.footer__logo {
+.footer-brand h3 {
+  color: #605dec;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col h4 {
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--color-primary);
-  line-height: 1.2;
-  align-self: start;
-  margin-top: -2px;
+  margin-bottom: 4px;
+  color: #27273f;
 }
 
-.footer__cols {
-  display: contents;
-}
-
-.footer__col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer__col h4 {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #3b3f5c;
-  margin-bottom: 8px;
-}
-
-.footer__col a {
+.footer-col a {
+  font-size: 0.7rem;
+  color: #6e7491;
   text-decoration: none;
-  font-size: 0.8rem;
-  color: #8e90a6;
-  line-height: 1.5;
 }
 
-.footer__col a:hover {
-  color: var(--color-primary);
+.footer-col a:hover {
+  color: #605dec;
 }
 
-.footer__apps {
+.store-badges {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
-.store-badge {
-  height: 36px;
+.store-badge img {
+  height: 32px;
   width: auto;
-  object-fit: contain;
-  cursor: pointer;
+  display: block;
 }
 
-.footer__bottom {
+.footer-bottom {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e5e7eb;
-  font-size: 0.75rem;
-  color: #8e90a6;
 }
 
-.footer__social {
+.social-icons {
   display: flex;
+  align-items: center;
   gap: 16px;
-  align-items: center;
 }
 
-.footer__social a {
-  display: flex;
-  align-items: center;
-}
-
-.footer__social img {
+.social-icons img {
   width: 16px;
   height: 16px;
-  opacity: 0.75;
+  object-fit: contain;
+  display: block;
+  opacity: 0.7;
 }
 
-.footer__social img:hover {
+.social-icons a:hover img {
   opacity: 1;
 }
 
+.copyright {
+  font-size: 0.7rem;
+  color: #6e7491;
+}
+
 @media (max-width: 900px) {
-  .footer__top {
+  .footer-top {
     grid-template-columns: 1fr 1fr;
-  }
-  .footer__logo {
-    grid-column: 1 / -1;
   }
 }
 </style>
