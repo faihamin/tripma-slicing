@@ -659,42 +659,47 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
       </aside>
     </div>
 
+    <!-- Peta rute: pas dengan bingkai -->
     <div class="route-map">
       <div class="route-map__box">
-        <svg viewBox="0 0 1000 300" class="route-map__svg" preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="0 0 1000 300" class="route-map__svg" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#605DEC" />
-              <stop offset="100%" stop-color="#9B7BFF" />
+            <linearGradient id="routeGradF" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4b44d6" />
+              <stop offset="100%" stop-color="#7b5cff" />
             </linearGradient>
-            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#605DEC" flood-opacity="0.3" />
+            <filter id="routeShadowF" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#4b44d6" flood-opacity="0.35" />
             </filter>
           </defs>
 
-          <image href="/images/hero-map.png" x="0" y="0" width="1000" height="300" opacity="0.85" />
+          <image
+            href="/images/hero-map.png"
+            x="0" y="0" width="1000" height="300"
+            preserveAspectRatio="xMidYMid meet"
+          />
 
           <path
-            d="M230,210 Q500,60 770,170"
+            d="M300,210 Q510,75 740,165"
             fill="none"
-            stroke="url(#routeGrad)"
+            stroke="url(#routeGradF)"
             stroke-width="4"
             stroke-linecap="round"
             stroke-dasharray="10 8"
-            filter="url(#shadow)"
+            filter="url(#routeShadowF)"
           />
 
-          <circle cx="230" cy="210" r="10" fill="#605DEC" />
-          <circle cx="230" cy="210" r="16" fill="#605DEC" opacity="0.25" />
-          <text x="210" y="248" class="route-label">{{ store.searchParams.from || 'SFO' }}</text>
+          <circle cx="300" cy="210" r="10" fill="#4b44d6" stroke="#fff" stroke-width="2.5" />
+          <circle cx="300" cy="210" r="17" fill="#605DEC" opacity="0.22" />
+          <text x="270" y="245" class="route-label">{{ store.searchParams.from || 'NRT' }}</text>
 
-          <circle cx="770" cy="170" r="10" fill="#605DEC" />
-          <circle cx="770" cy="170" r="16" fill="#605DEC" opacity="0.25" />
-          <text x="780" y="160" class="route-label">{{ store.searchParams.to || 'NRT' }}</text>
+          <circle cx="740" cy="165" r="10" fill="#4b44d6" stroke="#fff" stroke-width="2.5" />
+          <circle cx="740" cy="165" r="17" fill="#605DEC" opacity="0.22" />
+          <text x="752" y="155" class="route-label">{{ store.searchParams.to || 'SFO' }}</text>
 
-          <g transform="translate(500,115)">
-            <circle cx="0" cy="0" r="22" fill="#fff" stroke="#605DEC" stroke-width="2" />
-            <text x="0" y="6" text-anchor="middle" class="route-plane">✈</text>
+          <g transform="translate(520, 82)">
+            <circle cx="0" cy="0" r="24" fill="#fff" stroke="#4b44d6" stroke-width="2.5" />
+            <text x="0" y="8" text-anchor="middle" class="route-plane">✈</text>
           </g>
         </svg>
       </div>
@@ -1001,11 +1006,38 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
 .summary-btn { padding: 10px 16px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 .summary-btn--primary { background: var(--color-primary); border: none; color: #fff; }
 
-.route-map { padding: 0 5% 2rem; }
-.route-map__box { border-radius: 16px; overflow: hidden; background: #eef0ff; border: 1px solid #d9dcff; box-shadow: 0 6px 24px rgba(96, 93, 236, 0.12); }
-.route-map__svg { width: 100%; height: 300px; display: block; }
-.route-label { font-size: 16px; font-weight: 800; fill: #3b2fb8; letter-spacing: 1px; }
-.route-plane { font-size: 22px; fill: #605DEC; }
+/* Peta rute — rasio pas dengan bingkai */
+/* Peta rute tanpa bingkai */
+.route-map {
+  padding: 0 5% 2rem;
+}
+
+.route-map__box {
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+.route-map__svg {
+  width: 100%;
+  aspect-ratio: 1000 / 300;
+  display: block;
+}
+.route-label {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #2a209c;
+  letter-spacing: 1px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+}
+.route-plane {
+  font-size: 22px;
+  fill: #4b44d6;
+}
 
 .places-japan, .also-searched { padding: 2rem 5%; }
 .places-japan__header, .also-searched__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }

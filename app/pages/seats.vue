@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useFlightStore, AIRPORT_NAMES, BUSINESS_LAST_ROW } from '~/stores/flight'
+import { formatShortDate } from '~/composables/useBooking'
 
 const store = useFlightStore()
 
-// Ubah 24 jadi 33 kalau mau pesawat lebih panjang (baris 6 dst tetap Economy)
-const ROWS = Array.from({ length: 24 }, (_, i) => i + 1) // 1–5 Business, 6–24 Economy
-const EXIT_AFTER = [5, 13, 18]
+// 33 baris sesuai papan desain Figma: 1–5 Business, 6–33 Economy
+const ROWS = Array.from({ length: 33 }, (_, i) => i + 1)
+// Label "Exit row" muncul DI ATAS baris ini (sesuai papan Figma: 6, 14, 19; 26 & 31 tambahan)
+const EXIT_BEFORE = [6, 14, 19, 26, 31]
+const BUSINESS_ROWS = ROWS.filter((r) => r <= BUSINESS_LAST_ROW)
+const ECONOMY_ROWS = ROWS.filter((r) => r > BUSINESS_LAST_ROW)
 
-const zoneOf = (row: number): 'Economy' | 'Business' => (row <= BUSINESS_LAST_ROW ? 'Business' : 'Economy')
+const zoneOf = (row: number): 'Economy' | 'Business' =>
+  row <= BUSINESS_LAST_ROW ? 'Business' : 'Economy'
 
 // Business 2+2, Economy 3+3
 const LAYOUT = {
@@ -19,11 +24,13 @@ const seatsOf = (row: number) => LAYOUT[zoneOf(row)]
 
 const ticketClass = ref<'Economy' | 'Business'>('Economy')
 const activeLeg = ref<'depart' | 'arrive'>('depart')
+
 // Kursi dipilih per penerbangan, disimpan di store (dibaca halaman payment)
 const selectedSeat = computed<string | null>({
   get: () => store.seats[activeLeg.value] || null,
   set: (v) => store.setLegSeat(activeLeg.value, v ?? ''),
 })
+
 const showUpgrade = ref(false)
 const pendingSeat = ref<string | null>(null)
 
@@ -38,14 +45,40 @@ const toCode = computed(() => store.searchParams.to || 'NRT')
 const fromName = computed(() => AIRPORT_NAMES[fromCode.value] || fromCode.value)
 const toName = computed(() => AIRPORT_NAMES[toCode.value] || toCode.value)
 
+// Ambil jam berangkat dari teks seperti '7:00AM - 4:15PM' → '7:00AM'
+function departureOf(time?: string, fallback = '') {
+  return time?.split(' - ')[0]?.replace(/\s+/g, '') || fallback
+}
+
+const departTime = computed(() => departureOf(store.selectedFlight?.time, '7:00AM'))
+const returnTime = computed(
+  () => departureOf((store.selectedReturnFlight ?? store.selectedFlight)?.time, '12:15PM'),
+)
+const departLabel = computed(() => formatShortDate(store.searchParams.departDate) || 'Feb 25')
+const returnLabel = computed(() => formatShortDate(store.searchParams.returnDate) || 'Mar 21')
+
 // Penerbangan terakhir: Arriving, atau Departing kalau bukan round trip
 const isLastLeg = computed(() => activeLeg.value === 'arrive' || !store.searchParams.roundTrip)
 
 // Label tombol utama: "Next flight" lalu "Payment method" di penerbangan terakhir
 const nextLabel = computed(() => (isLastLeg.value ? 'Payment method' : 'Next flight'))
 
-// Kursi terisi (dummy, ganti dengan data asli kalau ada)
+// Kursi terisi: baris 1–24 persis seperti papan Figma (T = terisi), baris 25+ pola dummy
+// Business: kolom A B | E F   ·   Economy: kolom A B C | D E F (spasi = pemisah lorong)
+const TAKEN_MAP: Record<number, string> = {
+  1: '.T|T.', 2: '..|TT', 3: 'T.|..', 4: '..|..', 5: '..|..',
+  6: '...|T.T', 7: '..T|..T', 8: '.TT|T.T', 9: 'TT.|T..', 10: '.T.|..T',
+  11: 'T..|..T', 12: '..T|...', 13: 'T..|T.T', 14: 'TT.|T.T', 15: '.T.|...',
+  16: 'T..|T.T', 17: '..T|..T', 18: 'T.T|...', 19: 'TTT|T.T', 20: 'T..|T.T',
+  21: 'T.T|...', 22: '...|T.T', 23: 'TT.|T.T', 24: '...|..T',
+}
 function isTaken(row: number, letter: string) {
+  const pattern = TAKEN_MAP[row]
+  if (pattern) {
+    const cells = pattern.replace('|', '')
+    const order = zoneOf(row) === 'Business' ? ['A', 'B', 'E', 'F'] : ['A', 'B', 'C', 'D', 'E', 'F']
+    return cells[order.indexOf(letter)] === 'T'
+  }
   const idx = letter.charCodeAt(0) - 65
   return (row * 3 + idx * 5) % 6 === 0
 }
@@ -116,45 +149,86 @@ function next() {
         <div class="nose"><div class="cockpit"></div></div>
 
         <div class="cabin">
-          <template v-for="row in ROWS" :key="row">
-            <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
-              <div class="group group--left">
-                <button
-                  v-for="l in seatsOf(row).left"
-                  :key="l"
-                  class="seat"
-                  :class="[
-                    zoneOf(row).toLowerCase(),
-                    { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
-                  ]"
-                  :disabled="isTaken(row, l)"
-                  :aria-label="`Seat ${row}${l}`"
-                  @click="pickSeat(row, l)"
-                >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+          <!-- Kartu Business -->
+          <div class="cabin-card cabin-card--business">
+            <template v-for="row in BUSINESS_ROWS" :key="row">
+              <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
+                <div class="group group--left">
+                  <button
+                    v-for="l in seatsOf(row).left"
+                    :key="l"
+                    class="seat"
+                    :class="[
+                      zoneOf(row).toLowerCase(),
+                      { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
+                    ]"
+                    :disabled="isTaken(row, l)"
+                    :aria-label="`Seat ${row}${l}`"
+                    @click="pickSeat(row, l)"
+                  >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+                </div>
+
+                <span class="row-num">{{ row }}</span>
+
+                <div class="group group--right">
+                  <button
+                    v-for="l in seatsOf(row).right"
+                    :key="l"
+                    class="seat"
+                    :class="[
+                      zoneOf(row).toLowerCase(),
+                      { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
+                    ]"
+                    :disabled="isTaken(row, l)"
+                    :aria-label="`Seat ${row}${l}`"
+                    @click="pickSeat(row, l)"
+                  >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+                </div>
               </div>
+            </template>
+          </div>
 
-              <span class="row-num">{{ row }}</span>
-
-              <div class="group group--right">
-                <button
-                  v-for="l in seatsOf(row).right"
-                  :key="l"
-                  class="seat"
-                  :class="[
-                    zoneOf(row).toLowerCase(),
-                    { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
-                  ]"
-                  :disabled="isTaken(row, l)"
-                  :aria-label="`Seat ${row}${l}`"
-                  @click="pickSeat(row, l)"
-                >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+          <!-- Kartu Economy -->
+          <div class="cabin-card cabin-card--economy">
+            <template v-for="row in ECONOMY_ROWS" :key="row">
+              <div v-if="EXIT_BEFORE.includes(row)" class="exit-row">
+                <span class="exit-icon">↺</span> Exit row
               </div>
-            </div>
+              <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
+                <div class="group group--left">
+                  <button
+                    v-for="l in seatsOf(row).left"
+                    :key="l"
+                    class="seat"
+                    :class="[
+                      zoneOf(row).toLowerCase(),
+                      { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
+                    ]"
+                    :disabled="isTaken(row, l)"
+                    :aria-label="`Seat ${row}${l}`"
+                    @click="pickSeat(row, l)"
+                  >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+                </div>
 
-            <div v-if="EXIT_AFTER.includes(row)" class="exit-row">
-              <span class="exit-icon">↺</span> Exit row
-            </div>
-          </template>
+                <span class="row-num">{{ row }}</span>
+
+                <div class="group group--right">
+                  <button
+                    v-for="l in seatsOf(row).right"
+                    :key="l"
+                    class="seat"
+                    :class="[
+                      zoneOf(row).toLowerCase(),
+                      { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
+                    ]"
+                    :disabled="isTaken(row, l)"
+                    :aria-label="`Seat ${row}${l}`"
+                    @click="pickSeat(row, l)"
+                  >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
       </div>
     </section>
@@ -180,7 +254,7 @@ function next() {
           :class="{ 'route-bar__date--active': activeLeg === 'depart' }"
           @click="activeLeg = 'depart'"
         >
-          <strong>{{ store.searchParams.departDate || 'Feb 25' }} · 7:00AM</strong>
+          <strong>{{ departLabel }} · {{ departTime }}</strong>
           <span>Departing</span>
         </button>
 
@@ -190,7 +264,7 @@ function next() {
           :class="{ 'route-bar__date--active': activeLeg === 'arrive' }"
           @click="activeLeg = 'arrive'"
         >
-          <strong>{{ store.searchParams.returnDate || 'Mar 21' }} · 12:15PM</strong>
+          <strong>{{ returnLabel }} · {{ returnTime }}</strong>
           <span>Arriving</span>
         </button>
       </div>
@@ -274,7 +348,7 @@ function next() {
   align-items: start;
   background: #fff;
   color: #27273f;
-  overflow-x: clip; /* sayap yang keluar layar tidak memunculkan scroll samping */
+  overflow-x: clip;
 }
 
 /* ====== KIRI ====== */
@@ -303,18 +377,18 @@ function next() {
 .plane {
   --nose: 440px;
   --pad: 18px;
-  --row-b: 66px;   /* tinggi baris Business */
-  --row-e: 48px;   /* tinggi baris Economy */
-  --exit-h: 34px;
-  /* sayap mulai sekitar baris 11 */
-  --wing-top: calc(var(--nose) + var(--pad) + 5 * var(--row-b) + var(--exit-h) + 5 * var(--row-e));
+  --row-b: 58px;
+  --row-e: 44px;
+  --exit-h: 30px;
+  --card-gap: 18px;
+  /* sayap mulai di sekitar baris 10 */
+  --wing-top: calc(var(--nose) + var(--pad) + 5 * var(--row-b) + var(--card-gap) + var(--exit-h) + 4 * var(--row-e));
   --body: linear-gradient(90deg, #c4c1f8 0%, #d9d7fd 22%, #dfdeff 50%, #d9d7fd 78%, #c4c1f8 100%);
   position: relative;
   width: 260px;
   margin: 0 auto;
 }
 
-/* Badan lurus sampai ujung bawah */
 .fuselage {
   position: absolute;
   top: calc(var(--nose) - 1px);
@@ -324,7 +398,6 @@ function next() {
   background: var(--body);
 }
 
-/* Hidung runcing (260 × 440) */
 .nose {
   position: relative;
   height: var(--nose);
@@ -332,7 +405,6 @@ function next() {
   clip-path: path('M0 440 C0 380 30 200 130 0 C230 200 260 380 260 440 Z');
 }
 
-/* Kaca kokpit */
 .cockpit {
   position: absolute;
   top: 258px;
@@ -354,16 +426,21 @@ function next() {
   clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
 }
 
-/* Kabin */
 .cabin {
   position: relative;
   margin: 0 14px;
   padding: var(--pad) 0 24px;
-  background: #f7f7ff;
-  border-radius: 18px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+.cabin-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px 0;
+  box-shadow: 0 1px 3px rgba(96, 93, 236, 0.1);
 }
 
-/* Sayap: pangkal lebar, menyapu ke belakang, ujung memudar */
 .wing {
   position: absolute;
   top: var(--wing-top);
@@ -382,7 +459,6 @@ function next() {
   clip-path: polygon(100% 0, 0 63%, 0 81%, 100% 37%);
 }
 
-/* Mesin: kapsul besar di depan sayap */
 .engine {
   position: absolute;
   top: calc(var(--wing-top) - 30px);
@@ -393,7 +469,7 @@ function next() {
   box-shadow: 0 4px 10px rgba(96, 93, 236, 0.15);
   pointer-events: none;
 }
-.engine::before { /* lubang intake */
+.engine::before {
   content: '';
   position: absolute;
   top: 0;
@@ -403,7 +479,7 @@ function next() {
   border-radius: 50%;
   background: #cfcdfa;
 }
-.engine::after { /* inti intake */
+.engine::after {
   content: '';
   position: absolute;
   top: 7px;
@@ -417,7 +493,6 @@ function next() {
 .engine--l { right: calc(100% + 100px); }
 .engine--r { left: calc(100% + 100px); }
 
-/* Baris kursi */
 .seat-row {
   display: flex;
   align-items: center;
@@ -430,7 +505,7 @@ function next() {
 .group {
   display: flex;
   gap: 4px;
-  width: 92px; /* 3 kursi economy = 2 kursi business */
+  width: 90px;
 }
 .group--left { justify-content: flex-end; }
 .group--right { justify-content: flex-start; }
@@ -457,21 +532,21 @@ function next() {
 .seat:hover:not(:disabled) { transform: scale(1.08); }
 
 .seat.economy {
-  width: 28px;
-  height: 32px;
+  width: 27px;
+  height: 30px;
   border-radius: 7px;
-  background: #3b2fd9;
+  background: #4541e2;
   box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.18);
 }
 .seat.business {
-  width: 44px;
-  height: 46px;
-  border-radius: 10px;
-  background: #2fc9a0;
-  box-shadow: inset 0 10px 0 rgba(0, 0, 0, 0.14);
+  width: 33px;
+  height: 38px;
+  border-radius: 9px;
+  background: #3eccb2;
+  box-shadow: inset 0 8px 0 rgba(0, 0, 0, 0.12);
 }
-.seat.economy.taken { background: #e3e2fb; box-shadow: none; cursor: not-allowed; }
-.seat.business.taken { background: #d3f5ea; box-shadow: none; cursor: not-allowed; }
+.seat.economy.taken { background: #e9e8fc; box-shadow: none; cursor: not-allowed; }
+.seat.business.taken { background: #e9e8fc; box-shadow: none; cursor: not-allowed; }
 .seat.selected { background: #ef476f; box-shadow: none; }
 
 .exit-row {
@@ -479,14 +554,13 @@ function next() {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-left: 6px;
+  padding-left: 16px;
   font-size: 0.7rem;
   color: #7c8db0;
 }
 .exit-icon { font-size: 0.85rem; }
 
 /* ====== KANAN (sticky) ====== */
-/* z-index di atas pesawat, background transparan: sayap tampil di belakang isi panel */
 .right-panel {
   position: sticky;
   top: 0;
@@ -516,7 +590,6 @@ function next() {
 .rb-col span { font-size: 0.6rem; color: #c7c7e8; }
 .rb-arrow { font-size: 1.1rem; }
 
-/* Kotak Departing / Arriving: gelap saat tidak aktif, biru saat aktif */
 .route-bar__date {
   flex: 1;
   display: flex;
@@ -546,7 +619,6 @@ function next() {
 }
 .class-card { cursor: pointer; }
 
-/* Ilustrasi kursi (PNG dari Figma, rasio 16:9) */
 .seat-illu {
   display: block;
   width: 100%;
@@ -603,7 +675,6 @@ function next() {
   font-weight: 700;
 }
 
-/* Footer: latar abu-abu muda, tombol kecil dan tipis */
 .footer-bar {
   position: sticky;
   bottom: 0;

@@ -48,16 +48,18 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
 
       <div class="footer-bottom">
         <div class="social-icons">
-          <a href="#" aria-label="Twitter">
-            <img src="/images/icon-twitter.png" alt="Twitter" />
-          </a>
-          <a href="#" aria-label="Facebook">
-            <img src="/images/icon-facebook.png" alt="Facebook" />
-          </a>
-          <a href="#" aria-label="Instagram">
-            <img src="/images/icon-instagram.png" alt="Instagram" />
-          </a>
-        </div>
+  <a href="#" aria-label="Twitter">
+    <img src="/images/icon-twitter.png" alt="Twitter" />
+  </a>
+
+  <a href="#" aria-label="Instagram">
+    <img src="/images/icon-instagram.png" alt="Instagram" />
+  </a>
+
+  <a href="#" aria-label="Facebook">
+    <img src="/images/icon-facebook.png" alt="Facebook" />
+  </a>
+</div>
         <span class="copyright">© 2020 Tripma incorporated</span>
       </div>
     </div>
@@ -140,11 +142,12 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
 }
 
 .social-icons img {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   display: block;
-  opacity: 0.7;
+  opacity: 1;
+  filter: contrast(1.5);
 }
 
 .social-icons a:hover img {

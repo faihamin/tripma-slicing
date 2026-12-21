@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
-import { useFlightStore } from '~/stores/flight'
+import { useFlightStore, TAX_RATE } from '~/stores/flight'
 
 const store = useFlightStore()
 const checkedBags = ref(1)
@@ -53,13 +53,8 @@ const isRoundTrip = computed(() => store.searchParams.roundTrip)
 const totalPassengers = computed(() => store.searchParams.adults + store.searchParams.minors)
 
 function getFlightDuration(f: any) { return f?.duration ?? f?.durationText ?? '-' }
-function getFlightTime(f: any) {
-  return `${f?.departTime ?? f?.departureTime ?? '-'} - ${f?.arriveTime ?? f?.arrivalTime ?? '-'}`
-}
-function getFlightStops(f: any) {
-  const s = f?.stops ?? f?.stopCount ?? 0
-  return s > 0 ? `${s} stop${s > 1 ? 's' : ''}` : ''
-}
+function getFlightTime(f: any) { return f?.time ?? '-' }
+function getFlightStops(f: any) { return f?.stops ?? '' }
 function getFlightAirline(f: any) { return f?.airline ?? f?.airlineName ?? 'Airline' }
 function getFlightLogo(f: any) { return f?.logoSrc ?? f?.logo ?? '' }
 function getFlightPrice(f: any) { return f?.price ?? 0 }
@@ -70,7 +65,7 @@ const subtotal = computed(() => {
   if (isRoundTrip.value && returnFlight.value) sum += getFlightPrice(returnFlight.value)
   return sum * totalPassengers.value
 })
-const taxes = computed(() => Math.round(subtotal.value * 0.1))
+const taxes = computed(() => Math.round(subtotal.value * TAX_RATE))
 const total = computed(() => subtotal.value + taxes.value)
 
 function decBags() { if (checkedBags.value > 0) checkedBags.value-- }

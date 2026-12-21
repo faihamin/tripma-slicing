@@ -85,7 +85,7 @@ function selectTo(airport: string) {
 
 function formatDate(dateStr: string) {
   if (!dateStr) return ''
-  const [y, m, d] = dateStr.split('-')
+  const [, m, d] = dateStr.split('-')
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   return `${months[Number(m) - 1]} ${Number(d)}`
 }
@@ -112,6 +112,8 @@ function onSearch() {
 
 <template>
   <section class="hero">
+    <img src="/images/hero-map1.png" alt="" class="hero__map" aria-hidden="true" />
+
     <h1 class="hero__title">It's more than<br />just a trip</h1>
 
     <form class="search" @submit.prevent="onSearch">
@@ -150,12 +152,7 @@ function onSearch() {
       <!-- DATES -->
       <div class="search__field search__field--dates" @click="showDates = !showDates">
         <span class="search__icon">📅</span>
-        <input
-          type="text"
-          placeholder="Depart - Arrive"
-          :value="dateLabel"
-          readonly
-        />
+        <input type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
 
         <div v-if="showDates" class="calendar" @click.stop>
           <div class="calendar__top">
@@ -235,21 +232,36 @@ function onSearch() {
 
 <style scoped>
 .hero {
+  position: relative;
   min-height: 460px;
   padding: 3.5rem 5% 3rem;
   text-align: center;
-  background-color: #f7f8fc;
-  background-image: url('/images/hero-map.png');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 90% auto;
+  background-color: var(--color-hero-bg);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
 }
 
+.hero__map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 1300px;
+  height: auto;
+  opacity: 1;
+  filter: brightness(0.78) contrast(1.6) saturate(1.35);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
 .hero__title {
+  position: relative;
+  z-index: 1;
   font-size: 3rem;
   font-weight: 700;
   color: var(--color-primary);
@@ -258,16 +270,17 @@ function onSearch() {
 }
 
 .search {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: stretch;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   max-width: 960px;
   width: 100%;
   margin: 0 auto;
-  position: relative;
 }
 
 .search__field {
@@ -276,7 +289,7 @@ function onSearch() {
   gap: 8px;
   padding: 12px 16px;
   flex: 1;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--color-border);
   min-width: 0;
   position: relative;
   cursor: pointer;
@@ -311,19 +324,23 @@ function onSearch() {
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
+.search__btn:hover {
+  background: var(--color-primary-hover);
+}
+
 .dropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   list-style: none;
   padding: 8px;
   min-width: 160px;
   max-height: 280px;
   overflow-y: auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   z-index: 20;
   margin-top: 4px;
 }
@@ -347,10 +364,10 @@ function onSearch() {
   top: 100%;
   left: 0;
   margin-top: 4px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   padding: 16px;
   z-index: 30;
   width: 560px;
@@ -381,7 +398,7 @@ function onSearch() {
   display: flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 4px 8px;
   flex: 1;
@@ -392,6 +409,8 @@ function onSearch() {
   outline: none;
   font-size: 0.75rem;
   width: 100%;
+  background: transparent;
+  color: var(--color-text);
 }
 
 .calendar__done {
@@ -403,6 +422,10 @@ function onSearch() {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.calendar__done:hover {
+  background: var(--color-primary-hover);
 }
 
 .calendar__months {
@@ -454,7 +477,7 @@ function onSearch() {
 }
 
 .cal-cell.empty { cursor: default; }
-.cal-cell:hover:not(.empty) { background: #f4f5fb; }
+.cal-cell:hover:not(.empty) { background: var(--color-bg-soft); }
 .cal-cell.selected {
   background: var(--color-primary);
   color: #fff;
@@ -466,10 +489,10 @@ function onSearch() {
   top: 100%;
   left: 0;
   margin-top: 4px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   padding: 12px 16px;
   z-index: 20;
   min-width: 200px;
@@ -495,10 +518,14 @@ function onSearch() {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid #e5e7eb;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   cursor: pointer;
   font-size: 0.85rem;
   color: var(--color-primary);
+}
+
+.counter button:hover {
+  background: var(--color-primary-soft);
 }
 </style>

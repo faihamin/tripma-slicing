@@ -218,7 +218,7 @@ export const AIRPORT_NAMES: Record<string, string> = {
 export type Leg = 'depart' | 'arrive'
 
 export const SEAT_UPGRADE_PRICE = 199 // kursi Business (baris 1-5) untuk tiket Economy
-export const TAX_RATE = 0.1
+export const TAX_RATE = 0.064
 export const BUSINESS_LAST_ROW = 5
 
 export const useFlightStore = defineStore('flight', () => {
@@ -245,6 +245,7 @@ export const useFlightStore = defineStore('flight', () => {
 
   const selectedFlightId = ref<number | null>(1)
   const selectedReturnFlightId = ref<number | null>(null)
+  const bookingRef = ref('') // kode booking, dibuat saat pembayaran dikonfirmasi
   const loading = ref(false)
 
   const currentData = computed<DestinationEntry>(() => {
@@ -317,6 +318,23 @@ export const useFlightStore = defineStore('flight', () => {
     if (leg === 'depart') passenger.value.seatNumber = seat
   }
 
+  function confirmBooking() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+    let code = ''
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)]
+    bookingRef.value = `TRP-${code}`
+  }
+
+  // Mulai booking baru: kosongkan pilihan, pencarian, dan data penumpang
+  function resetBooking() {
+    searchParams.value = { from: '', to: '', departDate: '', returnDate: '', adults: 1, minors: 0, roundTrip: true }
+    passenger.value = { firstName: '', lastName: '', email: '', phone: '', seatNumber: '' }
+    seats.value = { depart: '', arrive: '' }
+    selectedFlightId.value = flights.value[0]?.id ?? null
+    selectedReturnFlightId.value = null
+    bookingRef.value = ''
+  }
+
   async function searchFlights() {
     loading.value = true
     loading.value = false
@@ -334,6 +352,7 @@ export const useFlightStore = defineStore('flight', () => {
     selectedFlight,
     selectedReturnFlightId,
     selectedReturnFlight,
+    bookingRef,
     setFrom,
     setTo,
     setDates,
@@ -348,6 +367,8 @@ export const useFlightStore = defineStore('flight', () => {
     setPassenger,
     setSeatNumber,
     setLegSeat,
+    confirmBooking,
+    resetBooking,
     searchFlights,
   }
 })

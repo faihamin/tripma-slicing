@@ -1,521 +1,723 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useFlightStore } from '~/stores/flight'
+import { ref, computed, onMounted } from 'vue'
+import { useFlightStore, AIRPORT_NAMES } from '~/stores/flight'
+import { useBooking } from '~/composables/useBooking'
 
 const store = useFlightStore()
+const { passengerName, paxCount, legs, seatUpgrade, taxes, total, money } = useBooking()
 
-const confirmationNumber = ref('J8D2M4S0T387')
-const shareEmails = ref(['', ''])
+onMounted(() => {
+  if (!store.bookingRef) navigateTo('/')
+})
 
-function addShareEmail() {
-  shareEmails.value.push('')
+const sp = computed(() => store.searchParams)
+const firstName = computed(() => store.passenger.firstName || 'Sofia')
+const toName = computed(() => AIRPORT_NAMES[sp.value.to] || sp.value.to)
+
+const legPrice = (price?: number) => (price ?? 0) * paxCount.value
+
+const emails = ref(['', '', ''])
+const shownEmails = ref(1)
+const sent = ref(false)
+
+function addEmail() {
+  if (shownEmails.value < emails.value.length) shownEmails.value++
 }
 
 function sendItinerary() {
-  const list = shareEmails.value.filter((e) => e.trim())
-  if (!list.length) return
-  alert('Itinerary sent to: ' + list.join(', '))
+  if (emails.value.slice(0, shownEmails.value).some((e) => e.trim())) sent.value = true
 }
 
-const sp = computed(() => store.searchParams)
-const departFlight = computed<any>(() => store.selectedFlight)
-const returnFlight = computed<any>(() => store.selectedReturnFlight ?? store.selectedFlight)
-const isRoundTrip = computed(() => store.searchParams.roundTrip)
-const passenger = computed(() => store.passenger)
-
-const totalPassengers = computed(() => (sp.value.adults || 0) + (sp.value.minors || 0))
-
-const fullPassengerName = computed(() => {
-  const p = passenger.value
-  if (!p) return 'Savannah Retama'
-  return `${p.firstName ?? ''} ${p.lastName ?? ''}`.trim() || 'Savannah Retama'
-})
-
-function formatDate(dateStr: string) {
-  if (!dateStr) return 'February 16th, 2021'
-  const d = new Date(dateStr)
-  if (isNaN(d.getTime())) return dateStr
-  const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ]
-  const day = d.getDate()
-  const suffix =
-    day % 10 === 1 && day !== 11 ? 'st' :
-    day % 10 === 2 && day !== 12 ? 'nd' :
-    day % 10 === 3 && day !== 13 ? 'rd' : 'th'
-  return `${months[d.getMonth()]} ${day}${suffix}, ${d.getFullYear()}`
+function bookAnother() {
+  store.resetBooking()
+  navigateTo('/')
 }
 
-const cabinClass = computed(() => {
-  const seat = store.seats?.depart
-  if (!seat) return 'Economy'
-  return parseInt(seat, 10) <= 5 ? 'Business' : 'Economy'
-})
+/* ---------- Map: airport coordinates (1000 x 300 viewBox) ---------- */
+const AIRPORT_COORDS: Record<string, [number, number]> = {
+  NRT: [760, 150],
+  HND: [765, 155],
+  KIX: [745, 162],
+  SFO: [200, 165],
+  LAX: [215, 185],
+  JFK: [300, 130],
+  LHR: [470, 90],
+  CDG: [485, 100],
+  FRA: [500, 95],
+  SYD: [820, 230],
+  MEL: [800, 240],
+  SIN: [700, 200],
+  HKG: [730, 175],
+  BKK: [690, 185],
+  ICN: [755, 140],
+  PEK: [720, 130],
+  PVG: [745, 150],
+  DXB: [590, 150],
+  DEL: [650, 155],
+  YYZ: [290, 120],
+  GRU: [330, 260],
+  CPT: [520, 250],
+}
 
-const departSeat = computed(() => store.seats?.depart || '10A')
-const returnSeat = computed(() => store.seats?.arrive || '4B')
-
-const departPrice = computed(() => departFlight.value?.price ?? 251)
-const returnPrice = computed(() => returnFlight.value?.price ?? 251)
-
-const subtotal = computed(() => {
-  let sum = departPrice.value
-  if (isRoundTrip.value) sum += returnPrice.value
-  return sum * totalPassengers.value
-})
-
-const taxes = computed(() => Math.round(subtotal.value * 0.1))
-const baggageFees = computed(() => 0)
-
-const seatUpgrade = computed(() => {
-  let count = 0
-  if (parseInt(departSeat.value, 10) <= 5) count++
-  if (isRoundTrip.value && parseInt(returnSeat.value, 10) <= 5) count++
-  return count * 199
-})
-
-const totalAmount = computed(
-  () => subtotal.value + taxes.value + baggageFees.value + seatUpgrade.value
+const fromPos = computed<[number, number]>(
+  () => AIRPORT_COORDS[sp.value.from] ?? [300, 210],
+)
+const toPos = computed<[number, number]>(
+  () => AIRPORT_COORDS[sp.value.to] ?? [740, 165],
 )
 
-const maskedCard = '•••• •••• •••• 3456'
-const cardExp = '10/23'
+const routePath = computed(() => {
+  const [x1, y1] = fromPos.value
+  const [x2, y2] = toPos.value
+  const cx = (x1 + x2) / 2
+  const cy = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.25
+  return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`
+})
+
+const fromLabel = computed(() => ({
+  x: fromPos.value[0] - 30,
+  y: fromPos.value[1] + 32,
+}))
+const toLabel = computed(() => ({
+  x: toPos.value[0] + 12,
+  y: toPos.value[1] - 10,
+}))
 
 const hotels = [
-  {
-    name: 'Ryokan In Japan',
-    desc: 'Enjoy views of the garden from your room',
-    price: 429,
-    img: '/images/deals-kyoto.jpg',
-  },
-  {
-    name: 'Beside SASA',
-    desc: 'Japanese ryokan with private onsen bath',
-    price: 529,
-    img: '/images/deals-kenya.jpg',
-  },
-  {
-    name: 'HOTEL THE FLAG 大阪心斎橋',
-    desc: 'Modern hotel in the heart of Osaka',
-    price: 139,
-    img: '/images/deals-shanghai.jpg',
-  },
-  {
-    name: '9 Hours Shinjuku',
-    desc: 'A convenient capsule hotel at Shinjuku station',
-    price: 59,
-    img: '/images/deals-sydney.jpg',
-  },
+  { name: 'Ryokan Japan', price: 429, desc: 'Enjoy views of the garden from your room', img: '/images/ryokan-japan.jpg' },
+  { name: 'Bessho SASA', price: 529, desc: 'Japanese ryokan with private onsen bath', img: '/images/besho-sasa.jpg' },
+  { name: 'HOTEL THE FLAG 大阪心斎橋', price: 139, desc: 'Modern hotel in the heart of Osaka', img: '/images/flights-hotel-maihama.jpg' },
+  { name: '9 Hours Shinjuku', price: 59, desc: 'A convenient capsule hotel at Shinjuku station', img: '/images/flights-hotel-shinjuku.jpg' },
 ]
 
 const experiences = [
-  {
-    name: 'Nihon Kimono',
-    desc: 'Wear the national dress of Japan around the city',
-    price: 89,
-    img: '/images/flights-hotel-kaneyamaen.jpg',
-  },
-  {
-    name: 'TeamLab Borderless',
-    desc: 'A modern sensory experience of light and sound',
-    price: 39,
-    img: '/images/flights-hotel-maihama.jpg',
-  },
+  { name: 'Nihon Kimono', price: 89, desc: 'Wear the national dress of Japan around the city', img: '/images/nihon-kimono.jpg' },
+  { name: 'TeamLab Borderless', price: 39, desc: 'A modern sensory experience of light and sound', img: '/images/teamlab.jpg' },
 ]
+
+function hideImg(e: Event) {
+  ;(e.target as HTMLImageElement).style.display = 'none'
+}
 </script>
 
 <template>
-  <div class="confirmation-page">
+  <div class="done-page">
     <AppHeader />
 
-    <div class="container">
-      <!-- KOLOM KIRI -->
-      <div class="main-col">
-        <div class="success-banner">
-          Your flight has been booked successfully! Your confirmation number is #{{ confirmationNumber }}
+    <main v-if="store.bookingRef" class="layout">
+      <div class="main">
+        <div class="banner">
+          <span>
+            Your flight has been booked successfully! Your confirmation number is
+            <strong>#{{ store.bookingRef }}</strong>
+          </span>
         </div>
 
-        <h1 class="page-title">Bon voyage, {{ fullPassengerName }}!</h1>
-        <p class="confirmation-id">
-          Confirmation number: <strong>#{{ confirmationNumber }}</strong>
-        </p>
-        <p class="thanks-text">
+        <h1 class="hello">Bon voyage, {{ firstName }}!</h1>
+        <p class="conf">Confirmation number: <strong>#{{ store.bookingRef }}</strong></p>
+
+        <p class="thanks">
           Thank you for booking your travel with Tripma! Below is a summary of your trip to
-          {{ sp.to || 'Narita' }}. We've sent a copy of your booking confirmation to your email address.
-          You can also find this page again in <NuxtLink to="/my-trips">My trips</NuxtLink>.
+          {{ toName }}. We've sent a copy of your booking confirmation to your email address.
+          You can also find this page again in <a href="#" @click.prevent>My trips</a>.
         </p>
 
-        <!-- Flight summary -->
-        <section class="section">
-          <h2 class="section-title">Flight summary</h2>
+        <h2 class="title">Flight summary</h2>
 
-          <div v-if="departFlight" class="flight-block">
-            <p class="flight-date">Departing {{ formatDate(sp.departDate) }}</p>
-            <div class="flight-card">
-              <div class="flight-airline">
-                <div class="airline-logo">
-                  <img v-if="departFlight.logoSrc" :src="departFlight.logoSrc" :alt="departFlight.airline" />
-                  <span v-else>🌺</span>
-                </div>
-                <div class="airline-name">
-                  <strong>{{ departFlight.airline }}</strong>
-                  <span>{{ departFlight.stops === 'Nonstop' ? 'Nonstop' : departFlight.stopDetail }}</span>
-                </div>
-              </div>
-              <div class="flight-times">
-                <strong>{{ departFlight.time }}</strong>
-                <span>{{ departFlight.duration }}</span>
-              </div>
-              <div class="flight-stops">
-                <strong>{{ departFlight.stops }}</strong>
-                <span>{{ departFlight.stopDetail }}</span>
-              </div>
-              <div class="flight-price">
-                <strong>${{ departPrice }}</strong>
-                <span>{{ isRoundTrip ? 'round trip' : 'one way' }}</span>
-              </div>
-            </div>
-            <p class="flight-meta">
-              Seat {{ departSeat }} ({{ cabinClass }}, window), 1 checked bag
-            </p>
-          </div>
+        <div v-for="l in legs" :key="l.leg" class="summary-leg">
+          <h3>{{ l.leg === 'depart' ? 'Departing' : 'Arriving' }} {{ l.date }}</h3>
 
-          <div v-if="isRoundTrip && returnFlight" class="flight-block">
-            <p class="flight-date">Arriving {{ formatDate(sp.returnDate) }}</p>
-            <div class="flight-card">
-              <div class="flight-airline">
-                <div class="airline-logo">
-                  <img v-if="returnFlight.logoSrc" :src="returnFlight.logoSrc" :alt="returnFlight.airline" />
-                  <span v-else>🌺</span>
-                </div>
-                <div class="airline-name">
-                  <strong>{{ returnFlight.airline }}</strong>
-                  <span>{{ returnFlight.stops === 'Nonstop' ? 'Nonstop' : returnFlight.stopDetail }}</span>
-                </div>
-              </div>
-              <div class="flight-times">
-                <strong>{{ returnFlight.time }}</strong>
-                <span>{{ returnFlight.duration }}</span>
-              </div>
-              <div class="flight-stops">
-                <strong>{{ returnFlight.stops }}</strong>
-                <span>{{ returnFlight.stopDetail }}</span>
-              </div>
-              <div class="flight-price">
-                <strong>${{ returnPrice }}</strong>
-                <span>round trip</span>
-              </div>
-            </div>
-            <p class="flight-meta">
-              Seat {{ returnSeat }} ({{ cabinClass }}, window), 1 checked bag
-            </p>
-          </div>
-        </section>
-
-        <!-- Price breakdown -->
-        <section class="section">
-          <h2 class="section-title">Price breakdown</h2>
-          <div class="price-table">
-            <div class="price-row">
-              <span>Departing Flight</span>
-              <span>${{ departPrice }}</span>
-            </div>
-            <div v-if="isRoundTrip" class="price-row">
-              <span>Arriving Flight</span>
-              <span>${{ returnPrice }}</span>
-            </div>
-            <div class="price-row">
-              <span>Baggage fees</span>
-              <span>${{ baggageFees }}</span>
-            </div>
-            <div class="price-row">
-              <span>Seat upgrade (Business)</span>
-              <span>${{ seatUpgrade }}</span>
-            </div>
-            <div class="price-row">
-              <span>Subtotal</span>
-              <span>${{ subtotal }}</span>
-            </div>
-            <div class="price-row">
-              <span>Taxes (10%)</span>
-              <span>${{ taxes }}</span>
-            </div>
-            <div class="price-row price-row--total">
-              <span>Amount paid</span>
-              <span>${{ totalAmount }}</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Payment method -->
-        <section class="section">
-          <h2 class="section-title">Payment method</h2>
-          <div class="visa-card">
-            <div class="visa-logo">VISA</div>
-            <div class="visa-name">{{ fullPassengerName }}</div>
-            <div class="visa-number">{{ maskedCard }}</div>
-            <div class="visa-exp">{{ cardExp }}</div>
-          </div>
-        </section>
-
-        <!-- Share itinerary -->
-        <section class="section">
-          <h2 class="section-title">Share your travel itinerary</h2>
-          <p class="share-desc">
-            You can email your itinerary to anyone by entering their email address here:
-          </p>
-          <div v-for="(email, idx) in shareEmails" :key="idx" class="share-row">
-            <input v-model="shareEmails[idx]" type="email" placeholder="Email address" />
-          </div>
-          <div class="share-actions">
-            <button class="btn btn--primary" @click="sendItinerary">Email itinerary</button>
-            <button class="btn btn--link" @click="addShareEmail">Add another</button>
-          </div>
-        </section>
-
-        <!-- Flight Route -->
-        <section class="section">
-          <h2 class="section-title">Flight Route</h2>
-          <div class="map-box">
-            <img src="/images/hero-map.png" alt="Flight route map" class="map-img" />
-
-            <svg class="map-route" viewBox="0 0 600 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M 140 125 Q 300 40 460 125"
-                fill="none"
-                stroke="#605dec"
-                stroke-width="1.6"
-                stroke-dasharray="5 5"
-                stroke-linecap="round"
+          <div class="flight-row">
+            <span class="logo">
+              <img
+                v-if="l.flight?.logoSrc"
+                :src="l.flight.logoSrc"
+                :alt="l.flight.airline"
+                @error="hideImg"
               />
-              <circle cx="140" cy="125" r="4" fill="#605dec" />
-              <circle cx="460" cy="125" r="4" fill="#605dec" />
-            </svg>
+              <template v-else>{{ l.flight?.airline.charAt(0) }}</template>
+            </span>
 
-            <span class="map-point map-point--from">{{ sp.from || 'LAX' }}</span>
-            <span class="map-point map-point--to">{{ sp.to || 'ORD' }}</span>
-            <span class="map-plane">✈</span>
+            <div class="col">
+              <strong>{{ l.flight?.time }}</strong>
+              <span>{{ l.flight?.airline }}</span>
+            </div>
+
+            <div class="col">
+              <strong>{{ l.flight?.duration }}</strong>
+              <span>{{ l.from }}-{{ l.to }}</span>
+            </div>
+
+            <div class="col">
+              <strong>{{ l.flight?.stops }}</strong>
+            </div>
+
+            <div class="col col--right">
+              <strong>{{ money(legPrice(l.flight?.price)) }}</strong>
+              <span>Seat {{ l.seat || '--' }}</span>
+            </div>
           </div>
-        </section>
+
+          <p class="seat-line">
+            Seat number: {{ l.seat || '--' }}, {{ l.flight?.airline }}<template v-if="passengerName">, {{ passengerName }}</template>
+          </p>
+        </div>
+
+        <h2 class="title">Price breakdown</h2>
+
+        <dl class="prices">
+          <div v-for="l in legs" :key="l.leg">
+            <dt>{{ l.leg === 'depart' ? 'Departing Flight' : 'Arriving Flight' }}</dt>
+            <dd>{{ money(legPrice(l.flight?.price)) }}</dd>
+          </div>
+
+          <div v-if="seatUpgrade > 0">
+            <dt>Seat upgrade</dt>
+            <dd>{{ money(seatUpgrade) }}</dd>
+          </div>
+
+          <div>
+            <dt>Taxes and Fees</dt>
+            <dd>{{ money(taxes) }}</dd>
+          </div>
+
+          <div class="total">
+            <dt>Amount paid</dt>
+            <dd>{{ money(total) }}</dd>
+          </div>
+        </dl>
+
+        <h2 class="title">Payment method</h2>
+
+        <div class="card">
+          <span class="card__brand">VISA</span>
+          <span class="card__name">{{ passengerName || 'Sofia Knowles' }}</span>
+          <span class="card__num">•••• •••• •••• 3456</span>
+        </div>
+
+        <h2 class="title">Share your travel itinerary</h2>
+        <p class="muted">
+          You can email your itinerary to anyone by entering their email address here.
+        </p>
+
+        <div class="share">
+          <input
+            v-for="n in shownEmails"
+            :key="n"
+            v-model="emails[n - 1]"
+            type="email"
+            placeholder="Email address"
+          />
+
+          <div class="share__actions">
+            <button type="button" class="btn btn--primary" @click="sendItinerary">
+              Email itinerary
+            </button>
+
+            <button type="button" class="link" @click="addEmail">
+              Add another
+            </button>
+          </div>
+
+          <p v-if="sent" class="ok">Itinerary sent.</p>
+        </div>
+
+        <h2 class="title">Flight route</h2>
+
+        <div class="map">
+          <div class="map__box">
+            <svg
+              viewBox="0 0 1000 300"
+              class="map__svg"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <defs>
+                <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#4b44d6" />
+                  <stop offset="100%" stop-color="#7b5cff" />
+                </linearGradient>
+
+                <filter id="routeShadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow
+                    dx="0"
+                    dy="2"
+                    stdDeviation="3"
+                    flood-color="#4b44d6"
+                    flood-opacity="0.35"
+                  />
+                </filter>
+              </defs>
+
+              <image
+                href="/images/hero-map2.png"
+                x="0"
+                y="0"
+                width="1000"
+                height="300"
+                preserveAspectRatio="xMidYMid meet"
+              />
+
+              <!-- Subtle graticule -->
+              <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.75">
+                <line v-for="x in [200, 400, 600, 800]" :key="`v${x}`" :x1="x" y1="0" :x2="x" y2="300" />
+                <line v-for="y in [100, 200]" :key="`h${y}`" x1="0" :y1="y" x2="1000" :y2="y" />
+              </g>
+
+              <!-- Route arc -->
+              <path
+                :d="routePath"
+                fill="none"
+                stroke="url(#routeGrad)"
+                stroke-width="4"
+                stroke-linecap="round"
+                filter="url(#routeShadow)"
+              />
+
+              <!-- Endpoint markers -->
+              <circle
+                :cx="fromPos[0]"
+                :cy="fromPos[1]"
+                r="6"
+                fill="#4b44d6"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+              <circle
+                :cx="toPos[0]"
+                :cy="toPos[1]"
+                r="6"
+                fill="#7b5cff"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+
+              <!-- Labels -->
+              <text :x="fromLabel.x" :y="fromLabel.y" class="route-label">
+                {{ sp.from || 'NRT' }}
+              </text>
+              <text :x="toLabel.x" :y="toLabel.y" class="route-label">
+                {{ sp.to || 'SFO' }}
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        
       </div>
 
-      <!-- KOLOM KANAN -->
-      <aside class="side-col">
-        <div class="aside-header">
-          <h2 class="aside-title">Shop hotels</h2>
-          <p class="aside-desc">
-            Tripma partners with thousands of hotels to get you the best deal. Save up to 30% when you add a hotel to your trip.
-          </p>
-        </div>
+      <aside class="aside">
+        <h2 class="aside__title">Shop hotels</h2>
 
-        <NuxtLink v-for="hotel in hotels" :key="hotel.name" to="/hotels" class="promo-card">
-          <img :src="hotel.img" :alt="hotel.name" class="promo-img" />
-          <div class="promo-info">
-            <div class="promo-top">
-              <strong>{{ hotel.name }}</strong>
-              <span>${{ hotel.price }}</span>
-            </div>
-            <p>{{ hotel.desc }}</p>
+        <p class="muted">
+          Tripma partners with thousands of hotels to get you the best deal.
+          Save up to 30% when you add a hotel to your trip.
+        </p>
+
+        <a
+          v-for="h in hotels"
+          :key="h.name"
+          href="#"
+          class="promo"
+          @click.prevent
+        >
+          <div class="promo__img">
+            <img :src="h.img" :alt="h.name" @error="hideImg" />
           </div>
-        </NuxtLink>
 
-        <NuxtLink to="/hotels" class="btn btn--outline full-width">Shop all hotels</NuxtLink>
-
-        <div class="aside-header mt">
-          <h2 class="aside-title">Find unique experiences</h2>
-          <p class="aside-desc">
-            Find events and authentic cultural experiences available exclusively to Tripma users.
-          </p>
-        </div>
-
-        <NuxtLink v-for="exp in experiences" :key="exp.name" to="/experiences" class="promo-card">
-          <img :src="exp.img" :alt="exp.name" class="promo-img" />
-          <div class="promo-info">
-            <div class="promo-top">
-              <strong>{{ exp.name }}</strong>
-              <span>${{ exp.price }}</span>
+          <div class="promo__info">
+            <div class="promo__top">
+              <strong>{{ h.name }}</strong>
+              <span>${{ h.price }}</span>
             </div>
-            <p>{{ exp.desc }}</p>
-          </div>
-        </NuxtLink>
 
-        <NuxtLink to="/experiences" class="btn btn--outline full-width">View all experiences</NuxtLink>
+            <p>{{ h.desc }}</p>
+          </div>
+        </a>
+
+        <button type="button" class="btn btn--outline full" @click.prevent>
+          Shop all hotels
+        </button>
+
+        <h2 class="aside__title aside__title--gap">
+          Find unique experiences
+        </h2>
+
+        <p class="muted">
+          Find events and authentic cultural experiences available exclusively to Tripma users.
+        </p>
+
+        <a
+          v-for="x in experiences"
+          :key="x.name"
+          href="#"
+          class="promo"
+          @click.prevent
+        >
+          <div class="promo__img">
+            <img :src="x.img" :alt="x.name" @error="hideImg" />
+          </div>
+
+          <div class="promo__info">
+            <div class="promo__top">
+              <strong>{{ x.name }}</strong>
+              <span>${{ x.price }}</span>
+            </div>
+
+            <p>{{ x.desc }}</p>
+          </div>
+        </a>
+
+        <button type="button" class="btn btn--outline full" @click.prevent>
+          View all experiences
+        </button>
       </aside>
-    </div>
+    </main>
 
     <AppFooter />
   </div>
 </template>
 
 <style scoped>
-.confirmation-page { background: #fff; color: #27273f; }
+.done-page {
+  background: #fff;
+  color: #27273f;
+}
 
-.container {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 3rem;
-  max-width: 1160px;
+.layout {
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 2rem 5% 4rem;
-}
-
-.success-banner {
-  background: #e8f7f2;
-  border: 1px solid #9fe0cc;
-  color: #1d7a5c;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 12px 16px;
-  border-radius: 6px;
-  margin-bottom: 1.5rem;
-}
-
-.page-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
-.confirmation-id { font-size: 0.75rem; color: #6e7491; margin-bottom: 12px; }
-.thanks-text { font-size: 0.78rem; line-height: 1.6; color: #52526b; margin-bottom: 2rem; }
-.thanks-text a { color: #605dec; text-decoration: none; }
-
-.section { margin-bottom: 2rem; }
-.section-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; }
-
-.flight-block { margin-bottom: 1.25rem; }
-.flight-date { font-size: 0.7rem; color: #6e7491; margin-bottom: 8px; }
-.flight-card {
+  padding: 2rem 1.5rem 4rem;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
-  align-items: center;
-  gap: 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 12px 16px;
+  grid-template-columns: 1fr 280px;
+  gap: 48px;
+  align-items: start;
 }
-.flight-airline { display: flex; align-items: center; gap: 8px; }
-.airline-logo img { width: 28px; height: 28px; object-fit: contain; }
-.airline-name { display: flex; flex-direction: column; font-size: 0.75rem; }
-.airline-name span { font-size: 0.65rem; color: #6e7491; }
-.flight-times, .flight-stops, .flight-price { display: flex; flex-direction: column; font-size: 0.75rem; }
-.flight-times span, .flight-stops span, .flight-price span { font-size: 0.65rem; color: #6e7491; }
-.flight-meta { font-size: 0.68rem; color: #6e7491; margin-top: 8px; }
 
-.price-table { display: flex; flex-direction: column; gap: 10px; font-size: 0.78rem; }
-.price-row { display: flex; justify-content: space-between; color: #52526b; }
-.price-row--total { border-top: 1px solid #e5e7eb; padding-top: 10px; font-weight: 700; color: #27273f; }
+.banner {
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  border: 1px solid #9ee3cf;
+  border-radius: 4px;
+  background: #e7faf4;
+  color: #1e8a6c;
+  font-size: 0.68rem;
+}
 
-.visa-card {
-  width: 220px;
-  height: 130px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #e84a8a, #d6336c);
+.hello {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #605dec;
+  margin: 0 0 6px;
+}
+
+.conf {
+  font-size: 0.72rem;
+  margin: 0 0 8px;
+}
+
+.thanks {
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: #6e7491;
+  margin: 0 0 24px;
+}
+
+.thanks a,
+.link {
+  color: #605dec;
+}
+
+.title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #605dec;
+  margin: 26px 0 10px;
+}
+
+.muted {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #6e7491;
+  margin: 0 0 12px;
+}
+
+.summary-leg {
+  margin-bottom: 14px;
+}
+
+.summary-leg h3 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.flight-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 10px;
+  border: 1px solid #e0e3ef;
+  border-radius: 6px;
+  font-size: 0.68rem;
+}
+
+.logo {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #605dec;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #e0e3ef;
+}
+
+.logo img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.col span {
+  font-size: 0.6rem;
+  color: #7c8db0;
+}
+
+.col--right {
+  text-align: right;
+}
+
+.seat-line {
+  font-size: 0.62rem;
+  color: #7c8db0;
+  margin: 6px 0 0;
+}
+
+.prices {
+  margin: 0;
+  max-width: 420px;
+}
+
+.prices > div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 0.7rem;
+  color: #6e7491;
+}
+
+.prices dt,
+.prices dd {
+  margin: 0;
+}
+
+.prices .total {
+  padding-top: 8px;
+  border-top: 1px solid #e0e3ef;
+  font-weight: 700;
+  color: #27273f;
+}
+
+.card {
+  position: relative;
+  width: 210px;
+  height: 118px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ee5f87, #f47ca0);
   color: #fff;
-  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: relative;
 }
-.visa-logo { font-weight: 800; font-style: italic; font-size: 1.2rem; }
-.visa-name { font-size: 0.7rem; opacity: 0.9; }
-.visa-number { font-size: 0.8rem; letter-spacing: 1px; }
-.visa-exp { font-size: 0.65rem; position: absolute; bottom: 16px; right: 16px; }
 
-.share-desc { font-size: 0.75rem; color: #6e7491; margin-bottom: 10px; }
-.share-row { margin-bottom: 8px; }
-.share-row input {
-  width: 100%;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  padding: 10px 12px;
-  font-size: 0.75rem;
-  outline: none;
+.card__brand {
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.1rem;
 }
-.share-row input:focus { border-color: #605dec; }
-.share-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+
+.card__name {
+  font-size: 0.65rem;
+}
+
+.card__num {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+}
+
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.share input {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #cbd2e9;
+  border-radius: 4px;
+  font-size: 0.68rem;
+}
+
+.share input:focus {
+  outline: none;
+  border-color: #605dec;
+}
+
+.share__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.link {
+  background: none;
+  border: none;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.ok {
+  font-size: 0.65rem;
+  color: #1e8a6c;
+  margin: 0;
+}
+
+.map {
+  padding: 0;
+}
+
+.map__box {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eef0ff;
+  border: 1px solid #d9dcff;
+  box-shadow: 0 6px 24px rgba(96, 93, 236, 0.14);
+}
+
+.map__svg {
+  width: 100%;
+  aspect-ratio: 1000 / 300;
+  display: block;
+}
+
+.route-label {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #2a209c;
+  letter-spacing: 1px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+}
+
+.again {
+  margin-top: 28px;
+}
 
 .btn {
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 500;
   cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
 }
-.btn--primary { background: #605dec; border: 1px solid #605dec; color: #fff; }
-.btn--primary:hover { background: #4b44c9; }
-.btn--outline { background: #fff; border: 1px solid #605dec; color: #605dec; }
-.btn--outline:hover { background: #f0f0ff; }
-.btn--link { background: transparent; border: none; color: #605dec; padding: 0; }
-.full-width { width: 100%; margin-bottom: 1.5rem; }
 
-/* Peta + garis rute */
-.map-box {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-  background: #e6e3f5;
-  aspect-ratio: 600 / 260;
+.btn--primary {
+  background: #605dec;
+  border: 1px solid #605dec;
+  color: #fff;
 }
-.map-img {
+
+.btn--primary:hover {
+  background: #4f4ad6;
+}
+
+.btn--outline {
+  background: #fff;
+  border: 1px solid #605dec;
+  color: #605dec;
+}
+
+.btn--outline:hover {
+  background: #f0f0ff;
+}
+
+.full {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.aside__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #605dec;
+  margin: 0 0 6px;
+}
+
+.aside__title--gap {
+  margin-top: 28px;
+}
+
+.promo {
+  display: block;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(39, 39, 63, 0.12);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.promo__img {
+  height: 104px;
+  background: linear-gradient(135deg, #c9c7fb, #e7e6ff);
+}
+
+.promo__img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0.9;
-}
-.map-route {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.map-point {
-  position: absolute;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #605dec;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 2px 5px;
-  border-radius: 3px;
-}
-.map-point--from { left: 20%; top: 52%; }
-.map-point--to { left: 73%; top: 52%; }
-.map-plane {
-  position: absolute;
-  left: 50%;
-  top: 34%;
-  transform: translate(-50%, -50%) rotate(18deg);
-  font-size: 0.95rem;
-  color: #605dec;
 }
 
-/* Sidebar */
-.aside-header { margin-bottom: 1rem; }
-.aside-header.mt { margin-top: 1.5rem; }
-.aside-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
-.aside-desc { font-size: 0.72rem; color: #6e7491; line-height: 1.5; }
-
-.promo-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 1rem;
-  background: #fff;
-  text-decoration: none;
-  color: inherit;
-  display: block;
+.promo__info {
+  padding: 8px 10px 10px;
 }
-.promo-card:hover { border-color: #605dec; }
-.promo-img { width: 100%; height: 130px; object-fit: cover; display: block; }
-.promo-info { padding: 10px 12px; }
-.promo-top { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 4px; }
-.promo-info p { font-size: 0.68rem; color: #6e7491; }
+
+.promo__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+}
+
+.promo__top span {
+  color: #6e7491;
+}
+
+.promo p {
+  font-size: 0.6rem;
+  line-height: 1.4;
+  color: #6e7491;
+  margin: 4px 0 0;
+}
 
 @media (max-width: 900px) {
-  .container { grid-template-columns: 1fr; }
-  .flight-card { grid-template-columns: 1fr 1fr; }
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
