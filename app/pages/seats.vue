@@ -64,12 +64,15 @@ const isLastLeg = computed(() => activeLeg.value === 'arrive' || !store.searchPa
 const nextLabel = computed(() => (isLastLeg.value ? 'Payment method' : 'Next flight'))
 
 // Kursi terisi diambil dari API
-const FLIGHT_ID = { depart: 144, arrive: 239 } // IC contoh
+const FLIGHT_ID = computed(() => ({
+  depart: store.selectedFlight?.id ?? 144,
+  arrive: store.selectedReturnFlight?.id ?? 239,
+}))
 
 const { data: bookings } = await useFetch<{ seat_number: string }[]>(
   'https://databasesample.com/mock/air-travel-insights/bookings',
   {
-    query: { flight_id: computed(() => FLIGHT_ID[activeLeg.value]) },
+    query: { flight_id: computed(() => FLIGHT_ID.value[activeLeg.value]) },
     default: () => [],
   },
 )
