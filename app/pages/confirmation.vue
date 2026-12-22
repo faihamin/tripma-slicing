@@ -187,6 +187,8 @@ function hideImg(e: Event) {
           </div>
         </dl>
 
+        <TripExtras/>
+
         <h2 class="title">Payment method</h2>
 
         <div class="card">

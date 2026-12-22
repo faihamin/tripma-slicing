@@ -63,24 +63,21 @@ const isLastLeg = computed(() => activeLeg.value === 'arrive' || !store.searchPa
 // Label tombol utama: "Next flight" lalu "Payment method" di penerbangan terakhir
 const nextLabel = computed(() => (isLastLeg.value ? 'Payment method' : 'Next flight'))
 
-// Kursi terisi: baris 1–24 persis seperti papan Figma (T = terisi), baris 25+ pola dummy
-// Business: kolom A B | E F   ·   Economy: kolom A B C | D E F (spasi = pemisah lorong)
-const TAKEN_MAP: Record<number, string> = {
-  1: '.T|T.', 2: '..|TT', 3: 'T.|..', 4: '..|..', 5: '..|..',
-  6: '...|T.T', 7: '..T|..T', 8: '.TT|T.T', 9: 'TT.|T..', 10: '.T.|..T',
-  11: 'T..|..T', 12: '..T|...', 13: 'T..|T.T', 14: 'TT.|T.T', 15: '.T.|...',
-  16: 'T..|T.T', 17: '..T|..T', 18: 'T.T|...', 19: 'TTT|T.T', 20: 'T..|T.T',
-  21: 'T.T|...', 22: '...|T.T', 23: 'TT.|T.T', 24: '...|..T',
-}
+// Kursi terisi diambil dari API
+const FLIGHT_ID = { depart: 144, arrive: 239 } // IC contoh
+
+const { data: bookings } = await useFetch<{ seat_number: string }[]>(
+  'https://databasesample.com/mock/air-travel-insights/bookings',
+  {
+    query: { flight_id: computed(() => FLIGHT_ID[activeLeg.value]) },
+    default: () => [],
+  },
+)
+
+const bookedSeats = computed(() => new Set(bookings.value.map((b) => b.seat_number)))
+
 function isTaken(row: number, letter: string) {
-  const pattern = TAKEN_MAP[row]
-  if (pattern) {
-    const cells = pattern.replace('|', '')
-    const order = zoneOf(row) === 'Business' ? ['A', 'B', 'E', 'F'] : ['A', 'B', 'C', 'D', 'E', 'F']
-    return cells[order.indexOf(letter)] === 'T'
-  }
-  const idx = letter.charCodeAt(0) - 65
-  return (row * 3 + idx * 5) % 6 === 0
+  return bookedSeats.value.has(`${row}${letter}`)
 }
 
 function applySeat(id: string) {

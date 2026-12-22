@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { airApi } from '~/composables/useAirApi'
 
 export interface SearchParams {
   from: string
@@ -21,6 +22,8 @@ export interface PassengerData {
 
 export interface Flight {
   id: number
+  flightNumber?: string
+  aircraft?: string
   airline: string
   logo: string
   duration: string
@@ -252,7 +255,44 @@ export const useFlightStore = defineStore('flight', () => {
     return DESTINATION_DATA[searchParams.value.to] ?? DEFAULT_DATA
   })
 
-  const flights = computed<Flight[]>(() => currentData.value.flights)
+  const apiFlights = ref<Flight[]>([])
+
+  // Data API dipakai kalau rutenya ada, selain itu data dummy
+  const flights = computed<Flight[]>(() =>
+    apiFlights.value.length ? apiFlights.value : currentData.value.flights,
+  )
+
+  watch(
+    () => `${searchParams.value.from}-${searchParams.value.to}`,
+    async (route) => {
+      apiFlights.value = []
+      const { from, to } = searchParams.value
+      if (!from || !to) return
+
+      try {
+        const rows = await airApi.flights({ departure_airport: from, arrival_airport: to })
+        // abaikan kalau rute sudah diganti saat menunggu
+        if (route !== `${searchParams.value.from}-${searchParams.value.to}`) return
+
+        const dummy = DEFAULT_DATA.flights
+        apiFlights.value = rows.map((row, i) => {
+          const name = row.airline?.name ?? row.flight_number
+          return {
+            ...dummy[i % dummy.length]!, // jam, harga, durasi tetap dummy
+            id: row.id,
+            flightNumber: row.flight_number,
+            aircraft: row.aircraft_model,
+            airline: name,
+            logo: '✈️',
+            logoSrc: AIRLINE_LOGOS[name] ?? '',
+          }
+        })
+        selectedFlightId.value = apiFlights.value[0]?.id ?? null
+      } catch (e) {
+        console.error('Gagal memuat penerbangan', e)
+      }
+    },
+  )
   const hotels = computed<Hotel[]>(() => currentData.value.hotels)
   const alsoSearched = computed<Destination[]>(() => currentData.value.alsoSearched)
 
@@ -318,11 +358,46 @@ export const useFlightStore = defineStore('flight', () => {
     if (leg === 'depart') passenger.value.seatNumber = seat
   }
 
+  async function sendBooking() {
+    // simpan dulu nilainya, supaya tidak ikut berubah kalau form direset
+    const p = { ...passenger.value }
+    const legs = [{ flight: selectedFlight.value, seat: seats.value.depart }]
+    if (searchParams.value.roundTrip) {
+      legs.push({ flight: selectedReturnFlight.value, seat: seats.value.arrive })
+    }
+
+    try {
+      const orang = await airApi.createPassenger({
+        full_name: `${p.firstName} ${p.lastName}`,
+        email: p.email,
+        phone_number: p.phone,
+      })
+      console.log('Penumpang terkirim', orang)
+
+      for (const { flight, seat } of legs) {
+        if (!flight || !seat) continue
+        const hasil = await airApi.createBooking({
+          flight_id: flight.id,
+          passenger_id: orang.id,
+          payment_method: 'credit_card', // contoh
+          seat_number: seat,
+          booking_date: new Date().toISOString(),
+          total_price: flight.price,
+        })
+        console.log('Booking terkirim', hasil)
+      }
+    } catch (e) {
+      console.error('Gagal mengirim data', e)
+    }
+  }
+
   function confirmBooking() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
     let code = ''
     for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)]
-    bookingRef.value = `TRP-${code}`
+    bookingRef.value = `TRIP-${code}`
+
+    sendBooking()
   }
 
   // Mulai booking baru: kosongkan pilihan, pencarian, dan data penumpang
