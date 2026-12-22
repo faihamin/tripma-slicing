@@ -36,10 +36,10 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
           <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Tripma for iOS</a>
           <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Mobile site</a>
           <div class="mt-1.5 flex flex-col gap-2">
-            <a href="#">
+            <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">
               <img src="/images/badges/app-store-badge.webp" alt="Download on the App Store" class="block h-8 w-auto" />
             </a>
-            <a href="#">
+            <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">
               <img src="/images/badges/google-play-badge.webp" alt="Get it on Google Play" class="block h-8 w-auto" />
             </a>
           </div>
