@@ -142,9 +142,8 @@
   line-height: 1.5;
 }
 
-/* ganti dengan gambar asli */
-.deal-card__img--shanghai { background-image: url('/images/deals-shanghai.jpg'); }
-.deal-card__img--sydney { background-image: url('/images/deals-sydney.jpg'); }
-.deal-card__img--kyoto { background-image: url('/images/deals-kyoto.jpg'); }
-.deal-card__img--kenya { background-image: url('/images/deals-kenya.jpg'); }
+.deal-card__img--shanghai { background-image: url('/images/cover/deals-shanghai.webp'); }
+.deal-card__img--sydney { background-image: url('/images/cover/deals-sydney.webp'); }
+.deal-card__img--kyoto { background-image: url('/images/cover/deals-kyoto.webp'); }
+.deal-card__img--kenya { background-image: url('/images/cover/deals-kenya.webp'); }
 </style>

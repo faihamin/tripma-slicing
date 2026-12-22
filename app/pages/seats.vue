@@ -132,7 +132,6 @@ function next() {
 
 <template>
   <div class="seats-page">
-    <!-- KIRI: pesawat (ikut scroll) -->
     <section class="plane-col">
       <div class="logo">
         <span class="burger">≡</span>
@@ -149,7 +148,6 @@ function next() {
         <div class="nose"><div class="cockpit"></div></div>
 
         <div class="cabin">
-          <!-- Kartu Business -->
           <div class="cabin-card cabin-card--business">
             <template v-for="row in BUSINESS_ROWS" :key="row">
               <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
@@ -188,7 +186,6 @@ function next() {
             </template>
           </div>
 
-          <!-- Kartu Economy -->
           <div class="cabin-card cabin-card--economy">
             <template v-for="row in ECONOMY_ROWS" :key="row">
               <div v-if="EXIT_BEFORE.includes(row)" class="exit-row">
@@ -233,7 +230,6 @@ function next() {
       </div>
     </section>
 
-    <!-- KANAN: panel sticky -->
     <aside class="right-panel">
       <div class="route-bar">
         <div class="route-bar__route">
@@ -271,7 +267,7 @@ function next() {
 
       <div class="classes">
         <div class="class-card" @click="chooseClass('Economy')">
-          <img src="/images/Economy_Seats.png" alt="Economy seats" class="seat-illu" />
+          <img src="/images/illustrations/economy-seats.webp" alt="Economy seats" class="seat-illu" />
           <h3>
             Economy
             <span v-if="ticketClass === 'Economy'" class="badge">Selected</span>
@@ -286,7 +282,7 @@ function next() {
         </div>
 
         <div class="class-card" @click="chooseClass('Business')">
-          <img src="/images/Business_Seats.png" alt="Business class seats" class="seat-illu" />
+          <img src="/images/illustrations/business-seats.webp" alt="Business class seats" class="seat-illu" />
           <h3>
             Business class
             <span v-if="ticketClass === 'Business'" class="badge badge--business">Selected</span>
@@ -327,7 +323,6 @@ function next() {
       </div>
     </aside>
 
-    <!-- Modal upgrade -->
     <div v-if="showUpgrade" class="overlay" @click.self="cancelUpgrade">
       <div class="modal">
         <h3>Upgrade seat</h3>
@@ -351,7 +346,6 @@ function next() {
   overflow-x: clip;
 }
 
-/* ====== KIRI ====== */
 .plane-col {
   position: relative;
   z-index: 1;
@@ -560,7 +554,6 @@ function next() {
 }
 .exit-icon { font-size: 0.85rem; }
 
-/* ====== KANAN (sticky) ====== */
 .right-panel {
   position: sticky;
   top: 0;
@@ -705,7 +698,6 @@ function next() {
 .btn--primary:hover { background: #4f4ad6; }
 .btn--disabled { background: #eceef5; border: 1px solid #e0e3ef; color: #a0a6bd; cursor: not-allowed; }
 
-/* ====== MODAL ====== */
 .overlay {
   position: fixed;
   inset: 0;

@@ -14,14 +14,12 @@ const methods = [
 ]
 const method = ref('card')
 
-// Form kartu
 const billingSame = ref(true)
 const cardName = ref('')
 const cardNumber = ref('')
 const expiry = ref('')
 const ccv = ref('')
 
-// Akun
 const saveAccount = ref(false)
 const email = ref('')
 const password = ref('')
@@ -37,7 +35,6 @@ watch(billingSame, (on) => {
   if (on && !cardName.value && passengerName.value) cardName.value = passengerName.value
 })
 
-// Handler input (dibersihkan supaya hanya angka)
 function onCardNumber(e: Event) {
   const el = e.target as HTMLInputElement
   cardNumber.value = el.value.replace(/\D/g, '').slice(0, 16)
@@ -55,7 +52,6 @@ function onCcv(e: Event) {
   el.value = ccv.value
 }
 
-// Validasi
 const cardValid = computed(
   () =>
     cardName.value.trim().length > 0 &&
@@ -118,12 +114,10 @@ function pay() {
     <AppHeader />
 
     <main class="pay-layout">
-      <!-- KIRI: form -->
       <section class="pay-form">
         <h1>Payment method</h1>
         <p class="lead">Select a payment method below. Tripma processes your payment securely with end-to-end encryption.</p>
 
-        <!-- Tab metode -->
         <div class="methods" role="tablist">
           <button
             v-for="m in methods"
@@ -150,7 +144,6 @@ function pay() {
           </button>
         </div>
 
-        <!-- Credit card -->
         <template v-if="method === 'card'">
           <h2>Credit card details</h2>
 
@@ -231,11 +224,7 @@ function pay() {
               autocomplete="new-password"
             />
             <button type="button" class="eye" :aria-label="showPw ? 'Hide password' : 'Show password'" @click="showPw = !showPw">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
-                <circle cx="12" cy="12" r="3" />
-                <path v-if="showPw" d="M3 3l18 18" />
-              </svg>
+              <img :src="showPw ? '/images/icons/eye-off.svg' : '/images/icons/eye.svg'" alt="" width="15" height="15" />
             </button>
           </div>
           <small v-if="saveAccount && showErr('password')" class="err">{{ errors.password }}</small>
@@ -279,7 +268,6 @@ function pay() {
         </div>
       </section>
 
-      <!-- KANAN: ringkasan -->
       <aside class="summary">
         <div class="flights-card">
           <div v-for="l in legs" :key="l.leg" class="flight">
@@ -338,7 +326,6 @@ function pay() {
   align-items: start;
 }
 
-/* ====== FORM ====== */
 .pay-form h1 {
   font-size: 1.05rem;
   font-weight: 600;
@@ -366,7 +353,6 @@ function pay() {
 .link { color: #605dec; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 
-/* Tab metode */
 .methods {
   display: flex;
   border: 1px solid #605dec;
@@ -396,7 +382,6 @@ function pay() {
 .glyph { font-size: 0.72rem; font-weight: 700; line-height: 1; }
 .glyph--italic { font-style: italic; }
 
-/* Checkbox */
 .check {
   display: flex;
   align-items: center;
@@ -413,7 +398,6 @@ function pay() {
   margin: 0;
 }
 
-/* Input */
 .field {
   display: block;
   width: 100%;
@@ -489,7 +473,6 @@ function pay() {
   color: #6e7491;
 }
 
-/* Divider "or" */
 .or {
   display: flex;
   align-items: center;
@@ -506,7 +489,6 @@ function pay() {
   background: #e0e3ef;
 }
 
-/* Tombol sosial */
 .social {
   display: flex;
   align-items: center;
@@ -539,7 +521,6 @@ function pay() {
 
 .policy-title { margin-top: 34px !important; }
 
-/* Tombol */
 .btn {
   padding: 9px 16px;
   border-radius: 4px;
@@ -560,7 +541,6 @@ function pay() {
   margin-top: 26px;
 }
 
-/* ====== RINGKASAN ====== */
 .summary {
   position: sticky;
   top: 24px;

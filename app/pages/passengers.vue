@@ -212,7 +212,7 @@ function selectSeats() {
         </div>
 
         <button type="button" class="btn" :class="isFormValid ? 'btn--primary' : 'btn--disabled'" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
-        <img src="/images/luggage.png" alt="Baggage" class="luggage" />
+        <img src="/images/illustrations/luggage.webp" alt="Baggage" class="luggage" />
       </aside>
     </div>
     <AppFooter />

@@ -37,10 +37,10 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
           <a href="#">Mobile site</a>
           <div class="store-badges">
             <a href="#" class="store-badge">
-              <img src="/images/app-store-badge.png" alt="Download on the App Store" />
+              <img src="/images/badges/app-store-badge.webp" alt="Download on the App Store" />
             </a>
             <a href="#" class="store-badge">
-              <img src="/images/google-play-badge.png" alt="Get it on Google Play" />
+              <img src="/images/badges/google-play-badge.webp" alt="Get it on Google Play" />
             </a>
           </div>
         </div>
@@ -49,15 +49,15 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
       <div class="footer-bottom">
         <div class="social-icons">
   <a href="#" aria-label="Twitter">
-    <img src="/images/icon-twitter.png" alt="Twitter" />
+    <img src="/images/icons/icon-twitter.webp" alt="Twitter" />
   </a>
 
   <a href="#" aria-label="Instagram">
-    <img src="/images/icon-instagram.png" alt="Instagram" />
+    <img src="/images/icons/icon-instagram.webp" alt="Instagram" />
   </a>
 
   <a href="#" aria-label="Facebook">
-    <img src="/images/icon-facebook.png" alt="Facebook" />
+    <img src="/images/icons/icon-facebook.webp" alt="Facebook" />
   </a>
 </div>
         <span class="copyright">© 2020 Tripma incorporated</span>

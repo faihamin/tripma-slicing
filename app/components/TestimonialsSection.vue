@@ -82,9 +82,9 @@
   flex-shrink: 0;
 }
 
-.testimonial__avatar--yifei { background-image: url('/images/avatar-yifei.jpg'); }
-.testimonial__avatar--kaori { background-image: url('/images/avatar-kaori.jpg'); }
-.testimonial__avatar--anthony { background-image: url('/images/avatar-anthony.jpg'); }
+.testimonial__avatar--yifei { background-image: url('/images/avatar/avatar-yifei.webp'); }
+.testimonial__avatar--kaori { background-image: url('/images/avatar/avatar-kaori.webp'); }
+.testimonial__avatar--anthony { background-image: url('/images/avatar/avatar-anthony.webp'); }
 
 .testimonial__user strong {
   font-size: 0.85rem;

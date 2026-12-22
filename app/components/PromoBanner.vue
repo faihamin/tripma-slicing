@@ -1,7 +1,7 @@
 <template>
   <section class="promo-banner">
     <div class="promo-banner__inner">
-      <img src="/images/places-maldives.jpg" alt="Maldives" class="promo-banner__img" />
+      <img src="/images/cover/places-maldives.webp" alt="Maldives" class="promo-banner__img" />
     </div>
   </section>
 </template>

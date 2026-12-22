@@ -12,7 +12,6 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<AuthUser | null>(null)
   const showLoginModal = ref(false)
 
-  // Mengambil data login dari localStorage
   if (import.meta.client) {
     const savedUser = localStorage.getItem('tripma-user')
 

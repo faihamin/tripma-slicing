@@ -659,7 +659,6 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
       </aside>
     </div>
 
-    <!-- Peta rute: pas dengan bingkai -->
     <div class="route-map">
       <div class="route-map__box">
         <svg viewBox="0 0 1000 300" class="route-map__svg" preserveAspectRatio="xMidYMid meet">
@@ -674,7 +673,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
           </defs>
 
           <image
-            href="/images/hero-map.png"
+            href="/images/background/hero-map.webp"
             x="0" y="0" width="1000" height="300"
             preserveAspectRatio="xMidYMid meet"
           />
@@ -1006,8 +1005,6 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
 .summary-btn { padding: 10px 16px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 .summary-btn--primary { background: var(--color-primary); border: none; color: #fff; }
 
-/* Peta rute — rasio pas dengan bingkai */
-/* Peta rute tanpa bingkai */
 .route-map {
   padding: 0 5% 2rem;
 }

@@ -12,6 +12,7 @@ const showUserMenu = ref(false)
 
 const email = ref('')
 const password = ref('')
+const showPassword = ref(false)
 const agreeTerms = ref(false)
 const dealAlerts = ref(false)
 const error = ref('')
@@ -23,7 +24,6 @@ const showModal = computed({
   set: (v) => (auth.showLoginModal = v)
 })
 
-// Avatar pengguna
 const avatarUrl = computed(() => {
   if (auth.user?.avatar) {
     return auth.user.avatar
@@ -34,7 +34,6 @@ const avatarUrl = computed(() => {
   return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=605dec&color=fff&size=64`
 })
 
-// Memilih foto profil
 function handlePhotoChange(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
@@ -164,7 +163,6 @@ function logout() {
         <div class="navbar__actions">
           <span class="navbar__static">My trips</span>
 
-          <!-- Jika sudah login -->
           <div v-if="auth.isLoggedIn" class="user-menu">
             <button
               class="avatar-btn"
@@ -195,7 +193,6 @@ function logout() {
             </div>
           </div>
 
-          <!-- Jika belum login -->
           <template v-else>
             <button
               class="btn btn--ghost"
@@ -215,7 +212,6 @@ function logout() {
       </div>
     </nav>
 
-    <!-- Modal Login -->
     <div
       v-if="showModal"
       class="modal-overlay"
@@ -257,15 +253,24 @@ function logout() {
             autocomplete="email"
           />
 
-          <input
-            v-model="password"
-            class="modal__input"
-            type="password"
-            placeholder="Password"
-            autocomplete="current-password"
-          />
+          <div class="password-field">
+            <input
+              v-model="password"
+              class="modal__input"
+              :type="showPassword ? 'text' : 'password'"
+              placeholder="Password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="password-field__toggle"
+              :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              @click="showPassword = !showPassword"
+            >
+              <img :src="showPassword ? '/images/icons/eye-off.svg' : '/images/icons/eye.svg'" alt="" width="18" height="18" />
+            </button>
+          </div>
 
-          <!-- Upload foto profil -->
           <label class="profile-upload">
             <span>Foto profil (opsional)</span>
 
@@ -283,7 +288,6 @@ function logout() {
             />
           </label>
 
-          <!-- Ketentuan Sign Up -->
           <template v-if="modalMode === 'signup'">
             <label class="modal__check">
               <input
@@ -364,6 +368,24 @@ function logout() {
 </template>
 
 <style scoped>
+.password-field {
+  position: relative;
+}
+.password-field__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  height: 32px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
 .promo {
   display: flex;
   justify-content: center;

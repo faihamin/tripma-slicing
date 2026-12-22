@@ -1,5 +1,4 @@
 :root {
-  /* --- existing tokens --- */
   --color-primary: #605DEC;
   --color-primary-dark: #4b44c9;
   --color-promo: #5b50d6;
@@ -12,7 +11,6 @@
   --space-md: 16px;
   --space-lg: 24px;
 
-  /* --- extended tokens --- */
   --color-primary-hover: var(--color-primary-dark);
   --color-primary-soft: #f0f0ff;
 

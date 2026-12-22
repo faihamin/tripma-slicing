@@ -33,7 +33,6 @@ function bookAnother() {
   navigateTo('/')
 }
 
-/* ---------- Map: airport coordinates (1000 x 300 viewBox) ---------- */
 const AIRPORT_COORDS: Record<string, [number, number]> = {
   NRT: [760, 150],
   HND: [765, 155],
@@ -84,15 +83,15 @@ const toLabel = computed(() => ({
 }))
 
 const hotels = [
-  { name: 'Ryokan Japan', price: 429, desc: 'Enjoy views of the garden from your room', img: '/images/ryokan-japan.jpg' },
-  { name: 'Bessho SASA', price: 529, desc: 'Japanese ryokan with private onsen bath', img: '/images/besho-sasa.jpg' },
-  { name: 'HOTEL THE FLAG 大阪心斎橋', price: 139, desc: 'Modern hotel in the heart of Osaka', img: '/images/flights-hotel-maihama.jpg' },
-  { name: '9 Hours Shinjuku', price: 59, desc: 'A convenient capsule hotel at Shinjuku station', img: '/images/flights-hotel-shinjuku.jpg' },
+  { name: 'Ryokan Japan', price: 429, desc: 'Enjoy views of the garden from your room', img: '/images/cover/ryokan-japan.webp' },
+  { name: 'Bessho SASA', price: 529, desc: 'Japanese ryokan with private onsen bath', img: '/images/cover/besho-sasa.webp' },
+  { name: 'HOTEL THE FLAG 大阪心斎橋', price: 139, desc: 'Modern hotel in the heart of Osaka', img: '/images/cover/flights-hotel-maihama.webp' },
+  { name: '9 Hours Shinjuku', price: 59, desc: 'A convenient capsule hotel at Shinjuku station', img: '/images/cover/flights-hotel-shinjuku.webp' },
 ]
 
 const experiences = [
-  { name: 'Nihon Kimono', price: 89, desc: 'Wear the national dress of Japan around the city', img: '/images/nihon-kimono.jpg' },
-  { name: 'TeamLab Borderless', price: 39, desc: 'A modern sensory experience of light and sound', img: '/images/teamlab.jpg' },
+  { name: 'Nihon Kimono', price: 89, desc: 'Wear the national dress of Japan around the city', img: '/images/cover/nihon-kimono.webp' },
+  { name: 'TeamLab Borderless', price: 39, desc: 'A modern sensory experience of light and sound', img: '/images/cover/teamlab.webp' },
 ]
 
 function hideImg(e: Event) {
@@ -251,7 +250,7 @@ function hideImg(e: Event) {
               </defs>
 
               <image
-                href="/images/hero-map2.png"
+                href="/images/background/hero-map2.webp"
                 x="0"
                 y="0"
                 width="1000"
@@ -259,13 +258,11 @@ function hideImg(e: Event) {
                 preserveAspectRatio="xMidYMid meet"
               />
 
-              <!-- Subtle graticule -->
               <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.75">
                 <line v-for="x in [200, 400, 600, 800]" :key="`v${x}`" :x1="x" y1="0" :x2="x" y2="300" />
                 <line v-for="y in [100, 200]" :key="`h${y}`" x1="0" :y1="y" x2="1000" :y2="y" />
               </g>
 
-              <!-- Route arc -->
               <path
                 :d="routePath"
                 fill="none"
@@ -275,7 +272,6 @@ function hideImg(e: Event) {
                 filter="url(#routeShadow)"
               />
 
-              <!-- Endpoint markers -->
               <circle
                 :cx="fromPos[0]"
                 :cy="fromPos[1]"
@@ -293,7 +289,6 @@ function hideImg(e: Event) {
                 stroke-width="2"
               />
 
-              <!-- Labels -->
               <text :x="fromLabel.x" :y="fromLabel.y" class="route-label">
                 {{ sp.from || 'NRT' }}
               </text>

@@ -112,12 +112,11 @@ function onSearch() {
 
 <template>
   <section class="hero">
-    <img src="/images/hero-map1.png" alt="" class="hero__map" aria-hidden="true" />
+    <img src="/images/background/hero-map1.webp" alt="" class="hero__map" aria-hidden="true" />
 
     <h1 class="hero__title">It's more than<br />just a trip</h1>
 
     <form class="search" @submit.prevent="onSearch">
-      <!-- FROM -->
       <div class="search__field" @click="showFrom = !showFrom">
         <span class="search__icon">✈</span>
         <input type="text" placeholder="From where?" :value="store.searchParams.from" readonly />
@@ -133,7 +132,6 @@ function onSearch() {
         </ul>
       </div>
 
-      <!-- TO -->
       <div class="search__field" @click="showTo = !showTo">
         <span class="search__icon">✈</span>
         <input type="text" placeholder="Where to?" :value="store.searchParams.to" readonly />
@@ -149,7 +147,6 @@ function onSearch() {
         </ul>
       </div>
 
-      <!-- DATES -->
       <div class="search__field search__field--dates" @click="showDates = !showDates">
         <span class="search__icon">📅</span>
         <input type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
@@ -200,7 +197,6 @@ function onSearch() {
         </div>
       </div>
 
-      <!-- PASSENGERS -->
       <div class="search__field search__field--small" @click="showPassengers = !showPassengers">
         <span class="search__icon">👤</span>
         <input type="text" :value="passengerLabel" readonly />

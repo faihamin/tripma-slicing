@@ -124,7 +124,7 @@
   cursor: pointer;
 }
 
-.place-card__img--maldives { background-image: url('/images/places-maldives.jpg'); }
-.place-card__img--morocco { background-image: url('/images/places-morocco.jpg'); }
-.place-card__img--mongolia { background-image: url('/images/places-mongolia.jpg'); }
+.place-card__img--maldives { background-image: url('/images/cover/places-maldives.webp'); }
+.place-card__img--morocco { background-image: url('/images/cover/places-morocco.webp'); }
+.place-card__img--mongolia { background-image: url('/images/cover/places-mongolia.webp'); }
 </style>
