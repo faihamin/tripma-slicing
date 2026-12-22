@@ -8,160 +8,60 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
 </script>
 
 <template>
-  <footer class="app-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <h3>Tripma</h3>
+  <footer class="border-t border-[#e5e7eb] bg-white px-[5%] pt-12 pb-6">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="mb-10 grid grid-cols-[1.2fr_repeat(4,1fr)] gap-8 max-[901px]:grid-cols-[1fr_1fr]">
+        <div>
+          <h3 class="text-[1.1rem] font-extrabold text-primary">Tripma</h3>
         </div>
 
-        <div class="footer-col">
-          <h4>About</h4>
-          <a v-for="i in about" :key="i" href="#">{{ i }}</a>
+        <div class="flex flex-col gap-2">
+          <h4 class="mb-1 text-[0.75rem] font-bold text-[#27273f]">About</h4>
+          <a v-for="i in about" :key="i" class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer-col">
-          <h4>Partner with us</h4>
-          <a v-for="i in partners" :key="i" href="#">{{ i }}</a>
+        <div class="flex flex-col gap-2">
+          <h4 class="mb-1 text-[0.75rem] font-bold text-[#27273f]">Partner with us</h4>
+          <a v-for="i in partners" :key="i" class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer-col">
-          <h4>Support</h4>
-          <a v-for="i in support" :key="i" href="#">{{ i }}</a>
+        <div class="flex flex-col gap-2">
+          <h4 class="mb-1 text-[0.75rem] font-bold text-[#27273f]">Support</h4>
+          <a v-for="i in support" :key="i" class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">{{ i }}</a>
         </div>
 
-        <div class="footer-col">
-          <h4>Get the app</h4>
-          <a href="#">Tripma for Android</a>
-          <a href="#">Tripma for iOS</a>
-          <a href="#">Mobile site</a>
-          <div class="store-badges">
-            <a href="#" class="store-badge">
-              <img src="/images/badges/app-store-badge.webp" alt="Download on the App Store" />
+        <div class="flex flex-col gap-2">
+          <h4 class="mb-1 text-[0.75rem] font-bold text-[#27273f]">Get the app</h4>
+          <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Tripma for Android</a>
+          <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Tripma for iOS</a>
+          <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Mobile site</a>
+          <div class="mt-1.5 flex flex-col gap-2">
+            <a href="#">
+              <img src="/images/badges/app-store-badge.webp" alt="Download on the App Store" class="block h-8 w-auto" />
             </a>
-            <a href="#" class="store-badge">
-              <img src="/images/badges/google-play-badge.webp" alt="Get it on Google Play" />
+            <a href="#">
+              <img src="/images/badges/google-play-badge.webp" alt="Get it on Google Play" class="block h-8 w-auto" />
             </a>
           </div>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <div class="social-icons">
+      <div class="flex items-center justify-between border-t border-[#e5e7eb] pt-5">
+        <div class="flex items-center gap-4">
   <a href="#" aria-label="Twitter">
-    <img src="/images/icons/icon-twitter.webp" alt="Twitter" />
+    <img src="/images/icons/icon-twitter.webp" alt="Twitter" class="block h-5 w-5 object-contain contrast-150" />
   </a>
 
   <a href="#" aria-label="Instagram">
-    <img src="/images/icons/icon-instagram.webp" alt="Instagram" />
+    <img src="/images/icons/icon-instagram.webp" alt="Instagram" class="block h-5 w-5 object-contain contrast-150" />
   </a>
 
   <a href="#" aria-label="Facebook">
-    <img src="/images/icons/icon-facebook.webp" alt="Facebook" />
+    <img src="/images/icons/icon-facebook.webp" alt="Facebook" class="block h-5 w-5 object-contain contrast-150" />
   </a>
 </div>
-        <span class="copyright">© 2020 Tripma incorporated</span>
+        <span class="text-[0.7rem] text-[#6e7491]">© 2020 Tripma incorporated</span>
       </div>
     </div>
   </footer>
 </template>
-
-<style scoped>
-.app-footer {
-  border-top: 1px solid #e5e7eb;
-  padding: 3rem 5% 1.5rem;
-  background: #fff;
-}
-
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: 1.2fr repeat(4, 1fr);
-  gap: 2rem;
-  margin-bottom: 2.5rem;
-}
-
-.footer-brand h3 {
-  color: #605dec;
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-col h4 {
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: #27273f;
-}
-
-.footer-col a {
-  font-size: 0.7rem;
-  color: #6e7491;
-  text-decoration: none;
-}
-
-.footer-col a:hover {
-  color: #605dec;
-}
-
-.store-badges {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.store-badge img {
-  height: 32px;
-  width: auto;
-  display: block;
-}
-
-.footer-bottom {
-  border-top: 1px solid #e5e7eb;
-  padding-top: 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.social-icons {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.social-icons img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  display: block;
-  opacity: 1;
-  filter: contrast(1.5);
-}
-
-.social-icons a:hover img {
-  opacity: 1;
-}
-
-.copyright {
-  font-size: 0.7rem;
-  color: #6e7491;
-}
-
-@media (max-width: 900px) {
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>
