@@ -5,7 +5,7 @@
     <div class="grid grid-cols-[repeat(3,1fr)] gap-6">
       <div class="testimonial">
         <div class="mb-2 flex items-center gap-3">
-          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/avatar/avatar-yifei.webp')]"></div>
+          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/avatar/avatar-yifei.webp')]"></div>
           <div>
             <strong class="text-[0.85rem] text-text">Yifei Chen</strong>
             <p class="text-[0.7rem] text-muted">Seoul, South Korea | April 2019</p>
@@ -17,7 +17,7 @@
 
       <div class="testimonial">
         <div class="mb-2 flex items-center gap-3">
-          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/avatar/avatar-kaori.webp')]"></div>
+          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/avatar/avatar-kaori.webp')]"></div>
           <div>
             <strong class="text-[0.85rem] text-text">Kaori Yamaguchi</strong>
             <p class="text-[0.7rem] text-muted">Honolulu, Hawaii | February 2017</p>
@@ -29,7 +29,7 @@
 
       <div class="testimonial">
         <div class="mb-2 flex items-center gap-3">
-          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/avatar/avatar-anthony.webp')]"></div>
+          <div class="h-10 w-10 shrink-0 rounded-full bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/avatar/avatar-anthony.webp')]"></div>
           <div>
             <strong class="text-[0.85rem] text-text">Anthony Lewis</strong>
             <p class="text-[0.7rem] text-muted">Berlin, Germany | April 2019</p>

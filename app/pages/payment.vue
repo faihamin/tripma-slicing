@@ -25,10 +25,8 @@ const email = ref('')
 const password = ref('')
 const showPw = ref(false)
 
-// ===== Data dari halaman sebelumnya (store), dihitung di useBooking =====
 const { passengerName, paxCount, legs, upgradeCount, seatUpgrade, subtotal, taxes, total, money } = useBooking()
 
-// Prefill dari data passenger
 if (passengerName.value) cardName.value = passengerName.value
 email.value = store.passenger.email || store.passenger.phone || ''
 watch(billingSame, (on) => {
@@ -101,7 +99,7 @@ const pwStrength = computed(() => {
 
 function pay() {
   if (!canPay.value) {
-    FIELD_KEYS.forEach(touch) // tampilkan semua peringatan
+    FIELD_KEYS.forEach(touch)
     return
   }
   store.confirmBooking()
@@ -110,52 +108,52 @@ function pay() {
 </script>
 
 <template>
-  <div class="pay-page">
+  <div class="bg-white text-[#27273f]">
     <AppHeader />
 
-    <main class="pay-layout">
-      <section class="pay-form">
-        <h1>Payment method</h1>
-        <p class="lead">Select a payment method below. Tripma processes your payment securely with end-to-end encryption.</p>
+    <main class="grid [grid-template-columns:minmax(0,560px)_330px] justify-between gap-[3rem] max-w-[1040px] [margin:0_auto] [padding:2.5rem_2rem_4rem] [align-items:start] max-[901px]:[grid-template-columns:1fr] max-[901px]:[padding:1.5rem_1rem_3rem]">
+      <section>
+        <h1 class="text-[1.05rem] font-semibold text-[#605dec] [margin:0_0_8px]">Payment method</h1>
+        <p class="text-[0.75rem] leading-[1.5] text-[#6e7491] [margin:0_0_14px]">Select a payment method below. Tripma processes your payment securely with end-to-end encryption.</p>
 
-        <div class="methods" role="tablist">
+        <div class="flex border border-solid border-[#605dec] rounded-[4px] overflow-hidden max-[901px]:flex-wrap" role="tablist">
           <button
             v-for="m in methods"
             :key="m.id"
             type="button"
             role="tab"
-            class="method"
+            class="flex-1 flex items-center justify-center gap-[6px] [padding:9px_6px] border-0 [border-right:1px_solid_#605dec] bg-white text-[#605dec] text-[0.68rem] font-semibold cursor-pointer [transition:background_0.15s] last:[border-right:none] [&:hover:not(.active)]:bg-[#f0f0ff] [&.active]:bg-[#605dec] [&.active]:text-white max-[901px]:[flex:1_1_33%] max-[901px]:[border-bottom:1px_solid_#605dec]"
             :class="{ active: method === m.id }"
             :aria-selected="method === m.id"
             @click="method = m.id"
           >
-            <span class="ic">
+            <span class="inline-flex items-center">
               <svg v-if="m.id === 'card'" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" />
               </svg>
-              <b v-else-if="m.id === 'google'" class="glyph">G</b>
+              <b v-else-if="m.id === 'google'" class="text-[0.72rem] font-bold leading-[1]">G</b>
               <svg v-else-if="m.id === 'apple'" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
                 <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
               </svg>
-              <b v-else-if="m.id === 'paypal'" class="glyph glyph--italic">P</b>
-              <b v-else class="glyph">⊗</b>
+              <b v-else-if="m.id === 'paypal'" class="text-[0.72rem] font-bold leading-[1] [font-style:italic]">P</b>
+              <b v-else class="text-[0.72rem] font-bold leading-[1]">⊗</b>
             </span>
             {{ m.label }}
           </button>
         </div>
 
         <template v-if="method === 'card'">
-          <h2>Credit card details</h2>
+          <h2 class="text-[0.8rem] font-semibold text-[#6e7491] [margin:26px_0_10px]">Credit card details</h2>
 
-          <label class="check">
-            <input v-model="billingSame" type="checkbox" />
+          <label class="flex items-center gap-[8px] [margin:0_0_14px] text-[0.68rem] text-[#6e7491] cursor-pointer">
+            <input class="w-[12px] h-[12px] [accent-color:#605dec] m-[0]" v-model="billingSame" type="checkbox" />
             <span>Billing address is same as Passenger 1</span>
           </label>
 
-          <input v-model="cardName" class="field" :class="{ invalid: showErr('cardName') }" type="text" placeholder="Name on card" autocomplete="cc-name" @blur="touch('cardName')" />
-          <small v-if="showErr('cardName')" class="err">{{ errors.cardName }}</small>
+          <input v-model="cardName" class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]" :class="{ invalid: showErr('cardName') }" type="text" placeholder="Name on card" autocomplete="cc-name" @blur="touch('cardName')" />
+          <small v-if="showErr('cardName')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.cardName }}</small>
           <input
-            class="field"
+            class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]"
             :class="{ invalid: showErr('cardNumber') }"
             type="text"
             inputmode="numeric"
@@ -165,12 +163,12 @@ function pay() {
             @input="onCardNumber"
             @blur="touch('cardNumber')"
           />
-          <small v-if="showErr('cardNumber')" class="err">{{ errors.cardNumber }}</small>
+          <small v-if="showErr('cardNumber')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.cardNumber }}</small>
 
-          <div class="row-2">
+          <div class="grid [grid-template-columns:1fr_1fr] gap-[12px]">
             <div>
               <input
-                class="field"
+                class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]"
                 :class="{ invalid: showErr('expiry') }"
                 type="text"
                 inputmode="numeric"
@@ -180,12 +178,12 @@ function pay() {
                 @input="onExpiry"
                 @blur="touch('expiry')"
               />
-              <small v-if="showErr('expiry')" class="err">{{ errors.expiry }}</small>
-              <small v-else class="hint">MM/YY</small>
+              <small v-if="showErr('expiry')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.expiry }}</small>
+              <small v-else class="block [margin:-10px_0_10px] text-[0.55rem] text-[#7c8db0]">MM/YY</small>
             </div>
-            <div class="field-icon">
+            <div class="relative">
               <input
-                class="field"
+                class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] pr-[32px] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]"
                 :class="{ invalid: showErr('ccv') }"
                 type="text"
                 inputmode="numeric"
@@ -195,111 +193,111 @@ function pay() {
                 @input="onCcv"
                 @blur="touch('ccv')"
               />
-              <span class="info" title="3 or 4 digit code on your card">ⓘ</span>
-              <small v-if="showErr('ccv')" class="err">{{ errors.ccv }}</small>
+              <span class="absolute top-[7px] right-[10px] text-[0.8rem] text-[#7c8db0] [cursor:help]" title="3 or 4 digit code on your card">ⓘ</span>
+              <small v-if="showErr('ccv')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.ccv }}</small>
             </div>
           </div>
 
-          <h2>Create an account</h2>
-          <p class="small">
+          <h2 class="text-[0.8rem] font-semibold text-[#6e7491] [margin:26px_0_10px]">Create an account</h2>
+          <p class="text-[0.68rem] leading-[1.55] text-[#7c8db0] [margin:0_0_12px]">
             Tripma is free to use as a guest, but if you create an account today, you can save and view flights, manage your trips, earn rewards, and more.
           </p>
 
-          <label class="check">
-            <input v-model="saveAccount" type="checkbox" />
+          <label class="flex items-center gap-[8px] [margin:0_0_14px] text-[0.68rem] text-[#6e7491] cursor-pointer">
+            <input class="w-[12px] h-[12px] [accent-color:#605dec] m-[0]" v-model="saveAccount" type="checkbox" />
             <span>Save card and create account for later</span>
           </label>
 
-          <input v-model="email" class="field" :class="{ invalid: saveAccount && showErr('email') }" type="text" placeholder="Email address or phone number" autocomplete="username" @blur="touch('email')" />
-          <small v-if="saveAccount && showErr('email')" class="err">{{ errors.email }}</small>
+          <input v-model="email" class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]" :class="{ invalid: saveAccount && showErr('email') }" type="text" placeholder="Email address or phone number" autocomplete="username" @blur="touch('email')" />
+          <small v-if="saveAccount && showErr('email')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.email }}</small>
 
-          <div class="field-icon">
+          <div class="relative">
             <input
               v-model="password"
-              class="field"
+              class="[font-family:inherit] [font-weight:inherit] leading-[inherit] block w-full [box-sizing:border-box] h-[32px] [margin:0_0_14px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] bg-white text-[0.75rem] text-[#27273f] pr-[32px] placeholder:text-[#7c8db0] focus:outline-none focus:border-[#605dec] focus:[box-shadow:0_0_0_2px_rgba(96,93,236,0.15)] [&.invalid]:border-[#e0455f] [&.invalid:focus]:[box-shadow:0_0_0_2px_rgba(224,69,95,0.15)]"
               :class="{ invalid: saveAccount && showErr('password') }"
               @blur="touch('password')"
               :type="showPw ? 'text' : 'password'"
               placeholder="Password"
               autocomplete="new-password"
             />
-            <button type="button" class="eye" :aria-label="showPw ? 'Hide password' : 'Show password'" @click="showPw = !showPw">
-              <img :src="showPw ? '/images/icons/eye-off.svg' : '/images/icons/eye.svg'" alt="" width="15" height="15" />
+            <button type="button" class="absolute top-[0] right-[0] h-[32px] w-[34px] border-0 bg-transparent text-[#605dec] cursor-pointer flex items-center justify-center" :aria-label="showPw ? 'Hide password' : 'Show password'" @click="showPw = !showPw">
+              <img :src="showPw ? '/img/icons/eye-off.svg' : '/img/icons/eye.svg'" alt="" width="15" height="15" />
             </button>
           </div>
-          <small v-if="saveAccount && showErr('password')" class="err">{{ errors.password }}</small>
-          <small v-else-if="pwStrength" class="strength" :class="pwStrength.cls">{{ pwStrength.text }}</small>
+          <small v-if="saveAccount && showErr('password')" class="block [margin:-6px_0_10px] text-[0.62rem] text-[#e0455f]">{{ errors.password }}</small>
+          <small v-else-if="pwStrength" class="block [margin:-8px_0_12px] text-[0.58rem] [&.strong]:text-[#2fa17a] [&.medium]:text-[#d99a1c] [&.weak]:text-[#e0455f]" :class="pwStrength.cls">{{ pwStrength.text }}</small>
         </template>
 
-        <p v-else class="redirect">
+        <p v-else class="[margin:22px_0_6px] p-[14px] border border-dashed border-[#cbd2e9] rounded-[6px] text-[0.75rem] text-[#6e7491]">
           You'll be redirected to {{ methods.find((m) => m.id === method)?.label }} to complete your payment securely.
         </p>
 
-        <div class="or"><span>or</span></div>
+        <div class="flex items-center gap-[10px] [margin:26px_0_16px] text-[0.6rem] text-[#7c8db0] before:[content:''] before:flex-1 before:h-[1px] before:bg-[#e0e3ef] after:[content:''] after:flex-1 after:h-[1px] after:bg-[#e0e3ef]"><span>or</span></div>
 
-        <button type="button" class="social">
-          <b class="glyph g">G</b> Sign up with Google
+        <button type="button" class="flex items-center justify-center gap-[8px] w-full h-[32px] [margin:0_0_12px] border border-solid border-[#605dec] rounded-[4px] bg-white text-[#605dec] text-[0.72rem] font-medium cursor-pointer hover:bg-[#f0f0ff]">
+          <b class="font-bold leading-[1] text-[#ea4335] text-[0.8rem]">G</b> Sign up with Google
         </button>
-        <button type="button" class="social">
+        <button type="button" class="flex items-center justify-center gap-[8px] w-full h-[32px] [margin:0_0_12px] border border-solid border-[#605dec] rounded-[4px] bg-white text-[#605dec] text-[0.72rem] font-medium cursor-pointer hover:bg-[#f0f0ff]">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
             <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
           </svg>
           Continue with Apple
         </button>
-        <button type="button" class="social">
-          <b class="glyph fb">f</b> Continue with Facebook
+        <button type="button" class="flex items-center justify-center gap-[8px] w-full h-[32px] [margin:0_0_12px] border border-solid border-[#605dec] rounded-[4px] bg-white text-[#605dec] text-[0.72rem] font-medium cursor-pointer hover:bg-[#f0f0ff]">
+          <b class="font-bold leading-[1] inline-flex items-center justify-center w-[14px] h-[14px] rounded-[3px] bg-[#3b5998] text-white text-[0.65rem]">f</b> Continue with Facebook
         </button>
 
-        <h2 class="policy-title">Cancellation policy</h2>
-        <p class="small">
+        <h2 class="text-[0.8rem] font-semibold text-[#6e7491] [margin:26px_0_10px]">Cancellation policy</h2>
+        <p class="text-[0.68rem] leading-[1.55] text-[#7c8db0] [margin:0_0_12px]">
           This flight has a flexible cancellation policy. If you cancel or change your flight up to 30 days before the departure date, you are eligible for a free refund. All flights booked on Tripma are backed by our satisfaction guarantee, however cancellation policies vary by airline. See the
-          <a href="#" class="link">full cancellation policy</a> for this flight.
+          <a href="#" class="text-[#605dec] no-underline hover:[text-decoration:underline]">full cancellation policy</a> for this flight.
         </p>
 
-        <p v-if="!canPay && Object.values(touched).some(Boolean)" class="err err--block">
+        <p v-if="!canPay && Object.values(touched).some(Boolean)" class="block text-[#e0455f] [margin:14px_0_0] text-[0.68rem]">
           Please complete the highlighted fields to continue.
         </p>
 
-        <div class="bottom-actions">
-          <button type="button" class="btn btn--outline" @click="navigateTo('/seats')">Back to seat select</button>
-          <button type="button" class="btn" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
+        <div class="flex gap-[12px] mt-[26px]">
+          <button type="button" class="[padding:9px_16px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] bg-white border border-solid border-[#605dec] text-[#605dec] hover:bg-[#f0f0ff]" @click="navigateTo('/seats')">Back to seat select</button>
+          <button type="button" class="[padding:9px_16px] rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
             Confirm and pay
           </button>
         </div>
       </section>
 
-      <aside class="summary">
-        <div class="flights-card">
-          <div v-for="l in legs" :key="l.leg" class="flight">
-            <span class="logo-dot">
-              <img v-if="l.flight?.logoSrc" :src="l.flight.logoSrc" :alt="l.flight.airline" />
+      <aside class="sticky top-[24px] pt-[38px] max-[901px]:[position:static] max-[901px]:pt-[0] max-[901px]:[order:-1]">
+        <div class="border border-solid border-[#e0e3ef] rounded-[6px] [padding:6px_14px]">
+          <div v-for="l in legs" :key="l.leg" class="flex items-center gap-[10px] [padding:10px_0] [&:not(:first-child)]:[border-top:1px_solid_#f0f1f7]">
+            <span class="[flex:none] w-[28px] h-[28px] rounded-[50%] flex items-center justify-center text-[0.8rem] bg-white text-[#605dec] font-bold [box-shadow:0_0_0_1px_#e0e3ef]">
+              <img class="w-[18px] h-[18px] [object-fit:contain]" v-if="l.flight?.logoSrc" :src="l.flight.logoSrc" :alt="l.flight.airline" />
               <template v-else>{{ l.flight?.airline.charAt(0) }}</template>
             </span>
-            <div class="flight__l">
-              <strong>{{ l.flight?.airline }}</strong>
-              <span class="code">{{ l.from }} → {{ l.to }}<template v-if="l.date"> · {{ l.date }}</template></span>
-              <span class="seat-tag">Seat {{ l.seat || '--' }}</span>
+            <div class="flex flex-col flex-1">
+              <strong class="text-[0.65rem] font-semibold">{{ l.flight?.airline }}</strong>
+              <span class="text-[0.62rem] text-[#8b87e8]">{{ l.from }} → {{ l.to }}<template v-if="l.date"> · {{ l.date }}</template></span>
+              <span class="text-[0.6rem] text-[#2fa17a] font-semibold">Seat {{ l.seat || '--' }}</span>
             </div>
-            <div v-if="l.flight" class="flight__r">
-              <strong>{{ l.flight.duration }}</strong>
-              <strong>{{ l.flight.time }}</strong>
-              <span>{{ l.flight.stops === 'Nonstop' ? 'Nonstop' : l.flight.stopDetail }}</span>
+            <div v-if="l.flight" class="flex flex-col items-end text-[0.6rem]">
+              <strong class="font-semibold">{{ l.flight.duration }}</strong>
+              <strong class="font-semibold">{{ l.flight.time }}</strong>
+              <span class="text-[#7c8db0]">{{ l.flight.stops === 'Nonstop' ? 'Nonstop' : l.flight.stopDetail }}</span>
             </div>
           </div>
         </div>
 
-        <dl class="prices">
-          <div v-for="l in legs" :key="'p' + l.leg">
-            <dt>{{ l.title }}<template v-if="paxCount > 1"> × {{ paxCount }}</template></dt>
-            <dd>{{ money((l.flight?.price ?? 0) * paxCount) }}</dd>
+        <dl class="[margin:22px_0_18px] [padding:0_4px]">
+          <div class="flex justify-between mb-[8px] text-[0.65rem] text-[#6e7491]" v-for="l in legs" :key="'p' + l.leg">
+            <dt class="m-[0]">{{ l.title }}<template v-if="paxCount > 1"> × {{ paxCount }}</template></dt>
+            <dd class="m-[0]">{{ money((l.flight?.price ?? 0) * paxCount) }}</dd>
           </div>
-          <div v-if="seatUpgrade > 0"><dt>Seat upgrade<template v-if="upgradeCount > 1"> × {{ upgradeCount }}</template></dt><dd>{{ money(seatUpgrade) }}</dd></div>
-          <div class="bold"><dt>Subtotal</dt><dd>{{ money(subtotal) }}</dd></div>
-          <div class="bold"><dt>Taxes and Fees</dt><dd>{{ money(taxes) }}</dd></div>
-          <div class="bold"><dt>Total</dt><dd>{{ money(total) }}</dd></div>
+          <div class="flex justify-between mb-[8px] text-[0.65rem] text-[#6e7491]" v-if="seatUpgrade > 0"><dt class="m-[0]">Seat upgrade<template v-if="upgradeCount > 1"> × {{ upgradeCount }}</template></dt><dd class="m-[0]">{{ money(seatUpgrade) }}</dd></div>
+          <div class="flex justify-between mb-[8px] text-[0.65rem] font-semibold text-[#27273f]"><dt class="m-[0]">Subtotal</dt><dd class="m-[0]">{{ money(subtotal) }}</dd></div>
+          <div class="flex justify-between mb-[8px] text-[0.65rem] font-semibold text-[#27273f]"><dt class="m-[0]">Taxes and Fees</dt><dd class="m-[0]">{{ money(taxes) }}</dd></div>
+          <div class="flex justify-between mb-[8px] text-[0.65rem] font-semibold text-[#27273f]"><dt class="m-[0]">Total</dt><dd class="m-[0]">{{ money(total) }}</dd></div>
         </dl>
 
-        <button type="button" class="btn pay-side" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
+        <button type="button" class="rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] block ml-[auto] [padding:9px_14px] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
           Confirm and pay
         </button>
       </aside>
@@ -308,301 +306,3 @@ function pay() {
     <AppFooter />
   </div>
 </template>
-
-<style scoped>
-.pay-page {
-  background: #fff;
-  color: #27273f;
-}
-
-.pay-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 560px) 330px;
-  justify-content: space-between;
-  gap: 3rem;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 2.5rem 2rem 4rem;
-  align-items: start;
-}
-
-.pay-form h1 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #605dec;
-  margin: 0 0 8px;
-}
-.lead {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: #6e7491;
-  margin: 0 0 14px;
-}
-.pay-form h2 {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #6e7491;
-  margin: 26px 0 10px;
-}
-.small {
-  font-size: 0.68rem;
-  line-height: 1.55;
-  color: #7c8db0;
-  margin: 0 0 12px;
-}
-.link { color: #605dec; text-decoration: none; }
-.link:hover { text-decoration: underline; }
-
-.methods {
-  display: flex;
-  border: 1px solid #605dec;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.method {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 6px;
-  border: none;
-  border-right: 1px solid #605dec;
-  background: #fff;
-  color: #605dec;
-  font-size: 0.68rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.method:last-child { border-right: none; }
-.method:hover:not(.active) { background: #f0f0ff; }
-.method.active { background: #605dec; color: #fff; }
-.ic { display: inline-flex; align-items: center; }
-.glyph { font-size: 0.72rem; font-weight: 700; line-height: 1; }
-.glyph--italic { font-style: italic; }
-
-.check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 14px;
-  font-size: 0.68rem;
-  color: #6e7491;
-  cursor: pointer;
-}
-.check input {
-  width: 12px;
-  height: 12px;
-  accent-color: #605dec;
-  margin: 0;
-}
-
-.field {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  height: 32px;
-  margin: 0 0 14px;
-  padding: 0 10px;
-  border: 1px solid #cbd2e9;
-  border-radius: 4px;
-  background: #fff;
-  font: inherit;
-  font-size: 0.75rem;
-  color: #27273f;
-}
-.field::placeholder { color: #7c8db0; }
-.field:focus { outline: none; border-color: #605dec; box-shadow: 0 0 0 2px rgba(96, 93, 236, 0.15); }
-
-.row-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.hint {
-  display: block;
-  margin: -10px 0 10px;
-  font-size: 0.55rem;
-  color: #7c8db0;
-}
-
-.field-icon { position: relative; }
-.field-icon .field { padding-right: 32px; }
-.info {
-  position: absolute;
-  top: 7px;
-  right: 10px;
-  font-size: 0.8rem;
-  color: #7c8db0;
-  cursor: help;
-}
-.eye {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 32px;
-  width: 34px;
-  border: none;
-  background: transparent;
-  color: #605dec;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.strength {
-  display: block;
-  margin: -8px 0 12px;
-  font-size: 0.58rem;
-}
-.strength.strong { color: #2fa17a; }
-.strength.medium { color: #d99a1c; }
-.strength.weak { color: #e0455f; }
-.field.invalid { border-color: #e0455f; }
-.field.invalid:focus { box-shadow: 0 0 0 2px rgba(224, 69, 95, 0.15); }
-.err { display: block; margin: -6px 0 10px; font-size: 0.62rem; color: #e0455f; }
-.err--block { margin: 14px 0 0; font-size: 0.68rem; }
-
-.redirect {
-  margin: 22px 0 6px;
-  padding: 14px;
-  border: 1px dashed #cbd2e9;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  color: #6e7491;
-}
-
-.or {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 26px 0 16px;
-  font-size: 0.6rem;
-  color: #7c8db0;
-}
-.or::before,
-.or::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #e0e3ef;
-}
-
-.social {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 32px;
-  margin: 0 0 12px;
-  border: 1px solid #605dec;
-  border-radius: 4px;
-  background: #fff;
-  color: #605dec;
-  font-size: 0.72rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-.social:hover { background: #f0f0ff; }
-.social .g { color: #ea4335; font-size: 0.8rem; }
-.social .fb {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: #3b5998;
-  color: #fff;
-  font-size: 0.65rem;
-}
-
-.policy-title { margin-top: 34px !important; }
-
-.btn {
-  padding: 9px 16px;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.btn--outline { background: #fff; border: 1px solid #605dec; color: #605dec; }
-.btn--outline:hover { background: #f0f0ff; }
-.btn--primary { background: #605dec; border: 1px solid #605dec; color: #fff; }
-.btn--primary:hover { background: #4f4ad6; }
-.btn--disabled { background: #eceef5; border: 1px solid #dfe2ee; color: #8a91ab; cursor: not-allowed; }
-
-.bottom-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.summary {
-  position: sticky;
-  top: 24px;
-  padding-top: 38px;
-}
-.flights-card {
-  border: 1px solid #e0e3ef;
-  border-radius: 6px;
-  padding: 6px 14px;
-}
-.flight {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-}
-.flight + .flight { border-top: 1px solid #f0f1f7; }
-.logo-dot {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  background: #fff;
-  color: #605dec;
-  font-weight: 700;
-  box-shadow: 0 0 0 1px #e0e3ef;
-}
-.logo-dot img { width: 18px; height: 18px; object-fit: contain; }
-.seat-tag { font-size: 0.6rem; color: #2fa17a; font-weight: 600; }
-.flight__l { display: flex; flex-direction: column; flex: 1; }
-.flight__l strong { font-size: 0.65rem; font-weight: 600; }
-.code { font-size: 0.62rem; color: #8b87e8; }
-.flight__r {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 0.6rem;
-}
-.flight__r strong { font-weight: 600; }
-.flight__r span { color: #7c8db0; }
-
-.prices { margin: 22px 0 18px; padding: 0 4px; }
-.prices > div {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 0.65rem;
-  color: #6e7491;
-}
-.prices dt, .prices dd { margin: 0; }
-.prices .bold { font-weight: 600; color: #27273f; }
-
-.pay-side { display: block; margin-left: auto; padding: 9px 14px; }
-
-@media (max-width: 900px) {
-  .pay-layout { grid-template-columns: 1fr; padding: 1.5rem 1rem 3rem; }
-  .summary { position: static; padding-top: 0; order: -1; }
-  .methods { flex-wrap: wrap; }
-  .method { flex: 1 1 33%; border-bottom: 1px solid #605dec; }
-}
-</style>

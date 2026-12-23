@@ -7,7 +7,7 @@
 
     <div class="grid grid-cols-[repeat(3,1fr)] gap-5">
       <article class="overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/cover/places-maldives.webp')]"></div>
+        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/cover/places-maldives.webp')]"></div>
         <div class="px-4 py-3">
           <h3 class="mb-1 text-[0.9rem] font-semibold text-text">Stay among the atolls in <span class="text-[#2bb673]">Maldives</span></h3>
           <p class="text-[0.75rem] leading-normal text-muted">From the 2nd century AD, the islands were known as the 'Money Isles' due to the abundance of cowry shells, a currency of the early ages.</p>
@@ -15,7 +15,7 @@
       </article>
 
       <article class="overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/cover/places-morocco.webp')]"></div>
+        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/cover/places-morocco.webp')]"></div>
         <div class="px-4 py-3">
           <h3 class="mb-1 text-[0.9rem] font-semibold text-text">Experience the Ourika Valley in <span class="text-[#2bb673]">Morocco</span></h3>
           <p class="text-[0.75rem] leading-normal text-muted">Morocco's Hispano-Moorish architecture blends influences from Berber culture, Spain, and contemporary artistic currents in the Middle East.</p>
@@ -23,7 +23,7 @@
       </article>
 
       <article class="overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/images/cover/places-mongolia.webp')]"></div>
+        <div class="h-[220px] bg-[#d9dbe9] bg-cover bg-center bg-[url('/img/cover/places-mongolia.webp')]"></div>
         <div class="px-4 py-3">
           <h3 class="mb-1 text-[0.9rem] font-semibold text-text">Live traditionally in <span class="text-[#2bb673]">Mongolia</span></h3>
           <p class="text-[0.75rem] leading-normal text-muted">Traditional Mongolian yurts consists of an angled latticework of wood or bamboo for walls, ribs, and a wheel.</p>

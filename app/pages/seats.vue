@@ -5,7 +5,6 @@ import { formatShortDate } from '~/composables/useBooking'
 
 const store = useFlightStore()
 
-// 33 baris sesuai papan desain Figma: 1–5 Business, 6–33 Economy
 const ROWS = Array.from({ length: 33 }, (_, i) => i + 1)
 // Label "Exit row" muncul DI ATAS baris ini (sesuai papan Figma: 6, 14, 19; 26 & 31 tambahan)
 const EXIT_BEFORE = [6, 14, 19, 26, 31]
@@ -15,7 +14,6 @@ const ECONOMY_ROWS = ROWS.filter((r) => r > BUSINESS_LAST_ROW)
 const zoneOf = (row: number): 'Economy' | 'Business' =>
   row <= BUSINESS_LAST_ROW ? 'Business' : 'Economy'
 
-// Business 2+2, Economy 3+3
 const LAYOUT = {
   Business: { left: ['A', 'B'], right: ['E', 'F'] },
   Economy: { left: ['A', 'B', 'C'], right: ['D', 'E', 'F'] },
@@ -45,7 +43,6 @@ const toCode = computed(() => store.searchParams.to || 'NRT')
 const fromName = computed(() => AIRPORT_NAMES[fromCode.value] || fromCode.value)
 const toName = computed(() => AIRPORT_NAMES[toCode.value] || toCode.value)
 
-// Ambil jam berangkat dari teks seperti '7:00AM - 4:15PM' → '7:00AM'
 function departureOf(time?: string, fallback = '') {
   return time?.split(' - ')[0]?.replace(/\s+/g, '') || fallback
 }
@@ -57,13 +54,10 @@ const returnTime = computed(
 const departLabel = computed(() => formatShortDate(store.searchParams.departDate) || 'Feb 25')
 const returnLabel = computed(() => formatShortDate(store.searchParams.returnDate) || 'Mar 21')
 
-// Penerbangan terakhir: Arriving, atau Departing kalau bukan round trip
 const isLastLeg = computed(() => activeLeg.value === 'arrive' || !store.searchParams.roundTrip)
 
-// Label tombol utama: "Next flight" lalu "Payment method" di penerbangan terakhir
 const nextLabel = computed(() => (isLastLeg.value ? 'Payment method' : 'Next flight'))
 
-// Kursi terisi diambil dari API
 const FLIGHT_ID = computed(() => ({
   depart: store.selectedFlight?.id ?? 144,
   arrive: store.selectedReturnFlight?.id ?? 239,
@@ -113,7 +107,6 @@ function cancelUpgrade() {
 
 function chooseClass(c: 'Economy' | 'Business') {
   ticketClass.value = c
-  // Pindah ke Economy tapi kursi terpilih ada di zona Business → kosongkan
   if (c === 'Economy' && selectedSeat.value) {
     const row = parseInt(selectedSeat.value)
     if (row <= BUSINESS_LAST_ROW) selectedSeat.value = null
@@ -125,37 +118,37 @@ function next() {
   if (isLastLeg.value) {
     navigateTo('/payment')
   } else {
-    activeLeg.value = 'arrive' // lanjut pilih kursi penerbangan berikutnya
+    activeLeg.value = 'arrive'
   }
 }
 </script>
 
 <template>
-  <div class="seats-page">
-    <section class="plane-col">
-      <div class="logo">
-        <span class="burger">≡</span>
-        <NuxtLink to="/">Tripma</NuxtLink>
+  <div class="grid [grid-template-columns:1fr_1fr] [align-items:start] bg-white text-[#27273f] [overflow-x:clip] max-[901px]:[grid-template-columns:1fr] max-[901px]:[overflow-x:hidden]">
+    <section class="relative z-[1] bg-white min-h-[100vh]">
+      <div class="absolute top-[20px] left-[24px] z-[5] flex items-center gap-[14px] text-[1.4rem] font-bold text-[#605dec]">
+        <span class="text-[1.4rem] text-[#605dec]">≡</span>
+        <NuxtLink class="[color:inherit] no-underline" to="/">Tripma</NuxtLink>
       </div>
 
-      <div class="plane">
-        <div class="wing wing--l"></div>
-        <div class="wing wing--r"></div>
-        <div class="engine engine--l"></div>
-        <div class="engine engine--r"></div>
-        <div class="fuselage"></div>
+      <div class="[--nose:440px] [--pad:18px] [--row-b:58px] [--row-e:44px] [--exit-h:30px] [--card-gap:18px] [--wing-top:calc(var(--nose)_+_var(--pad)_+_5_*_var(--row-b)_+_var(--card-gap)_+_var(--exit-h)_+_4_*_var(--row-e))] [--body:linear-gradient(90deg,#c4c1f8_0%,#d9d7fd_22%,#dfdeff_50%,#d9d7fd_78%,#c4c1f8_100%)] relative w-[260px] [margin:0_auto]">
+        <div class="absolute top-(--wing-top) w-[600px] h-[520px] [pointer-events:none] right-[100%] [background:linear-gradient(270deg,#cbc8fa_0%,#e4e3ff_45%,rgba(228,227,255,0.25)_100%)] [clip-path:polygon(100%_0,0_63%,0_81%,100%_37%)] max-[901px]:hidden"></div>
+        <div class="absolute top-(--wing-top) w-[600px] h-[520px] [pointer-events:none] left-[100%] [background:linear-gradient(90deg,#cbc8fa_0%,#e4e3ff_45%,rgba(228,227,255,0.25)_100%)] [clip-path:polygon(0_0,100%_63%,100%_81%,0_37%)] max-[901px]:hidden"></div>
+        <div class="absolute [top:calc(var(--wing-top)_-_30px)] w-[90px] h-[150px] [border-radius:45px_45px_30px_30px] [background:linear-gradient(90deg,#dedcfb,#f4f3ff_50%,#dedcfb)] [box-shadow:0_4px_10px_rgba(96,93,236,0.15)] [pointer-events:none] [right:calc(100%_+_100px)] before:[content:''] before:absolute before:top-[0] before:left-[0] before:right-[0] before:h-[32px] before:rounded-[50%] before:bg-[#cfcdfa] after:[content:''] after:absolute after:top-[7px] after:left-[50%] after:w-[40px] after:h-[14px] after:[transform:translateX(-50%)] after:rounded-[50%] after:bg-[#aeaaf3] max-[901px]:hidden"></div>
+        <div class="absolute [top:calc(var(--wing-top)_-_30px)] w-[90px] h-[150px] [border-radius:45px_45px_30px_30px] [background:linear-gradient(90deg,#dedcfb,#f4f3ff_50%,#dedcfb)] [box-shadow:0_4px_10px_rgba(96,93,236,0.15)] [pointer-events:none] [left:calc(100%_+_100px)] before:[content:''] before:absolute before:top-[0] before:left-[0] before:right-[0] before:h-[32px] before:rounded-[50%] before:bg-[#cfcdfa] after:[content:''] after:absolute after:top-[7px] after:left-[50%] after:w-[40px] after:h-[14px] after:[transform:translateX(-50%)] after:rounded-[50%] after:bg-[#aeaaf3] max-[901px]:hidden"></div>
+        <div class="absolute [top:calc(var(--nose)_-_1px)] bottom-[0] left-[0] right-[0] [background:var(--body)]"></div>
 
-        <div class="nose"><div class="cockpit"></div></div>
+        <div class="relative h-(--nose) [background:var(--body)] [clip-path:path('M0_440_C0_380_30_200_130_0_C230_200_260_380_260_440_Z')]"><div class="absolute top-[258px] left-[50%] [transform:translateX(-50%)] w-[190px] h-[130px] bg-[#eceaff] [clip-path:path('M34_0_H156_Q176_0_181_22_L190_130_H0_L9_22_Q14_0_34_0_Z')] before:[content:''] before:absolute before:top-[16px] before:left-[24px] before:right-[24px] before:h-[54px] before:bg-[#d3d1fb] before:[clip-path:polygon(8%_0,92%_0,100%_100%,0_100%)]"></div></div>
 
-        <div class="cabin">
-          <div class="cabin-card cabin-card--business">
+        <div class="relative [margin:0_14px] [padding:var(--pad)_0_24px] flex flex-col gap-(--card-gap)">
+          <div class="cabin-card--business bg-white rounded-[14px] [padding:6px_0] [box-shadow:0_1px_3px_rgba(96,93,236,0.1)]">
             <template v-for="row in BUSINESS_ROWS" :key="row">
-              <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
-                <div class="group group--left">
+              <div class="flex items-center justify-center gap-[8px] [&.seat-row--business]:h-(--row-b) [&.seat-row--economy]:h-(--row-e)" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
+                <div class="flex gap-[4px] w-[90px] justify-end">
                   <button
                     v-for="l in seatsOf(row).left"
                     :key="l"
-                    class="seat"
+                    class="border-0 p-[0] cursor-pointer flex items-center justify-center text-white text-[14px] font-bold [transition:transform_0.1s] [&:hover:not(:disabled)]:[transform:scale(1.08)] [&.economy]:w-[27px] [&.economy]:h-[30px] [&.economy]:rounded-[7px] [&.economy]:bg-[#4541e2] [&.economy]:[box-shadow:inset_0_6px_0_rgba(0,0,0,0.18)] [&.business]:w-[33px] [&.business]:h-[38px] [&.business]:rounded-[9px] [&.business]:bg-[#3eccb2] [&.business]:[box-shadow:inset_0_8px_0_rgba(0,0,0,0.12)] [&.economy.taken]:bg-[#e9e8fc] [&.economy.taken]:[box-shadow:none] [&.economy.taken]:cursor-not-allowed [&.business.taken]:bg-[#e9e8fc] [&.business.taken]:[box-shadow:none] [&.business.taken]:cursor-not-allowed [&.selected]:bg-[#ef476f] [&.selected]:[box-shadow:none]"
                     :class="[
                       zoneOf(row).toLowerCase(),
                       { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
@@ -166,13 +159,13 @@ function next() {
                   >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
                 </div>
 
-                <span class="row-num">{{ row }}</span>
+                <span class="w-[24px] text-center text-[0.75rem] text-[#7c8db0]">{{ row }}</span>
 
-                <div class="group group--right">
+                <div class="flex gap-[4px] w-[90px] [justify-content:flex-start]">
                   <button
                     v-for="l in seatsOf(row).right"
                     :key="l"
-                    class="seat"
+                    class="border-0 p-[0] cursor-pointer flex items-center justify-center text-white text-[14px] font-bold [transition:transform_0.1s] [&:hover:not(:disabled)]:[transform:scale(1.08)] [&.economy]:w-[27px] [&.economy]:h-[30px] [&.economy]:rounded-[7px] [&.economy]:bg-[#4541e2] [&.economy]:[box-shadow:inset_0_6px_0_rgba(0,0,0,0.18)] [&.business]:w-[33px] [&.business]:h-[38px] [&.business]:rounded-[9px] [&.business]:bg-[#3eccb2] [&.business]:[box-shadow:inset_0_8px_0_rgba(0,0,0,0.12)] [&.economy.taken]:bg-[#e9e8fc] [&.economy.taken]:[box-shadow:none] [&.economy.taken]:cursor-not-allowed [&.business.taken]:bg-[#e9e8fc] [&.business.taken]:[box-shadow:none] [&.business.taken]:cursor-not-allowed [&.selected]:bg-[#ef476f] [&.selected]:[box-shadow:none]"
                     :class="[
                       zoneOf(row).toLowerCase(),
                       { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
@@ -186,17 +179,17 @@ function next() {
             </template>
           </div>
 
-          <div class="cabin-card cabin-card--economy">
+          <div class="cabin-card--economy bg-white rounded-[14px] [padding:6px_0] [box-shadow:0_1px_3px_rgba(96,93,236,0.1)]">
             <template v-for="row in ECONOMY_ROWS" :key="row">
-              <div v-if="EXIT_BEFORE.includes(row)" class="exit-row">
-                <span class="exit-icon">↺</span> Exit row
+              <div v-if="EXIT_BEFORE.includes(row)" class="h-(--exit-h) flex items-center gap-[6px] pl-[16px] text-[0.7rem] text-[#7c8db0]">
+                <span class="text-[0.85rem]">↺</span> Exit row
               </div>
-              <div class="seat-row" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
-                <div class="group group--left">
+              <div class="flex items-center justify-center gap-[8px] [&.seat-row--business]:h-(--row-b) [&.seat-row--economy]:h-(--row-e)" :class="`seat-row--${zoneOf(row).toLowerCase()}`">
+                <div class="flex gap-[4px] w-[90px] justify-end">
                   <button
                     v-for="l in seatsOf(row).left"
                     :key="l"
-                    class="seat"
+                    class="border-0 p-[0] cursor-pointer flex items-center justify-center text-white text-[14px] font-bold [transition:transform_0.1s] [&:hover:not(:disabled)]:[transform:scale(1.08)] [&.economy]:w-[27px] [&.economy]:h-[30px] [&.economy]:rounded-[7px] [&.economy]:bg-[#4541e2] [&.economy]:[box-shadow:inset_0_6px_0_rgba(0,0,0,0.18)] [&.business]:w-[33px] [&.business]:h-[38px] [&.business]:rounded-[9px] [&.business]:bg-[#3eccb2] [&.business]:[box-shadow:inset_0_8px_0_rgba(0,0,0,0.12)] [&.economy.taken]:bg-[#e9e8fc] [&.economy.taken]:[box-shadow:none] [&.economy.taken]:cursor-not-allowed [&.business.taken]:bg-[#e9e8fc] [&.business.taken]:[box-shadow:none] [&.business.taken]:cursor-not-allowed [&.selected]:bg-[#ef476f] [&.selected]:[box-shadow:none]"
                     :class="[
                       zoneOf(row).toLowerCase(),
                       { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
@@ -207,13 +200,13 @@ function next() {
                   >{{ selectedSeat === `${row}${l}` ? '✓' : '' }}</button>
                 </div>
 
-                <span class="row-num">{{ row }}</span>
+                <span class="w-[24px] text-center text-[0.75rem] text-[#7c8db0]">{{ row }}</span>
 
-                <div class="group group--right">
+                <div class="flex gap-[4px] w-[90px] [justify-content:flex-start]">
                   <button
                     v-for="l in seatsOf(row).right"
                     :key="l"
-                    class="seat"
+                    class="border-0 p-[0] cursor-pointer flex items-center justify-center text-white text-[14px] font-bold [transition:transform_0.1s] [&:hover:not(:disabled)]:[transform:scale(1.08)] [&.economy]:w-[27px] [&.economy]:h-[30px] [&.economy]:rounded-[7px] [&.economy]:bg-[#4541e2] [&.economy]:[box-shadow:inset_0_6px_0_rgba(0,0,0,0.18)] [&.business]:w-[33px] [&.business]:h-[38px] [&.business]:rounded-[9px] [&.business]:bg-[#3eccb2] [&.business]:[box-shadow:inset_0_8px_0_rgba(0,0,0,0.12)] [&.economy.taken]:bg-[#e9e8fc] [&.economy.taken]:[box-shadow:none] [&.economy.taken]:cursor-not-allowed [&.business.taken]:bg-[#e9e8fc] [&.business.taken]:[box-shadow:none] [&.business.taken]:cursor-not-allowed [&.selected]:bg-[#ef476f] [&.selected]:[box-shadow:none]"
                     :class="[
                       zoneOf(row).toLowerCase(),
                       { taken: isTaken(row, l), selected: selectedSeat === `${row}${l}` },
@@ -230,91 +223,91 @@ function next() {
       </div>
     </section>
 
-    <aside class="right-panel">
-      <div class="route-bar">
-        <div class="route-bar__route">
-          <div class="rb-col">
-            <strong>{{ fromCode }}</strong>
-            <span>{{ fromName }}</span>
+    <aside class="sticky top-[0] z-[2] h-[100vh] flex flex-col [overflow-y:auto] bg-transparent max-[901px]:[position:static] max-[901px]:h-[auto] max-[901px]:bg-white">
+      <div class="flex bg-[#27273f] text-white text-[0.7rem]">
+        <div class="[flex:1.3] flex items-center gap-[16px] [padding:14px_20px]">
+          <div class="flex flex-col">
+            <strong class="text-[1.1rem]">{{ fromCode }}</strong>
+            <span class="text-[0.6rem] text-[#c7c7e8]">{{ fromName }}</span>
           </div>
-          <span class="rb-arrow">→</span>
-          <div class="rb-col">
-            <strong>{{ toCode }}</strong>
-            <span>{{ toName }}</span>
+          <span class="text-[1.1rem]">→</span>
+          <div class="flex flex-col">
+            <strong class="text-[1.1rem]">{{ toCode }}</strong>
+            <span class="text-[0.6rem] text-[#c7c7e8]">{{ toName }}</span>
           </div>
         </div>
 
         <button
           type="button"
-          class="route-bar__date"
+          class="[font-family:inherit] text-[length:inherit] [font-weight:inherit] leading-[inherit] flex-1 flex flex-col justify-center items-start [padding:14px_20px] border-0 bg-[#27273f] text-white text-left cursor-pointer [transition:background_0.2s] hover:bg-[#3a3a5c] [&.route-bar\_\_date--active]:bg-[#605dec] [&.route-bar\_\_date--active:hover]:bg-[#605dec]"
           :class="{ 'route-bar__date--active': activeLeg === 'depart' }"
           @click="activeLeg = 'depart'"
         >
           <strong>{{ departLabel }} · {{ departTime }}</strong>
-          <span>Departing</span>
+          <span class="text-[0.6rem] text-[#c7c7e8]">Departing</span>
         </button>
 
         <button
           type="button"
-          class="route-bar__date"
+          class="[font-family:inherit] text-[length:inherit] [font-weight:inherit] leading-[inherit] flex-1 flex flex-col justify-center items-start [padding:14px_20px] border-0 bg-[#27273f] text-white text-left cursor-pointer [transition:background_0.2s] hover:bg-[#3a3a5c] [&.route-bar\_\_date--active]:bg-[#605dec] [&.route-bar\_\_date--active:hover]:bg-[#605dec]"
           :class="{ 'route-bar__date--active': activeLeg === 'arrive' }"
           @click="activeLeg = 'arrive'"
         >
           <strong>{{ returnLabel }} · {{ returnTime }}</strong>
-          <span>Arriving</span>
+          <span class="text-[0.6rem] text-[#c7c7e8]">Arriving</span>
         </button>
       </div>
 
-      <div class="classes">
-        <div class="class-card" @click="chooseClass('Economy')">
-          <img src="/images/illustrations/economy-seats.webp" alt="Economy seats" class="seat-illu" />
-          <h3>
+      <div class="flex-1 grid [grid-template-columns:1fr_1fr] gap-[2rem] p-[2rem] max-[901px]:[grid-template-columns:1fr]">
+        <div class="cursor-pointer" @click="chooseClass('Economy')">
+          <img src="/img/illustrations/economy-seats.webp" alt="Economy seats" class="block w-full h-[auto] [aspect-ratio:16_/_9] [object-fit:contain] [object-position:left_center] mb-[12px]" />
+          <h3 class="flex items-center gap-[8px] text-[0.95rem] font-semibold mb-[6px]">
             Economy
-            <span v-if="ticketClass === 'Economy'" class="badge">Selected</span>
+            <span v-if="ticketClass === 'Economy'" class="bg-[#605dec] text-white text-[0.6rem] font-semibold [padding:2px_8px] rounded-[4px]">Selected</span>
           </h3>
-          <p>Rest and recharge during your flight with extended leg room, personalized service, and a multi-course meal service</p>
-          <hr class="accent accent--economy" />
-          <ul class="dot-list">
-            <li>Built-in entertainment system</li>
-            <li>Complimentary snacks and drinks</li>
-            <li>One free carry-on and personal item</li>
+          <p class="text-[0.7rem] leading-[1.5] text-[#6e7491]">Rest and recharge during your flight with extended leg room, personalized service, and a multi-course meal service</p>
+          <hr class="border-0 h-[2px] w-[32px] [margin:14px_0] bg-[#605dec]" />
+          <ul class="list-none p-[0] m-[0] text-[0.7rem]">
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:''] before:absolute before:left-[2px] before:top-[5px] before:w-[6px] before:h-[6px] before:rounded-[50%] before:bg-[#605dec]">Built-in entertainment system</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:''] before:absolute before:left-[2px] before:top-[5px] before:w-[6px] before:h-[6px] before:rounded-[50%] before:bg-[#605dec]">Complimentary snacks and drinks</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:''] before:absolute before:left-[2px] before:top-[5px] before:w-[6px] before:h-[6px] before:rounded-[50%] before:bg-[#605dec]">One free carry-on and personal item</li>
           </ul>
         </div>
 
-        <div class="class-card" @click="chooseClass('Business')">
-          <img src="/images/illustrations/business-seats.webp" alt="Business class seats" class="seat-illu" />
-          <h3>
+        <div class="cursor-pointer" @click="chooseClass('Business')">
+          <img src="/img/illustrations/business-seats.webp" alt="Business class seats" class="block w-full h-[auto] [aspect-ratio:16_/_9] [object-fit:contain] [object-position:left_center] mb-[12px]" />
+          <h3 class="flex items-center gap-[8px] text-[0.95rem] font-semibold mb-[6px]">
             Business class
-            <span v-if="ticketClass === 'Business'" class="badge badge--business">Selected</span>
+            <span v-if="ticketClass === 'Business'" class="text-white text-[0.6rem] font-semibold [padding:2px_8px] rounded-[4px] bg-[#2fc9a0]">Selected</span>
           </h3>
-          <p>Rest and recharge during your flight with extended leg room, personalized service, and a multi-course meal service</p>
-          <hr class="accent accent--business" />
-          <ul class="check-list">
-            <li>Extended leg room</li>
-            <li>First two checked bags free</li>
-            <li>Priority boarding</li>
-            <li>Personalized service</li>
-            <li>Enhanced food and drink service</li>
-            <li>Seats that recline 40% more than economy</li>
+          <p class="text-[0.7rem] leading-[1.5] text-[#6e7491]">Rest and recharge during your flight with extended leg room, personalized service, and a multi-course meal service</p>
+          <hr class="border-0 h-[2px] w-[32px] [margin:14px_0] bg-[#2fc9a0]" />
+          <ul class="list-none p-[0] m-[0] text-[0.7rem]">
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">Extended leg room</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">First two checked bags free</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">Priority boarding</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">Personalized service</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">Enhanced food and drink service</li>
+            <li class="relative pl-[18px] mb-[14px] text-[#27273f] before:[content:'✓'] before:absolute before:left-[0] before:text-[#2fc9a0] before:font-bold">Seats that recline 40% more than economy</li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bar">
-        <div class="footer-info">
+      <div class="sticky bottom-[0] bg-[#f6f7fb] [border-top:1px_solid_#e0e3ef] [padding:14px_28px] flex items-center justify-between">
+        <div class="flex gap-[3rem] text-[0.7rem] text-[#27273f]">
           <div>
-            <span class="label">Passenger 1</span>
-            <strong>{{ passengerName }}</strong>
+            <span class="block text-[0.58rem] text-[#6e7491] mb-[3px]">Passenger 1</span>
+            <strong class="font-medium">{{ passengerName }}</strong>
           </div>
           <div>
-            <span class="label">Seat number</span>
-            <strong>{{ selectedSeat || '--' }}</strong>
+            <span class="block text-[0.58rem] text-[#6e7491] mb-[3px]">Seat number</span>
+            <strong class="font-medium">{{ selectedSeat || '--' }}</strong>
           </div>
         </div>
-        <div class="footer-actions">
-          <button class="btn btn--outline" @click="navigateTo('/flights')">Save and close</button>
+        <div class="flex gap-[10px]">
+          <button class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer [transition:background_0.15s] bg-white border border-solid border-[#605dec] text-[#605dec] hover:bg-[#f0f0ff]" @click="navigateTo('/flights')">Save and close</button>
           <button
-            class="btn"
+            class="h-[32px] [padding:0_16px] rounded-[4px] text-[0.65rem] font-medium cursor-pointer [transition:background_0.15s] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#e0e3ef] [&.btn--disabled]:text-[#a0a6bd] [&.btn--disabled]:cursor-not-allowed"
             :class="selectedSeat ? 'btn--primary' : 'btn--disabled'"
             :disabled="!selectedSeat"
             @click="next"
@@ -323,405 +316,15 @@ function next() {
       </div>
     </aside>
 
-    <div v-if="showUpgrade" class="overlay" @click.self="cancelUpgrade">
-      <div class="modal">
-        <h3>Upgrade seat</h3>
-        <p>Upgrade your seat for only $199, and enjoy 45 percent more leg room, and seats that recline 40 percent more than economy.</p>
-        <div class="modal-actions">
-          <button class="btn btn--outline" @click="cancelUpgrade">Cancel</button>
-          <button class="btn btn--primary" @click="confirmUpgrade">Upgrade for $199</button>
+    <div v-if="showUpgrade" class="fixed [inset:0] z-[50] flex items-center justify-center bg-[rgba(0,0,0,0.4)]" @click.self="cancelUpgrade">
+      <div class="max-w-[340px] p-[24px] text-center bg-white rounded-[12px]">
+        <h3 class="text-[1rem] font-bold mb-[8px]">Upgrade seat</h3>
+        <p class="text-[0.75rem] leading-[1.5] text-[#6e7491] mb-[16px]">Upgrade your seat for only $199, and enjoy 45 percent more leg room, and seats that recline 40 percent more than economy.</p>
+        <div class="flex justify-center gap-[12px]">
+          <button class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer [transition:background_0.15s] bg-white border border-solid border-[#605dec] text-[#605dec] hover:bg-[#f0f0ff]" @click="cancelUpgrade">Cancel</button>
+          <button class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer [transition:background_0.15s] bg-[#605dec] border border-solid border-[#605dec] text-white hover:bg-[#4f4ad6]" @click="confirmUpgrade">Upgrade for $199</button>
         </div>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.seats-page {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  background: #fff;
-  color: #27273f;
-  overflow-x: clip;
-}
-
-.plane-col {
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  min-height: 100vh;
-}
-
-.logo {
-  position: absolute;
-  top: 20px;
-  left: 24px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #605dec;
-}
-.logo a { color: inherit; text-decoration: none; }
-.burger { font-size: 1.4rem; color: #605dec; }
-
-.plane {
-  --nose: 440px;
-  --pad: 18px;
-  --row-b: 58px;
-  --row-e: 44px;
-  --exit-h: 30px;
-  --card-gap: 18px;
-  /* sayap mulai di sekitar baris 10 */
-  --wing-top: calc(var(--nose) + var(--pad) + 5 * var(--row-b) + var(--card-gap) + var(--exit-h) + 4 * var(--row-e));
-  --body: linear-gradient(90deg, #c4c1f8 0%, #d9d7fd 22%, #dfdeff 50%, #d9d7fd 78%, #c4c1f8 100%);
-  position: relative;
-  width: 260px;
-  margin: 0 auto;
-}
-
-.fuselage {
-  position: absolute;
-  top: calc(var(--nose) - 1px);
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--body);
-}
-
-.nose {
-  position: relative;
-  height: var(--nose);
-  background: var(--body);
-  clip-path: path('M0 440 C0 380 30 200 130 0 C230 200 260 380 260 440 Z');
-}
-
-.cockpit {
-  position: absolute;
-  top: 258px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 190px;
-  height: 130px;
-  background: #eceaff;
-  clip-path: path('M34 0 H156 Q176 0 181 22 L190 130 H0 L9 22 Q14 0 34 0 Z');
-}
-.cockpit::before {
-  content: '';
-  position: absolute;
-  top: 16px;
-  left: 24px;
-  right: 24px;
-  height: 54px;
-  background: #d3d1fb;
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-}
-
-.cabin {
-  position: relative;
-  margin: 0 14px;
-  padding: var(--pad) 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--card-gap);
-}
-.cabin-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 6px 0;
-  box-shadow: 0 1px 3px rgba(96, 93, 236, 0.1);
-}
-
-.wing {
-  position: absolute;
-  top: var(--wing-top);
-  width: 600px;
-  height: 520px;
-  pointer-events: none;
-}
-.wing--r {
-  left: 100%;
-  background: linear-gradient(90deg, #cbc8fa 0%, #e4e3ff 45%, rgba(228, 227, 255, 0.25) 100%);
-  clip-path: polygon(0 0, 100% 63%, 100% 81%, 0 37%);
-}
-.wing--l {
-  right: 100%;
-  background: linear-gradient(270deg, #cbc8fa 0%, #e4e3ff 45%, rgba(228, 227, 255, 0.25) 100%);
-  clip-path: polygon(100% 0, 0 63%, 0 81%, 100% 37%);
-}
-
-.engine {
-  position: absolute;
-  top: calc(var(--wing-top) - 30px);
-  width: 90px;
-  height: 150px;
-  border-radius: 45px 45px 30px 30px;
-  background: linear-gradient(90deg, #dedcfb, #f4f3ff 50%, #dedcfb);
-  box-shadow: 0 4px 10px rgba(96, 93, 236, 0.15);
-  pointer-events: none;
-}
-.engine::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 32px;
-  border-radius: 50%;
-  background: #cfcdfa;
-}
-.engine::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 40px;
-  height: 14px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: #aeaaf3;
-}
-.engine--l { right: calc(100% + 100px); }
-.engine--r { left: calc(100% + 100px); }
-
-.seat-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.seat-row--business { height: var(--row-b); }
-.seat-row--economy { height: var(--row-e); }
-
-.group {
-  display: flex;
-  gap: 4px;
-  width: 90px;
-}
-.group--left { justify-content: flex-end; }
-.group--right { justify-content: flex-start; }
-
-.row-num {
-  width: 24px;
-  text-align: center;
-  font-size: 0.75rem;
-  color: #7c8db0;
-}
-
-.seat {
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  transition: transform 0.1s;
-}
-.seat:hover:not(:disabled) { transform: scale(1.08); }
-
-.seat.economy {
-  width: 27px;
-  height: 30px;
-  border-radius: 7px;
-  background: #4541e2;
-  box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.18);
-}
-.seat.business {
-  width: 33px;
-  height: 38px;
-  border-radius: 9px;
-  background: #3eccb2;
-  box-shadow: inset 0 8px 0 rgba(0, 0, 0, 0.12);
-}
-.seat.economy.taken { background: #e9e8fc; box-shadow: none; cursor: not-allowed; }
-.seat.business.taken { background: #e9e8fc; box-shadow: none; cursor: not-allowed; }
-.seat.selected { background: #ef476f; box-shadow: none; }
-
-.exit-row {
-  height: var(--exit-h);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-left: 16px;
-  font-size: 0.7rem;
-  color: #7c8db0;
-}
-.exit-icon { font-size: 0.85rem; }
-
-.right-panel {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  background: transparent;
-}
-
-.route-bar {
-  display: flex;
-  background: #27273f;
-  color: #fff;
-  font-size: 0.7rem;
-}
-.route-bar__route {
-  flex: 1.3;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 20px;
-}
-.rb-col { display: flex; flex-direction: column; }
-.rb-col strong { font-size: 1.1rem; }
-.rb-col span { font-size: 0.6rem; color: #c7c7e8; }
-.rb-arrow { font-size: 1.1rem; }
-
-.route-bar__date {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 14px 20px;
-  border: none;
-  background: #27273f;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.route-bar__date:hover { background: #3a3a5c; }
-.route-bar__date span { font-size: 0.6rem; color: #c7c7e8; }
-.route-bar__date--active,
-.route-bar__date--active:hover { background: #605dec; }
-
-.classes {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  padding: 2rem;
-}
-.class-card { cursor: pointer; }
-
-.seat-illu {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  object-position: left center;
-  margin-bottom: 12px;
-}
-
-.class-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.badge {
-  background: #605dec;
-  color: #fff;
-  font-size: 0.6rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-.badge--business { background: #2fc9a0; }
-.class-card p {
-  font-size: 0.7rem;
-  line-height: 1.5;
-  color: #6e7491;
-}
-.accent { border: none; height: 2px; width: 32px; margin: 14px 0; }
-.accent--economy { background: #605dec; }
-.accent--business { background: #2fc9a0; }
-
-.class-card ul { list-style: none; padding: 0; margin: 0; font-size: 0.7rem; }
-.class-card li { position: relative; padding-left: 18px; margin-bottom: 14px; color: #27273f; }
-.dot-list li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #605dec;
-}
-.check-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #2fc9a0;
-  font-weight: 700;
-}
-
-.footer-bar {
-  position: sticky;
-  bottom: 0;
-  background: #f6f7fb;
-  border-top: 1px solid #e0e3ef;
-  padding: 14px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.footer-info { display: flex; gap: 3rem; font-size: 0.7rem; color: #27273f; }
-.footer-info .label { display: block; font-size: 0.58rem; color: #6e7491; margin-bottom: 3px; }
-.footer-info strong { font-weight: 500; }
-.footer-actions { display: flex; gap: 10px; }
-
-.btn {
-  height: 32px;
-  padding: 0 16px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.btn--outline { background: #fff; border: 1px solid #605dec; color: #605dec; }
-.btn--outline:hover { background: #f0f0ff; }
-.btn--primary { background: #605dec; border: 1px solid #605dec; color: #fff; }
-.btn--primary:hover { background: #4f4ad6; }
-.btn--disabled { background: #eceef5; border: 1px solid #e0e3ef; color: #a0a6bd; cursor: not-allowed; }
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.4);
-}
-.modal {
-  max-width: 340px;
-  padding: 24px;
-  text-align: center;
-  background: #fff;
-  border-radius: 12px;
-}
-.modal h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-.modal p { font-size: 0.75rem; line-height: 1.5; color: #6e7491; margin-bottom: 16px; }
-.modal-actions { display: flex; justify-content: center; gap: 12px; }
-
-@media (max-width: 900px) {
-  .seats-page { grid-template-columns: 1fr; overflow-x: hidden; }
-  .right-panel { position: static; height: auto; background: #fff; }
-  .classes { grid-template-columns: 1fr; }
-  .wing, .engine { display: none; }
-}
-</style>

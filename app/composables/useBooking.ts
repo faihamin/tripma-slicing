@@ -10,7 +10,6 @@ import {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-// '2021-02-21' -> 'Feb 21'
 export function formatShortDate(iso: string) {
   if (!iso) return ''
   const [, m, d] = iso.split('-')
@@ -35,7 +34,6 @@ export function useBooking() {
   const passengerName = computed(() => `${store.passenger.firstName} ${store.passenger.lastName}`.trim())
   const paxCount = computed(() => store.searchParams.adults + store.searchParams.minors)
 
-  // Penerbangan pulang jatuh ke penerbangan berangkat kalau belum dipilih
   const legs = computed<LegInfo[]>(() => {
     const sp = store.searchParams
     const list: LegInfo[] = [
@@ -50,7 +48,6 @@ export function useBooking() {
     return list
   })
 
-  // Kursi Business (baris 1-5) = upgrade
   const isUpgrade = (seat: string) => !!seat && parseInt(seat) <= BUSINESS_LAST_ROW
   const upgradeCount = computed(() => legs.value.filter((l) => isUpgrade(l.seat)).length)
 

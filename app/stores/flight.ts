@@ -36,7 +36,7 @@ export interface Flight {
   rating: 'Buy soon' | 'Good' | 'Wait'
   ratingText: string
   avgPrice: number
-  logoSrc: string // gambar logo maskapai ('' kalau belum ada), tambahan untuk halaman payment
+  logoSrc: string
 }
 
 interface Hotel {
@@ -59,16 +59,16 @@ type DestinationEntry = {
 }
 
 export const AIRLINE_LOGOS: Record<string, string> = {
-  'Hawaiian Airlines': '/images/airlines/hawaiian.webp',
-  'Japan Airlines': '/images/airlines/japan-airlines.webp',
-  'Delta': '/images/airlines/delta.webp',
-  'United Airlines': '/images/airlines/united.webp',
-  'Qantas': '/images/airlines/qantas.webp',
-  'EVA Air': '/images/airlines/eva-air.webp',
-  'Korean Air': '/images/airlines/korean-air.webp',
-  'Air France': '/images/airlines/air-france.webp',
-  'Air China': '/images/airlines/air-china.webp',
-  'Emirates': '/images/airlines/emirates.webp',
+  'Hawaiian Airlines': '/img/airlines/hawaiian.webp',
+  'Japan Airlines': '/img/airlines/japan-airlines.webp',
+  'Delta': '/img/airlines/delta.webp',
+  'United Airlines': '/img/airlines/united.webp',
+  'Qantas': '/img/airlines/qantas.webp',
+  'EVA Air': '/img/airlines/eva-air.webp',
+  'Korean Air': '/img/airlines/korean-air.webp',
+  'Air France': '/img/airlines/air-france.webp',
+  'Air China': '/img/airlines/air-china.webp',
+  'Emirates': '/img/airlines/emirates.webp',
 }
 
 function makeFlight(base: Omit<Flight, 'priceGrid' | 'priceHistory' | 'rating' | 'ratingText' | 'avgPrice' | 'logoSrc'>): Flight {
@@ -112,23 +112,23 @@ const DEFAULT_DATA: DestinationEntry = {
     {
       name: 'Hotel Kaneyamaen and Bessho SASA',
       desc: 'Located at the base of Mount Fuji, Hotel Kaneyamaen is a traditional Japanese ryokan with a modern twist. Enjoy a private onsen bath and a private multi-course kaiseki dinner.',
-      img: '/images/cover/flights-hotel-kaneyamaen.webp',
+      img: '/img/cover/flights-hotel-kaneyamaen.webp',
     },
     {
       name: 'HOTEL THE FLAG 大阪市',
       desc: 'Make a stop in Osaka and stay at HOTEL THE FLAG, just a few minutes walk to experience the food culture surrounding Dotonbori. Just one minute away is the Shinsaibashi shopping street.',
-      img: '/images/cover/flights-hotel-maihama.webp',
+      img: '/img/cover/flights-hotel-maihama.webp',
     },
     {
       name: '9 Hours Shinjuku',
       desc: 'Experience a truly unique stay in an authentic Japanese capsule hotel. 9 Hours Shinjuku is minutes from one of Japan\'s busiest train stations. Just take the NEX train from Narita airport!',
-      img: '/images/cover/flights-hotel-shinjuku.webp',
+      img: '/img/cover/flights-hotel-shinjuku.webp',
     },
   ],
   alsoSearched: [
-    { name: 'Shanghai, China', price: '$598', desc: 'An international city rich in culture', img: '/images/cover/deals-shanghai.webp' },
-    { name: 'Nairobi, Kenya', price: '$1,248', desc: 'Dubbed the Safari Capital of the World', img: '/images/cover/deals-kenya.webp' },
-    { name: 'Seoul, South Korea', price: '$589', desc: "This modern city is a traveler's dream", img: '/images/cover/flights-also-seoul.webp' },
+    { name: 'Shanghai, China', price: '$598', desc: 'An international city rich in culture', img: '/img/cover/deals-shanghai.webp' },
+    { name: 'Nairobi, Kenya', price: '$1,248', desc: 'Dubbed the Safari Capital of the World', img: '/img/cover/deals-kenya.webp' },
+    { name: 'Seoul, South Korea', price: '$589', desc: "This modern city is a traveler's dream", img: '/img/cover/flights-also-seoul.webp' },
   ],
 }
 
@@ -144,14 +144,14 @@ const DESTINATION_DATA: Record<string, DestinationEntry> = {
       makeFlight({ id: 6, airline: 'Singapore Airlines', logo: '🦁', duration: '13h 15m', time: '11:00AM - 12:15AM', stops: 'Nonstop', stopDetail: '', price: 690 }),
     ],
     hotels: [
-      { name: 'Marina Bay Sands', desc: 'Iconic hotel with rooftop infinity pool overlooking the Singapore skyline.', img: '/images/cover/places-maldives.webp' },
-      { name: 'Hotel G Singapore', desc: 'Stylish boutique hotel in the heart of the city, close to Orchard Road.', img: '/images/cover/deals-shanghai.webp' },
-      { name: 'The Fullerton Hotel', desc: 'Historic five-star hotel housed in a grand colonial building.', img: '/images/cover/deals-kyoto.webp' },
+      { name: 'Marina Bay Sands', desc: 'Iconic hotel with rooftop infinity pool overlooking the Singapore skyline.', img: '/img/cover/places-maldives.webp' },
+      { name: 'Hotel G Singapore', desc: 'Stylish boutique hotel in the heart of the city, close to Orchard Road.', img: '/img/cover/deals-shanghai.webp' },
+      { name: 'The Fullerton Hotel', desc: 'Historic five-star hotel housed in a grand colonial building.', img: '/img/cover/deals-kyoto.webp' },
     ],
     alsoSearched: [
-      { name: 'Kuala Lumpur, Malaysia', price: '$420', desc: 'Modern skyline and rich food culture', img: '/images/cover/deals-shanghai.webp' },
-      { name: 'Bangkok, Thailand', price: '$380', desc: 'Temples, street food, and vibrant nightlife', img: '/images/cover/deals-kenya.webp' },
-      { name: 'Bali, Indonesia', price: '$510', desc: 'Tropical beaches and lush rice terraces', img: '/images/cover/places-maldives.webp' },
+      { name: 'Kuala Lumpur, Malaysia', price: '$420', desc: 'Modern skyline and rich food culture', img: '/img/cover/deals-shanghai.webp' },
+      { name: 'Bangkok, Thailand', price: '$380', desc: 'Temples, street food, and vibrant nightlife', img: '/img/cover/deals-kenya.webp' },
+      { name: 'Bali, Indonesia', price: '$510', desc: 'Tropical beaches and lush rice terraces', img: '/img/cover/places-maldives.webp' },
     ],
   },
   DPS: {
@@ -164,14 +164,14 @@ const DESTINATION_DATA: Record<string, DestinationEntry> = {
       makeFlight({ id: 6, airline: 'Lion Air', logo: '🦁', duration: '2h 15m', time: '8:00PM - 10:15PM', stops: 'Nonstop', stopDetail: '', price: 90 }),
     ],
     hotels: [
-      { name: 'Ubud Hanging Gardens', desc: 'Luxury resort nestled in the jungle with private pools and stunning views.', img: '/images/cover/deals-kyoto.webp' },
-      { name: 'Seminyak Beach Resort', desc: 'Beachfront resort with spa, restaurants, and sunset views.', img: '/images/cover/places-morocco.webp' },
-      { name: 'Kuta Central Hotel', desc: 'Affordable hotel near Kuta beach, perfect for surfers and backpackers.', img: '/images/cover/deals-shanghai.webp' },
+      { name: 'Ubud Hanging Gardens', desc: 'Luxury resort nestled in the jungle with private pools and stunning views.', img: '/img/cover/deals-kyoto.webp' },
+      { name: 'Seminyak Beach Resort', desc: 'Beachfront resort with spa, restaurants, and sunset views.', img: '/img/cover/places-morocco.webp' },
+      { name: 'Kuta Central Hotel', desc: 'Affordable hotel near Kuta beach, perfect for surfers and backpackers.', img: '/img/cover/deals-shanghai.webp' },
     ],
     alsoSearched: [
-      { name: 'Jakarta, Indonesia', price: '$90', desc: 'Capital city with rich history and modern shopping', img: '/images/cover/deals-shanghai.webp' },
-      { name: 'Yogyakarta, Indonesia', price: '$110', desc: 'Cultural heart of Java with ancient temples', img: '/images/cover/deals-kenya.webp' },
-      { name: 'Lombok, Indonesia', price: '$130', desc: 'Quiet beaches and stunning volcanic landscapes', img: '/images/cover/places-maldives.webp' },
+      { name: 'Jakarta, Indonesia', price: '$90', desc: 'Capital city with rich history and modern shopping', img: '/img/cover/deals-shanghai.webp' },
+      { name: 'Yogyakarta, Indonesia', price: '$110', desc: 'Cultural heart of Java with ancient temples', img: '/img/cover/deals-kenya.webp' },
+      { name: 'Lombok, Indonesia', price: '$130', desc: 'Quiet beaches and stunning volcanic landscapes', img: '/img/cover/places-maldives.webp' },
     ],
   },
 }
@@ -242,12 +242,11 @@ export const useFlightStore = defineStore('flight', () => {
     seatNumber: '',
   })
 
-  // Kursi per penerbangan (berangkat / pulang)
   const seats = ref<Record<Leg, string>>({ depart: '', arrive: '' })
 
   const selectedFlightId = ref<number | null>(1)
   const selectedReturnFlightId = ref<number | null>(null)
-  const bookingRef = ref('') // kode booking, dibuat saat pembayaran dikonfirmasi
+  const bookingRef = ref('')
   const loading = ref(false)
 
   const currentData = computed<DestinationEntry>(() => {
@@ -277,7 +276,7 @@ export const useFlightStore = defineStore('flight', () => {
         apiFlights.value = rows.map((row, i) => {
           const name = row.airline?.name ?? row.flight_number
           return {
-            ...dummy[i % dummy.length]!, // jam, harga, durasi tetap dummy
+            ...dummy[i % dummy.length]!,
             id: row.id,
             flightNumber: row.flight_number,
             aircraft: row.aircraft_model,
@@ -378,7 +377,7 @@ export const useFlightStore = defineStore('flight', () => {
         const hasil = await airApi.createBooking({
           flight_id: flight.id,
           passenger_id: orang.id,
-          payment_method: 'credit_card', // contoh
+          payment_method: 'credit_card',
           seat_number: seat,
           booking_date: new Date().toISOString(),
           total_price: flight.price,
@@ -399,7 +398,6 @@ export const useFlightStore = defineStore('flight', () => {
     sendBooking()
   }
 
-  // Mulai booking baru: kosongkan pilihan, pencarian, dan data penumpang
   function resetBooking() {
     searchParams.value = { from: '', to: '', departDate: '', returnDate: '', adults: 1, minors: 0, roundTrip: true }
     passenger.value = { firstName: '', lastName: '', email: '', phone: '', seatNumber: '' }
