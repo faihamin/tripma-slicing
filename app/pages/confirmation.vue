@@ -83,15 +83,15 @@ const toLabel = computed(() => ({
 }))
 
 const hotels = [
-  { name: 'Ryokan Japan', price: 429, desc: 'Enjoy views of the garden from your room', img: '/images/cover/ryokan-japan.webp' },
-  { name: 'Bessho SASA', price: 529, desc: 'Japanese ryokan with private onsen bath', img: '/images/cover/besho-sasa.webp' },
-  { name: 'HOTEL THE FLAG 大阪心斎橋', price: 139, desc: 'Modern hotel in the heart of Osaka', img: '/images/cover/flights-hotel-maihama.webp' },
-  { name: '9 Hours Shinjuku', price: 59, desc: 'A convenient capsule hotel at Shinjuku station', img: '/images/cover/flights-hotel-shinjuku.webp' },
+  { name: 'Ryokan Japan', price: 429, desc: 'Enjoy views of the garden from your room', img: '/img/cover/ryokan-japan.webp' },
+  { name: 'Bessho SASA', price: 529, desc: 'Japanese ryokan with private onsen bath', img: '/img/cover/besho-sasa.webp' },
+  { name: 'HOTEL THE FLAG 大阪心斎橋', price: 139, desc: 'Modern hotel in the heart of Osaka', img: '/img/cover/flights-hotel-maihama.webp' },
+  { name: '9 Hours Shinjuku', price: 59, desc: 'A convenient capsule hotel at Shinjuku station', img: '/img/cover/flights-hotel-shinjuku.webp' },
 ]
 
 const experiences = [
-  { name: 'Nihon Kimono', price: 89, desc: 'Wear the national dress of Japan around the city', img: '/images/cover/nihon-kimono.webp' },
-  { name: 'TeamLab Borderless', price: 39, desc: 'A modern sensory experience of light and sound', img: '/images/cover/teamlab.webp' },
+  { name: 'Nihon Kimono', price: 89, desc: 'Wear the national dress of Japan around the city', img: '/img/cover/nihon-kimono.webp' },
+  { name: 'TeamLab Borderless', price: 39, desc: 'A modern sensory experience of light and sound', img: '/img/cover/teamlab.webp' },
 ]
 
 function hideImg(e: Event) {
@@ -100,35 +100,35 @@ function hideImg(e: Event) {
 </script>
 
 <template>
-  <div class="done-page">
+  <div class="bg-white text-[#27273f]">
     <AppHeader />
 
-    <main v-if="store.bookingRef" class="layout">
+    <main v-if="store.bookingRef" class="max-w-[1040px] [margin:0_auto] [padding:2rem_1.5rem_4rem] grid [grid-template-columns:1fr_280px] gap-[48px] [align-items:start] max-[901px]:[grid-template-columns:1fr]">
       <div class="main">
-        <div class="banner">
+        <div class="[padding:10px_14px] mb-[20px] border border-solid border-[#9ee3cf] rounded-[4px] bg-[#e7faf4] text-[#1e8a6c] text-[0.68rem]">
           <span>
             Your flight has been booked successfully! Your confirmation number is
             <strong>#{{ store.bookingRef }}</strong>
           </span>
         </div>
 
-        <h1 class="hello">Bon voyage, {{ firstName }}!</h1>
-        <p class="conf">Confirmation number: <strong>#{{ store.bookingRef }}</strong></p>
+        <h1 class="text-[1rem] font-semibold text-[#605dec] [margin:0_0_6px]">Bon voyage, {{ firstName }}!</h1>
+        <p class="text-[0.72rem] [margin:0_0_8px]">Confirmation number: <strong>#{{ store.bookingRef }}</strong></p>
 
-        <p class="thanks">
+        <p class="text-[0.7rem] leading-[1.6] text-[#6e7491] [margin:0_0_24px]">
           Thank you for booking your travel with Tripma! Below is a summary of your trip to
           {{ toName }}. We've sent a copy of your booking confirmation to your email address.
-          You can also find this page again in <a href="#" @click.prevent>My trips</a>.
+          You can also find this page again in <a class="text-[#605dec]" href="#" @click.prevent>My trips</a>.
         </p>
 
-        <h2 class="title">Flight summary</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Flight summary</h2>
 
-        <div v-for="l in legs" :key="l.leg" class="summary-leg">
-          <h3>{{ l.leg === 'depart' ? 'Departing' : 'Arriving' }} {{ l.date }}</h3>
+        <div v-for="l in legs" :key="l.leg" class="mb-[14px]">
+          <h3 class="text-[0.72rem] font-medium [margin:0_0_6px]">{{ l.leg === 'depart' ? 'Departing' : 'Arriving' }} {{ l.date }}</h3>
 
-          <div class="flight-row">
-            <span class="logo">
-              <img
+          <div class="flex items-center gap-[18px] [padding:8px_10px] border border-solid border-[#e0e3ef] rounded-[6px] text-[0.68rem]">
+            <span class="[flex:none] w-[26px] h-[26px] rounded-[50%] flex items-center justify-center text-[#605dec] font-bold [box-shadow:0_0_0_1px_#e0e3ef]">
+              <img class="w-[18px] h-[18px] [object-fit:contain]"
                 v-if="l.flight?.logoSrc"
                 :src="l.flight.logoSrc"
                 :alt="l.flight.airline"
@@ -137,72 +137,72 @@ function hideImg(e: Event) {
               <template v-else>{{ l.flight?.airline.charAt(0) }}</template>
             </span>
 
-            <div class="col">
+            <div class="flex-1 flex flex-col gap-[2px]">
               <strong>{{ l.flight?.time }}</strong>
-              <span>{{ l.flight?.airline }}</span>
+              <span class="text-[0.6rem] text-[#7c8db0]">{{ l.flight?.airline }}</span>
             </div>
 
-            <div class="col">
+            <div class="flex-1 flex flex-col gap-[2px]">
               <strong>{{ l.flight?.duration }}</strong>
-              <span>{{ l.from }}-{{ l.to }}</span>
+              <span class="text-[0.6rem] text-[#7c8db0]">{{ l.from }}-{{ l.to }}</span>
             </div>
 
-            <div class="col">
+            <div class="flex-1 flex flex-col gap-[2px]">
               <strong>{{ l.flight?.stops }}</strong>
             </div>
 
-            <div class="col col--right">
+            <div class="flex-1 flex flex-col gap-[2px] text-right">
               <strong>{{ money(legPrice(l.flight?.price)) }}</strong>
-              <span>Seat {{ l.seat || '--' }}</span>
+              <span class="text-[0.6rem] text-[#7c8db0]">Seat {{ l.seat || '--' }}</span>
             </div>
           </div>
 
-          <p class="seat-line">
+          <p class="text-[0.62rem] text-[#7c8db0] [margin:6px_0_0]">
             Seat number: {{ l.seat || '--' }}, {{ l.flight?.airline }}<template v-if="passengerName">, {{ passengerName }}</template>
           </p>
         </div>
 
-        <h2 class="title">Price breakdown</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Price breakdown</h2>
 
-        <dl class="prices">
-          <div v-for="l in legs" :key="l.leg">
-            <dt>{{ l.leg === 'depart' ? 'Departing Flight' : 'Arriving Flight' }}</dt>
-            <dd>{{ money(legPrice(l.flight?.price)) }}</dd>
+        <dl class="m-[0] max-w-[420px]">
+          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]" v-for="l in legs" :key="l.leg">
+            <dt class="m-[0]">{{ l.leg === 'depart' ? 'Departing Flight' : 'Arriving Flight' }}</dt>
+            <dd class="m-[0]">{{ money(legPrice(l.flight?.price)) }}</dd>
           </div>
 
-          <div v-if="seatUpgrade > 0">
-            <dt>Seat upgrade</dt>
-            <dd>{{ money(seatUpgrade) }}</dd>
+          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]" v-if="seatUpgrade > 0">
+            <dt class="m-[0]">Seat upgrade</dt>
+            <dd class="m-[0]">{{ money(seatUpgrade) }}</dd>
           </div>
 
-          <div>
-            <dt>Taxes and Fees</dt>
-            <dd>{{ money(taxes) }}</dd>
+          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]">
+            <dt class="m-[0]">Taxes and Fees</dt>
+            <dd class="m-[0]">{{ money(taxes) }}</dd>
           </div>
 
-          <div class="total">
-            <dt>Amount paid</dt>
-            <dd>{{ money(total) }}</dd>
+          <div class="flex justify-between mb-[7px] text-[0.7rem] pt-[8px] [border-top:1px_solid_#e0e3ef] font-bold text-[#27273f]">
+            <dt class="m-[0]">Amount paid</dt>
+            <dd class="m-[0]">{{ money(total) }}</dd>
           </div>
         </dl>
 
         <TripExtras/>
 
-        <h2 class="title">Payment method</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Payment method</h2>
 
-        <div class="card">
-          <span class="card__brand">VISA</span>
-          <span class="card__name">{{ passengerName || 'Sofia Knowles' }}</span>
-          <span class="card__num">•••• •••• •••• 3456</span>
+        <div class="relative w-[210px] h-[118px] [padding:14px_16px] rounded-[10px] [background:linear-gradient(135deg,#ee5f87,#f47ca0)] text-white flex flex-col justify-between">
+          <span class="[font-weight:800] [font-style:italic] text-[1.1rem]">VISA</span>
+          <span class="text-[0.65rem]">{{ passengerName || 'Sofia Knowles' }}</span>
+          <span class="text-[0.6rem] [letter-spacing:1px]">•••• •••• •••• 3456</span>
         </div>
 
-        <h2 class="title">Share your travel itinerary</h2>
-        <p class="muted">
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Share your travel itinerary</h2>
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
           You can email your itinerary to anyone by entering their email address here.
         </p>
 
-        <div class="share">
-          <input
+        <div class="flex flex-col gap-[8px] max-w-[320px]">
+          <input class="h-[32px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] text-[0.68rem] focus:outline-none focus:border-[#605dec]"
             v-for="n in shownEmails"
             :key="n"
             v-model="emails[n - 1]"
@@ -210,26 +210,26 @@ function hideImg(e: Event) {
             placeholder="Email address"
           />
 
-          <div class="share__actions">
-            <button type="button" class="btn btn--primary" @click="sendItinerary">
+          <div class="flex items-center gap-[14px] mt-[4px]">
+            <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-[#605dec] border border-solid border-[#605dec] text-white hover:bg-[#4f4ad6]" @click="sendItinerary">
               Email itinerary
             </button>
 
-            <button type="button" class="link" @click="addEmail">
+            <button type="button" class="text-[#605dec] [background:none] border-0 text-[0.68rem] cursor-pointer" @click="addEmail">
               Add another
             </button>
           </div>
 
-          <p v-if="sent" class="ok">Itinerary sent.</p>
+          <p v-if="sent" class="text-[0.65rem] text-[#1e8a6c] m-[0]">Itinerary sent.</p>
         </div>
 
-        <h2 class="title">Flight route</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Flight route</h2>
 
-        <div class="map">
-          <div class="map__box">
+        <div class="p-[0]">
+          <div class="overflow-hidden bg-[#eef0ff] border border-solid border-[#d9dcff] [box-shadow:0_6px_24px_rgba(96,93,236,0.14)]">
             <svg
               viewBox="0 0 1000 300"
-              class="map__svg"
+              class="w-full [aspect-ratio:1000_/_300] block"
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
@@ -250,7 +250,7 @@ function hideImg(e: Event) {
               </defs>
 
               <image
-                href="/images/background/hero-map2.webp"
+                href="/img/background/hero-map2.webp"
                 x="0"
                 y="0"
                 width="1000"
@@ -289,10 +289,10 @@ function hideImg(e: Event) {
                 stroke-width="2"
               />
 
-              <text :x="fromLabel.x" :y="fromLabel.y" class="route-label">
+              <text :x="fromLabel.x" :y="fromLabel.y" class="text-[18px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">
                 {{ sp.from || 'NRT' }}
               </text>
-              <text :x="toLabel.x" :y="toLabel.y" class="route-label">
+              <text :x="toLabel.x" :y="toLabel.y" class="text-[18px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">
                 {{ sp.to || 'SFO' }}
               </text>
             </svg>
@@ -303,9 +303,9 @@ function hideImg(e: Event) {
       </div>
 
       <aside class="aside">
-        <h2 class="aside__title">Shop hotels</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:0_0_6px]">Shop hotels</h2>
 
-        <p class="muted">
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
           Tripma partners with thousands of hotels to get you the best deal.
           Save up to 30% when you add a hotel to your trip.
         </p>
@@ -314,32 +314,32 @@ function hideImg(e: Event) {
           v-for="h in hotels"
           :key="h.name"
           href="#"
-          class="promo"
+          class="block mb-[14px] rounded-[6px] [box-shadow:0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden [color:inherit] no-underline"
           @click.prevent
         >
-          <div class="promo__img">
-            <img :src="h.img" :alt="h.name" @error="hideImg" />
+          <div class="h-[104px] [background:linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
+            <img class="w-full h-full [object-fit:cover] block" :src="h.img" :alt="h.name" @error="hideImg" />
           </div>
 
-          <div class="promo__info">
-            <div class="promo__top">
+          <div class="[padding:8px_10px_10px]">
+            <div class="flex justify-between text-[0.68rem]">
               <strong>{{ h.name }}</strong>
-              <span>${{ h.price }}</span>
+              <span class="text-[#6e7491]">${{ h.price }}</span>
             </div>
 
-            <p>{{ h.desc }}</p>
+            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] [margin:4px_0_0]">{{ h.desc }}</p>
           </div>
         </a>
 
-        <button type="button" class="btn btn--outline full" @click.prevent>
+        <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-[4px] hover:bg-[#f0f0ff]" @click.prevent>
           Shop all hotels
         </button>
 
-        <h2 class="aside__title aside__title--gap">
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:0_0_6px] mt-[28px]">
           Find unique experiences
         </h2>
 
-        <p class="muted">
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
           Find events and authentic cultural experiences available exclusively to Tripma users.
         </p>
 
@@ -347,24 +347,24 @@ function hideImg(e: Event) {
           v-for="x in experiences"
           :key="x.name"
           href="#"
-          class="promo"
+          class="block mb-[14px] rounded-[6px] [box-shadow:0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden [color:inherit] no-underline"
           @click.prevent
         >
-          <div class="promo__img">
-            <img :src="x.img" :alt="x.name" @error="hideImg" />
+          <div class="h-[104px] [background:linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
+            <img class="w-full h-full [object-fit:cover] block" :src="x.img" :alt="x.name" @error="hideImg" />
           </div>
 
-          <div class="promo__info">
-            <div class="promo__top">
+          <div class="[padding:8px_10px_10px]">
+            <div class="flex justify-between text-[0.68rem]">
               <strong>{{ x.name }}</strong>
-              <span>${{ x.price }}</span>
+              <span class="text-[#6e7491]">${{ x.price }}</span>
             </div>
 
-            <p>{{ x.desc }}</p>
+            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] [margin:4px_0_0]">{{ x.desc }}</p>
           </div>
         </a>
 
-        <button type="button" class="btn btn--outline full" @click.prevent>
+        <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-[4px] hover:bg-[#f0f0ff]" @click.prevent>
           View all experiences
         </button>
       </aside>
@@ -373,348 +373,3 @@ function hideImg(e: Event) {
     <AppFooter />
   </div>
 </template>
-
-<style scoped>
-.done-page {
-  background: #fff;
-  color: #27273f;
-}
-
-.layout {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 48px;
-  align-items: start;
-}
-
-.banner {
-  padding: 10px 14px;
-  margin-bottom: 20px;
-  border: 1px solid #9ee3cf;
-  border-radius: 4px;
-  background: #e7faf4;
-  color: #1e8a6c;
-  font-size: 0.68rem;
-}
-
-.hello {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #605dec;
-  margin: 0 0 6px;
-}
-
-.conf {
-  font-size: 0.72rem;
-  margin: 0 0 8px;
-}
-
-.thanks {
-  font-size: 0.7rem;
-  line-height: 1.6;
-  color: #6e7491;
-  margin: 0 0 24px;
-}
-
-.thanks a,
-.link {
-  color: #605dec;
-}
-
-.title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #605dec;
-  margin: 26px 0 10px;
-}
-
-.muted {
-  font-size: 0.68rem;
-  line-height: 1.5;
-  color: #6e7491;
-  margin: 0 0 12px;
-}
-
-.summary-leg {
-  margin-bottom: 14px;
-}
-
-.summary-leg h3 {
-  font-size: 0.72rem;
-  font-weight: 500;
-  margin: 0 0 6px;
-}
-
-.flight-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 8px 10px;
-  border: 1px solid #e0e3ef;
-  border-radius: 6px;
-  font-size: 0.68rem;
-}
-
-.logo {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #605dec;
-  font-weight: 700;
-  box-shadow: 0 0 0 1px #e0e3ef;
-}
-
-.logo img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-}
-
-.col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.col span {
-  font-size: 0.6rem;
-  color: #7c8db0;
-}
-
-.col--right {
-  text-align: right;
-}
-
-.seat-line {
-  font-size: 0.62rem;
-  color: #7c8db0;
-  margin: 6px 0 0;
-}
-
-.prices {
-  margin: 0;
-  max-width: 420px;
-}
-
-.prices > div {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 7px;
-  font-size: 0.7rem;
-  color: #6e7491;
-}
-
-.prices dt,
-.prices dd {
-  margin: 0;
-}
-
-.prices .total {
-  padding-top: 8px;
-  border-top: 1px solid #e0e3ef;
-  font-weight: 700;
-  color: #27273f;
-}
-
-.card {
-  position: relative;
-  width: 210px;
-  height: 118px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ee5f87, #f47ca0);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.card__brand {
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.1rem;
-}
-
-.card__name {
-  font-size: 0.65rem;
-}
-
-.card__num {
-  font-size: 0.6rem;
-  letter-spacing: 1px;
-}
-
-.share {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 320px;
-}
-
-.share input {
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid #cbd2e9;
-  border-radius: 4px;
-  font-size: 0.68rem;
-}
-
-.share input:focus {
-  outline: none;
-  border-color: #605dec;
-}
-
-.share__actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 4px;
-}
-
-.link {
-  background: none;
-  border: none;
-  font-size: 0.68rem;
-  cursor: pointer;
-}
-
-.ok {
-  font-size: 0.65rem;
-  color: #1e8a6c;
-  margin: 0;
-}
-
-.map {
-  padding: 0;
-}
-
-.map__box {
-  border-radius: 16px;
-  overflow: hidden;
-  background: #eef0ff;
-  border: 1px solid #d9dcff;
-  box-shadow: 0 6px 24px rgba(96, 93, 236, 0.14);
-}
-
-.map__svg {
-  width: 100%;
-  aspect-ratio: 1000 / 300;
-  display: block;
-}
-
-.route-label {
-  font-size: 18px;
-  font-weight: 800;
-  fill: #2a209c;
-  letter-spacing: 1px;
-  paint-order: stroke;
-  stroke: #ffffff;
-  stroke-width: 3px;
-}
-
-.again {
-  margin-top: 28px;
-}
-
-.btn {
-  height: 32px;
-  padding: 0 16px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.btn--primary {
-  background: #605dec;
-  border: 1px solid #605dec;
-  color: #fff;
-}
-
-.btn--primary:hover {
-  background: #4f4ad6;
-}
-
-.btn--outline {
-  background: #fff;
-  border: 1px solid #605dec;
-  color: #605dec;
-}
-
-.btn--outline:hover {
-  background: #f0f0ff;
-}
-
-.full {
-  width: 100%;
-  margin-top: 4px;
-}
-
-.aside__title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #605dec;
-  margin: 0 0 6px;
-}
-
-.aside__title--gap {
-  margin-top: 28px;
-}
-
-.promo {
-  display: block;
-  margin-bottom: 14px;
-  border-radius: 6px;
-  box-shadow: 0 1px 6px rgba(39, 39, 63, 0.12);
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-}
-
-.promo__img {
-  height: 104px;
-  background: linear-gradient(135deg, #c9c7fb, #e7e6ff);
-}
-
-.promo__img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.promo__info {
-  padding: 8px 10px 10px;
-}
-
-.promo__top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.68rem;
-}
-
-.promo__top span {
-  color: #6e7491;
-}
-
-.promo p {
-  font-size: 0.6rem;
-  line-height: 1.4;
-  color: #6e7491;
-  margin: 4px 0 0;
-}
-
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

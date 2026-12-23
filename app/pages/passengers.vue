@@ -3,6 +3,13 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useFlightStore, TAX_RATE } from '~/stores/flight'
 
 const store = useFlightStore()
+
+const inputClass = 'min-w-0 flex-1 rounded-md border border-solid border-[#e5e7eb] px-3 py-2.5 text-[0.75rem] outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-[#f9fafb] disabled:text-text'
+const btnClass = 'cursor-pointer rounded-md border border-solid px-[18px] py-2.5 text-[0.75rem] font-semibold'
+const outlineClass = 'border-primary bg-white text-primary hover:bg-primary hover:text-white'
+const primaryClass = 'border-primary bg-primary text-white hover:border-[#4b44c9] hover:bg-[#4b44c9]'
+const counterClass = 'h-6 w-6 cursor-pointer rounded-full border border-solid border-[#e5e7eb] bg-white text-[0.85rem] text-primary'
+const disabledClass = '!cursor-not-allowed border-[#d1d5db] bg-[#e5e7eb] text-[#9ca3af]'
 const checkedBags = ref(1)
 
 const form = ref({
@@ -90,174 +97,131 @@ function selectSeats() {
 </script>
 
 <template>
-  <div class="passengers-page">
+  <div class="bg-white">
     <AppHeader />
-    <div class="container">
-      <div class="main-col">
-        <h1 class="title">Passenger information</h1>
-        <p class="subtitle">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-[2fr_1fr] gap-12 px-[5%] pt-8 pb-16 max-[901px]:grid-cols-1">
+      <div>
+        <h1 class="mb-1.5 text-[1.25rem] font-semibold text-primary">Passenger information</h1>
+        <p class="mb-6 text-[0.75rem] leading-normal text-muted">
           Enter the required information for each traveler and be sure that it exactly matches
           the government-issued ID presented at the airport.
         </p>
 
-        <form class="form" @submit.prevent>
-          <h2 class="form__section-title">Passenger 1 (Adult)</h2>
-          <div class="row">
-            <input v-model="form.firstName" type="text" placeholder="First name*" />
-            <input v-model="form.middleName" type="text" placeholder="Middle" />
-            <input v-model="form.lastName" type="text" placeholder="Last name*" />
+        <form @submit.prevent>
+          <h2 class="mt-6 mb-3 text-[0.85rem] font-semibold text-text">Passenger 1 (Adult)</h2>
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.firstName" type="text" :class="inputClass" placeholder="First name*" />
+            <input v-model="form.middleName" type="text" :class="inputClass" placeholder="Middle" />
+            <input v-model="form.lastName" type="text" :class="inputClass" placeholder="Last name*" />
           </div>
-          <div class="row">
-            <input v-model="form.suffix" type="text" placeholder="Suffix" />
-            <input v-model="form.dob" type="text" placeholder="Date of birth*" />
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.suffix" type="text" :class="inputClass" placeholder="Suffix" />
+            <input v-model="form.dob" type="text" :class="inputClass" placeholder="Date of birth*" />
           </div>
-          <p class="hint">MM/DD/YYYY</p>
-          <div class="row">
-            <input v-model="form.email" type="email" placeholder="Email address*" />
-            <input v-model="form.phone" type="tel" placeholder="Phone number*" />
+          <p class="-mt-2 mb-3 text-[0.65rem] text-muted">MM/DD/YYYY</p>
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.email" type="email" :class="inputClass" placeholder="Email address*" />
+            <input v-model="form.phone" type="tel" :class="inputClass" placeholder="Phone number*" />
           </div>
-          <div class="row">
-            <input v-model="form.redress" type="text" placeholder="Redress number" />
-            <input v-model="form.knownTraveller" type="text" placeholder="Known traveller number*" />
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.redress" type="text" :class="inputClass" placeholder="Redress number" />
+            <input v-model="form.knownTraveller" type="text" :class="inputClass" placeholder="Known traveller number*" />
           </div>
 
-          <h2 class="form__section-title">Emergency contact information</h2>
-          <label class="check">
+          <h2 class="mt-6 mb-3 text-[0.85rem] font-semibold text-text">Emergency contact information</h2>
+          <label class="mb-3 flex items-center gap-1.5 text-[0.75rem] text-text">
             <input v-model="form.emergencySame" type="checkbox" />
             <span>Same as Passenger 1</span>
           </label>
-          <div class="row">
-            <input v-model="form.emergencyFirst" type="text" placeholder="First name*" :disabled="form.emergencySame" :class="{ filled: form.emergencySame }" />
-            <input v-model="form.emergencyLast" type="text" placeholder="Last name*" :disabled="form.emergencySame" :class="{ filled: form.emergencySame }" />
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.emergencyFirst" type="text" :class="inputClass" placeholder="First name*" :disabled="form.emergencySame" />
+            <input v-model="form.emergencyLast" type="text" :class="inputClass" placeholder="Last name*" :disabled="form.emergencySame" />
           </div>
-          <div class="row">
-            <input v-model="form.emergencyEmail" type="email" placeholder="Email address*" :disabled="form.emergencySame" :class="{ filled: form.emergencySame }" />
-            <input v-model="form.emergencyPhone" type="tel" placeholder="Phone number*" :disabled="form.emergencySame" :class="{ filled: form.emergencySame }" />
+          <div class="mb-3 flex gap-3 max-[901px]:flex-col">
+            <input v-model="form.emergencyEmail" type="email" :class="inputClass" placeholder="Email address*" :disabled="form.emergencySame" />
+            <input v-model="form.emergencyPhone" type="tel" :class="inputClass" placeholder="Phone number*" :disabled="form.emergencySame" />
           </div>
 
-          <h2 class="form__section-title">Bag information</h2>
-          <p class="bag-desc">
+          <h2 class="mt-6 mb-3 text-[0.85rem] font-semibold text-text">Bag information</h2>
+          <p class="mb-4 text-[0.75rem] leading-normal text-muted">
             Each passenger is allowed one free carry-on bag and one personal item. First
             checked bag for each passenger is also free. Second bag check fees are waived for
-            loyalty program members. See the <a href="#">full bag policy</a>.
+            loyalty program members. See the <a href="#" class="text-primary no-underline">full bag policy</a>.
           </p>
-          <div class="bag-row">
-            <div class="bag-col">
-              <span class="bag-label">Passenger 1</span>
-              <span class="bag-name">{{ fullName }}</span>
+          <div class="mb-8 flex items-center justify-between">
+            <div class="flex flex-col gap-0.5 text-[0.75rem]">
+              <span class="text-[0.65rem] text-muted">Passenger 1</span>
+              <span>{{ fullName }}</span>
             </div>
-            <div class="bag-col bag-col--bags">
-              <span class="bag-label">Checked bags</span>
-              <div class="bag-counter">
-                <button type="button" @click="decBags">−</button>
+            <div class="flex flex-col gap-0.5 text-[0.75rem]">
+              <span class="text-[0.65rem] text-muted">Checked bags</span>
+              <div class="flex items-center gap-3">
+                <button type="button" :class="counterClass" @click="decBags">−</button>
                 <span>{{ checkedBags }}</span>
-                <button type="button" @click="incBags">+</button>
+                <button type="button" :class="counterClass" @click="incBags">+</button>
               </div>
             </div>
           </div>
 
-          <div class="actions">
-            <button type="button" class="btn btn--outline" @click="saveAndClose">Save and close</button>
-            <button type="button" class="btn" :class="isFormValid ? 'btn--primary' : 'btn--disabled'" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
+          <div class="flex gap-3">
+            <button type="button" :class="[btnClass, outlineClass]" @click="saveAndClose">Save and close</button>
+            <button type="button" :class="[btnClass, isFormValid ? primaryClass : disabledClass]" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
           </div>
         </form>
       </div>
 
-      <aside class="side-col">
-        <div v-if="departFlight" class="summary-card">
-          <div class="summary-card__top">
-            <div class="logo">
-              <img v-if="getFlightLogo(departFlight)" :src="getFlightLogo(departFlight)" :alt="getFlightAirline(departFlight)" class="logo-img" />
+      <aside class="flex flex-col gap-4">
+        <div v-if="departFlight" class="rounded-lg border border-solid border-[#e5e7eb] px-4 py-3">
+          <div class="mb-2 flex items-center gap-2">
+            <div class="flex items-center text-[1.25rem]">
+              <img v-if="getFlightLogo(departFlight)" :src="getFlightLogo(departFlight)" :alt="getFlightAirline(departFlight)" class="h-7 w-7 object-contain" />
               <span v-else>✈️</span>
             </div>
             <div>
-              <strong>{{ getFlightAirline(departFlight) }}</strong>
-              <p>{{ store.searchParams.from }} → {{ store.searchParams.to }}</p>
+              <strong class="text-[0.8rem]">{{ getFlightAirline(departFlight) }}</strong>
+              <p class="text-[0.65rem] text-muted">{{ store.searchParams.from }} → {{ store.searchParams.to }}</p>
             </div>
           </div>
-          <div class="summary-card__info">
+          <div class="flex flex-col gap-0.5 text-[0.7rem] text-text">
             <span>{{ getFlightDuration(departFlight) }}</span>
             <span>{{ getFlightTime(departFlight) }}</span>
             <span v-if="getFlightStops(departFlight)">{{ getFlightStops(departFlight) }}</span>
           </div>
         </div>
 
-        <div v-if="isRoundTrip && returnFlight" class="summary-card">
-          <div class="summary-card__top">
-            <div class="logo">
-              <img v-if="getFlightLogo(returnFlight)" :src="getFlightLogo(returnFlight)" :alt="getFlightAirline(returnFlight)" class="logo-img" />
+        <div v-if="isRoundTrip && returnFlight" class="rounded-lg border border-solid border-[#e5e7eb] px-4 py-3">
+          <div class="mb-2 flex items-center gap-2">
+            <div class="flex items-center text-[1.25rem]">
+              <img v-if="getFlightLogo(returnFlight)" :src="getFlightLogo(returnFlight)" :alt="getFlightAirline(returnFlight)" class="h-7 w-7 object-contain" />
               <span v-else>✈️</span>
             </div>
             <div>
-              <strong>{{ getFlightAirline(returnFlight) }}</strong>
-              <p>{{ store.searchParams.to }} → {{ store.searchParams.from }}</p>
+              <strong class="text-[0.8rem]">{{ getFlightAirline(returnFlight) }}</strong>
+              <p class="text-[0.65rem] text-muted">{{ store.searchParams.to }} → {{ store.searchParams.from }}</p>
             </div>
           </div>
-          <div class="summary-card__info">
+          <div class="flex flex-col gap-0.5 text-[0.7rem] text-text">
             <span>{{ getFlightDuration(returnFlight) }}</span>
             <span>{{ getFlightTime(returnFlight) }}</span>
             <span v-if="getFlightStops(returnFlight)">{{ getFlightStops(returnFlight) }}</span>
           </div>
         </div>
 
-        <div v-if="!departFlight" class="summary-card summary-card--empty">
+        <div v-if="!departFlight" class="rounded-lg border border-solid border-[#e5e7eb] px-4 py-3 text-center text-[0.75rem] text-muted">
           <p>Belum ada penerbangan dipilih.</p>
-          <NuxtLink to="/flights" class="btn btn--outline">Pilih penerbangan</NuxtLink>
+          <NuxtLink to="/flights" :class="[btnClass, outlineClass]">Pilih penerbangan</NuxtLink>
         </div>
 
-        <div class="summary-price">
-          <div class="summary-price__row"><span>Subtotal</span><strong>${{ subtotal.toLocaleString() }}</strong></div>
-          <div class="summary-price__row"><span>Taxes and Fees</span><strong>${{ taxes.toLocaleString() }}</strong></div>
-          <div class="summary-price__row summary-price__row--total"><span>Total</span><strong>${{ total.toLocaleString() }}</strong></div>
+        <div class="flex flex-col gap-2 border-0 border-t border-solid border-[#e5e7eb] pt-3">
+          <div class="flex justify-between text-[0.75rem] text-muted"><span>Subtotal</span><strong class="text-text">${{ subtotal.toLocaleString() }}</strong></div>
+          <div class="flex justify-between text-[0.75rem] text-muted"><span>Taxes and Fees</span><strong class="text-text">${{ taxes.toLocaleString() }}</strong></div>
+          <div class="flex justify-between text-[0.75rem] font-bold text-text"><span>Total</span><strong class="text-text">${{ total.toLocaleString() }}</strong></div>
         </div>
 
-        <button type="button" class="btn" :class="isFormValid ? 'btn--primary' : 'btn--disabled'" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
-        <img src="/images/illustrations/luggage.webp" alt="Baggage" class="luggage" />
+        <button type="button" :class="[btnClass, isFormValid ? primaryClass : disabledClass]" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
+        <img src="/img/illustrations/luggage.webp" alt="Baggage" class="mt-4 w-full max-w-[220px] self-end" />
       </aside>
     </div>
     <AppFooter />
   </div>
 </template>
-
-<style scoped>
-.passengers-page { background: #fff; }
-.container { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; padding: 2rem 5% 4rem; max-width: 1200px; margin: 0 auto; }
-.title { font-size: 1.25rem; font-weight: 600; color: var(--color-primary); margin-bottom: 6px; }
-.subtitle { font-size: 0.75rem; color: var(--color-muted); margin-bottom: 1.5rem; line-height: 1.5; }
-.form__section-title { font-size: 0.85rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--color-text); }
-.row { display: flex; gap: 12px; margin-bottom: 12px; }
-.row input { flex: 1; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; font-size: 0.75rem; outline: none; }
-.row input:focus { border-color: var(--color-primary); }
-.row input:disabled { background: #f9fafb; color: var(--color-text); cursor: not-allowed; }
-.hint { font-size: 0.65rem; color: var(--color-muted); margin: -8px 0 12px; }
-.check { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--color-text); margin-bottom: 12px; }
-.bag-desc { font-size: 0.75rem; color: var(--color-muted); line-height: 1.5; margin-bottom: 1rem; }
-.bag-desc a { color: var(--color-primary); text-decoration: none; }
-.bag-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.bag-col { display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; }
-.bag-label { color: var(--color-muted); font-size: 0.65rem; }
-.bag-counter { display: flex; align-items: center; gap: 12px; }
-.bag-counter button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; cursor: pointer; font-size: 0.85rem; color: var(--color-primary); }
-.actions { display: flex; gap: 12px; }
-.btn { padding: 10px 18px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
-.btn--outline { background: #fff; border: 1px solid var(--color-primary); color: var(--color-primary); }
-.btn--outline:hover { background: var(--color-primary); color: #fff; }
-.btn--primary { background: var(--color-primary); border: 1px solid var(--color-primary); color: #fff; }
-.btn--primary:hover { background: #4b44c9; border-color: #4b44c9; }
-.btn--disabled { background: #e5e7eb; border: 1px solid #d1d5db; color: #9ca3af; cursor: not-allowed; }
-.side-col { display: flex; flex-direction: column; gap: 16px; }
-.summary-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; }
-.summary-card--empty { text-align: center; font-size: 0.75rem; color: var(--color-muted); }
-.summary-card__top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.summary-card__top .logo { font-size: 1.25rem; display: flex; align-items: center; }
-.logo-img { width: 28px; height: 28px; object-fit: contain; }
-.summary-card__top strong { font-size: 0.8rem; }
-.summary-card__top p { font-size: 0.65rem; color: var(--color-muted); }
-.summary-card__info { display: flex; flex-direction: column; gap: 2px; font-size: 0.7rem; color: var(--color-text); }
-.summary-price { border-top: 1px solid #e5e7eb; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-.summary-price__row { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-muted); }
-.summary-price__row strong { color: var(--color-text); }
-.summary-price__row--total { font-weight: 700; color: var(--color-text); }
-.luggage { width: 100%; max-width: 220px; align-self: flex-end; margin-top: 1rem; }
-@media (max-width: 900px) { .container { grid-template-columns: 1fr; } .row { flex-direction: column; } }
-</style>

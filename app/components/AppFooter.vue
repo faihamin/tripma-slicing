@@ -37,10 +37,10 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
           <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">Mobile site</a>
           <div class="mt-1.5 flex flex-col gap-2">
             <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">
-              <img src="/images/badges/app-store-badge.webp" alt="Download on the App Store" class="block h-8 w-auto" />
+              <img src="/img/badges/app-store-badge.webp" alt="Download on the App Store" class="block h-8 w-auto" />
             </a>
             <a class="text-[0.7rem] text-[#6e7491] no-underline hover:text-primary" href="#">
-              <img src="/images/badges/google-play-badge.webp" alt="Get it on Google Play" class="block h-8 w-auto" />
+              <img src="/img/badges/google-play-badge.webp" alt="Get it on Google Play" class="block h-8 w-auto" />
             </a>
           </div>
         </div>
@@ -49,15 +49,15 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
       <div class="flex items-center justify-between border-t border-[#e5e7eb] pt-5">
         <div class="flex items-center gap-4">
   <a href="#" aria-label="Twitter">
-    <img src="/images/icons/icon-twitter.webp" alt="Twitter" class="block h-5 w-5 object-contain contrast-150" />
+    <img src="/img/icons/icon-twitter.svg" alt="Twitter" class="block h-5 w-5 object-contain" />
   </a>
 
   <a href="#" aria-label="Instagram">
-    <img src="/images/icons/icon-instagram.webp" alt="Instagram" class="block h-5 w-5 object-contain contrast-150" />
+    <img src="/img/icons/icon-instagram.svg" alt="Instagram" class="block h-5 w-5 object-contain" />
   </a>
 
   <a href="#" aria-label="Facebook">
-    <img src="/images/icons/icon-facebook.webp" alt="Facebook" class="block h-5 w-5 object-contain contrast-150" />
+    <img src="/img/icons/icon-facebook.svg" alt="Facebook" class="block h-5 w-5 object-contain" />
   </a>
 </div>
         <span class="text-[0.7rem] text-[#6e7491]">© 2020 Tripma incorporated</span>

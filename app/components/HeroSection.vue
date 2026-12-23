@@ -4,6 +4,15 @@ import { useFlightStore } from '~/stores/flight'
 
 const store = useFlightStore()
 
+const fieldClass = 'relative flex min-w-0 cursor-pointer items-center gap-2 border-0 border-r border-solid border-(--color-border) px-4 py-3'
+const inputClass = 'w-full cursor-pointer border-0 bg-transparent text-[0.85rem] text-text outline-none'
+const dropdownClass = 'absolute top-full left-0 mt-1 border border-solid border-(--color-border) rounded-lg bg-(--color-bg) shadow-(--shadow-md) z-20 max-h-[280px] min-w-[160px] list-none overflow-y-auto p-2'
+const counterClass = 'h-6 w-6 cursor-pointer rounded-full border border-solid border-(--color-border) bg-(--color-bg) text-[0.85rem] text-primary hover:bg-(--color-primary-soft)'
+const optionClass = (active: boolean) => [
+  'cursor-pointer rounded-md px-3 py-2 text-[0.8rem] hover:bg-primary hover:text-white',
+  active ? 'bg-primary text-white' : 'text-text',
+]
+
 const showFrom = ref(false)
 const showTo = ref(false)
 const showDates = ref(false)
@@ -111,20 +120,20 @@ function onSearch() {
 </script>
 
 <template>
-  <section class="hero">
-    <img src="/images/background/hero-map1.webp" alt="" class="hero__map" aria-hidden="true" />
+  <section class="relative flex min-h-[460px] flex-col items-center justify-start overflow-hidden bg-(--color-hero-bg) px-[5%] pt-14 pb-12 text-center">
+    <img src="/img/background/hero-map1.webp" alt="" class="pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-full max-w-[1300px] -translate-x-1/2 -translate-y-1/2 select-none [filter:brightness(0.78)_contrast(1.6)_saturate(1.35)]" aria-hidden="true" />
 
-    <h1 class="hero__title">It's more than<br />just a trip</h1>
+    <h1 class="relative z-[1] mb-12 text-[3rem] leading-[1.2] font-bold text-primary">It's more than<br />just a trip</h1>
 
-    <form class="search" @submit.prevent="onSearch">
-      <div class="search__field" @click="showFrom = !showFrom">
-        <span class="search__icon">✈</span>
-        <input type="text" placeholder="From where?" :value="store.searchParams.from" readonly />
-        <ul v-if="showFrom" class="dropdown">
+    <form class="relative z-[1] mx-auto flex w-full max-w-[960px] items-stretch rounded-(--radius) border border-solid border-(--color-border) bg-(--color-bg) shadow-(--shadow-sm)" @submit.prevent="onSearch">
+      <div :class="[fieldClass, 'flex-1']" @click="showFrom = !showFrom">
+        <span class="text-[0.9rem] text-muted">✈</span>
+        <input type="text" :class="inputClass" placeholder="From where?" :value="store.searchParams.from" readonly />
+        <ul v-if="showFrom" :class="dropdownClass">
           <li
             v-for="a in airports"
             :key="a"
-            :class="{ active: store.searchParams.from === a }"
+            :class="optionClass(store.searchParams.from === a)"
             @click.stop="selectFrom(a)"
           >
             {{ a }}
@@ -132,14 +141,14 @@ function onSearch() {
         </ul>
       </div>
 
-      <div class="search__field" @click="showTo = !showTo">
-        <span class="search__icon">✈</span>
-        <input type="text" placeholder="Where to?" :value="store.searchParams.to" readonly />
-        <ul v-if="showTo" class="dropdown">
+      <div :class="[fieldClass, 'flex-1']" @click="showTo = !showTo">
+        <span class="text-[0.9rem] text-muted">✈</span>
+        <input type="text" :class="inputClass" placeholder="Where to?" :value="store.searchParams.to" readonly />
+        <ul v-if="showTo" :class="dropdownClass">
           <li
             v-for="a in airports"
             :key="a"
-            :class="{ active: store.searchParams.to === a }"
+            :class="optionClass(store.searchParams.to === a)"
             @click.stop="selectTo(a)"
           >
             {{ a }}
@@ -147,44 +156,46 @@ function onSearch() {
         </ul>
       </div>
 
-      <div class="search__field search__field--dates" @click="showDates = !showDates">
-        <span class="search__icon">📅</span>
-        <input type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
+      <div :class="[fieldClass, 'flex-[1.3]']" @click="showDates = !showDates">
+        <span class="text-[0.9rem] text-muted">📅</span>
+        <input type="text" :class="inputClass" placeholder="Depart - Arrive" :value="dateLabel" readonly />
 
-        <div v-if="showDates" class="calendar" @click.stop>
-          <div class="calendar__top">
-            <div class="calendar__trip">
-              <label>
+        <div v-if="showDates" class="absolute top-full left-0 mt-1 border border-solid border-(--color-border) rounded-lg bg-(--color-bg) shadow-(--shadow-md) z-30 w-[560px] p-4 text-left" @click.stop>
+          <div class="mb-4 flex items-center gap-3">
+            <div class="flex gap-3 text-[0.75rem]">
+              <label class="flex cursor-pointer items-center gap-1">
                 <input type="radio" :checked="store.searchParams.roundTrip" @change="store.setTripType(true)" />
                 Round trip
               </label>
-              <label>
+              <label class="flex cursor-pointer items-center gap-1">
                 <input type="radio" :checked="!store.searchParams.roundTrip" @change="store.setTripType(false)" />
                 One way
               </label>
             </div>
-            <div class="calendar__input">
+            <div class="flex flex-1 items-center gap-1.5 rounded-md border border-solid border-(--color-border) px-2 py-1">
               <span>📅</span>
-              <input type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
+              <input type="text" class="w-full border-0 bg-transparent text-[0.75rem] text-text outline-none" placeholder="Depart - Arrive" :value="dateLabel" readonly />
             </div>
-            <button type="button" class="calendar__done" @click="showDates = false">Done</button>
+            <button type="button" class="cursor-pointer border-0 bg-primary font-semibold text-white hover:bg-(--color-primary-hover) rounded-md px-4 py-2 text-[0.75rem]" @click="showDates = false">Done</button>
           </div>
 
-          <div class="calendar__months">
-            <button type="button" class="cal-nav" @click="prevMonth">‹</button>
+          <div class="relative flex items-start gap-3">
+            <button type="button" class="cursor-pointer self-center border-0 bg-transparent p-1 text-[1.25rem] text-muted" @click="prevMonth">‹</button>
 
-            <div v-for="(m, idx) in currentMonth" :key="idx" class="cal-month">
-              <div class="cal-month__title">{{ monthNames[m.month] }} {{ m.year }}</div>
-              <div class="cal-grid">
-                <span v-for="d in dayNames" :key="d" class="cal-dayname">{{ d }}</span>
+            <div v-for="(m, idx) in currentMonth" :key="idx" class="flex-1">
+              <div class="mb-2 text-center text-[0.8rem] font-semibold">{{ monthNames[m.month] }} {{ m.year }}</div>
+              <div class="grid grid-cols-7 gap-1 text-center">
+                <span v-for="d in dayNames" :key="d" class="pb-1 text-[0.7rem] font-semibold text-muted">{{ d }}</span>
                 <span
                   v-for="(c, i) in m.cells"
                   :key="i"
-                  class="cal-cell"
-                  :class="{
-                    empty: !c.day,
-                    selected: c.day && isSelected(c.date),
-                  }"
+                  class="rounded-full py-1.5 text-[0.75rem]"
+                  :class="[
+                    c.day ? 'cursor-pointer' : 'cursor-default',
+                    c.day && isSelected(c.date)
+                      ? 'bg-primary font-semibold text-white'
+                      : c.day ? 'text-text hover:bg-(--color-bg-soft)' : 'text-text',
+                  ]"
                   @click="c.day && selectDate(c.date)"
                 >
                   {{ c.day || '' }}
@@ -192,336 +203,36 @@ function onSearch() {
               </div>
             </div>
 
-            <button type="button" class="cal-nav" @click="nextMonth">›</button>
+            <button type="button" class="cursor-pointer self-center border-0 bg-transparent p-1 text-[1.25rem] text-muted" @click="nextMonth">›</button>
           </div>
         </div>
       </div>
 
-      <div class="search__field search__field--small" @click="showPassengers = !showPassengers">
-        <span class="search__icon">👤</span>
-        <input type="text" :value="passengerLabel" readonly />
+      <div :class="[fieldClass, 'flex-[0_0_170px]']" @click="showPassengers = !showPassengers">
+        <span class="text-[0.9rem] text-muted">👤</span>
+        <input type="text" :class="inputClass" :value="passengerLabel" readonly />
 
-        <div v-if="showPassengers" class="passengers" @click.stop>
-          <div class="passengers__row">
+        <div v-if="showPassengers" class="absolute top-full left-0 mt-1 border border-solid border-(--color-border) rounded-lg bg-(--color-bg) shadow-(--shadow-md) z-20 min-w-[200px] px-4 py-3" @click.stop>
+          <div class="mb-2 flex items-center justify-between text-[0.8rem] last:mb-0">
             <span>Adults:</span>
-            <div class="counter">
-              <button type="button" @click="store.decAdults">−</button>
+            <div class="flex items-center gap-3">
+              <button type="button" :class="counterClass" @click="store.decAdults">−</button>
               <span>{{ store.searchParams.adults }}</span>
-              <button type="button" @click="store.incAdults">+</button>
+              <button type="button" :class="counterClass" @click="store.incAdults">+</button>
             </div>
           </div>
-          <div class="passengers__row">
+          <div class="mb-2 flex items-center justify-between text-[0.8rem] last:mb-0">
             <span>Minors:</span>
-            <div class="counter">
-              <button type="button" @click="store.decMinors">−</button>
+            <div class="flex items-center gap-3">
+              <button type="button" :class="counterClass" @click="store.decMinors">−</button>
               <span>{{ store.searchParams.minors }}</span>
-              <button type="button" @click="store.incMinors">+</button>
+              <button type="button" :class="counterClass" @click="store.incMinors">+</button>
             </div>
           </div>
         </div>
       </div>
 
-      <button type="submit" class="search__btn">Search</button>
+      <button type="submit" class="cursor-pointer border-0 bg-primary font-semibold text-white hover:bg-(--color-primary-hover) rounded-r-(--radius) px-7 py-0 text-[0.85rem]">Search</button>
     </form>
   </section>
 </template>
-
-<style scoped>
-.hero {
-  position: relative;
-  min-height: 460px;
-  padding: 3.5rem 5% 3rem;
-  text-align: center;
-  background-color: var(--color-hero-bg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.hero__map {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  max-width: 1300px;
-  height: auto;
-  opacity: 1;
-  filter: brightness(0.78) contrast(1.6) saturate(1.35);
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero__title {
-  position: relative;
-  z-index: 1;
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1.2;
-  margin-bottom: 3rem;
-}
-
-.search {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: stretch;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.search__field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  flex: 1;
-  border-right: 1px solid var(--color-border);
-  min-width: 0;
-  position: relative;
-  cursor: pointer;
-}
-
-.search__field--small { flex: 0 0 170px; }
-.search__field--dates { flex: 1.3; }
-
-.search__field input {
-  border: none;
-  outline: none;
-  width: 100%;
-  font-size: 0.85rem;
-  color: var(--color-text);
-  cursor: pointer;
-  background: transparent;
-}
-
-.search__icon {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-
-.search__btn {
-  background: var(--color-primary);
-  color: #fff;
-  border: none;
-  padding: 0 28px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.85rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.search__btn:hover {
-  background: var(--color-primary-hover);
-}
-
-.dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  list-style: none;
-  padding: 8px;
-  min-width: 160px;
-  max-height: 280px;
-  overflow-y: auto;
-  box-shadow: var(--shadow-md);
-  z-index: 20;
-  margin-top: 4px;
-}
-
-.dropdown li {
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 0.8rem;
-  color: var(--color-text);
-  border-radius: 6px;
-}
-
-.dropdown li.active,
-.dropdown li:hover {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.calendar {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 4px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
-  padding: 16px;
-  z-index: 30;
-  width: 560px;
-  text-align: left;
-}
-
-.calendar__top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.calendar__trip {
-  display: flex;
-  gap: 12px;
-  font-size: 0.75rem;
-}
-
-.calendar__trip label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-
-.calendar__input {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 4px 8px;
-  flex: 1;
-}
-
-.calendar__input input {
-  border: none;
-  outline: none;
-  font-size: 0.75rem;
-  width: 100%;
-  background: transparent;
-  color: var(--color-text);
-}
-
-.calendar__done {
-  background: var(--color-primary);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.calendar__done:hover {
-  background: var(--color-primary-hover);
-}
-
-.calendar__months {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  position: relative;
-}
-
-.cal-nav {
-  background: transparent;
-  border: none;
-  font-size: 1.25rem;
-  color: var(--color-muted);
-  cursor: pointer;
-  padding: 4px;
-  align-self: center;
-}
-
-.cal-month { flex: 1; }
-
-.cal-month__title {
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  text-align: center;
-}
-
-.cal-dayname {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--color-muted);
-  padding-bottom: 4px;
-}
-
-.cal-cell {
-  font-size: 0.75rem;
-  padding: 6px 0;
-  border-radius: 50%;
-  cursor: pointer;
-  color: var(--color-text);
-}
-
-.cal-cell.empty { cursor: default; }
-.cal-cell:hover:not(.empty) { background: var(--color-bg-soft); }
-.cal-cell.selected {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 600;
-}
-
-.passengers {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 4px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
-  padding: 12px 16px;
-  z-index: 20;
-  min-width: 200px;
-}
-
-.passengers__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  font-size: 0.8rem;
-}
-
-.passengers__row:last-child { margin-bottom: 0; }
-
-.counter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.counter button {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: var(--color-primary);
-}
-
-.counter button:hover {
-  background: var(--color-primary-soft);
-}
-</style>

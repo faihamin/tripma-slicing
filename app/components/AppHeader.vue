@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useAuthStore } from '~/stores/auth'
@@ -135,57 +134,57 @@ function logout() {
 
 <template>
   <header>
-    <div v-if="showPromo" class="promo">
-      <p>
+    <div v-if="showPromo" class="flex justify-center items-center bg-(--color-promo) text-white text-[0.75rem] [padding:10px_16px] relative text-center">
+      <p class="max-w-[720px] leading-[1.4]">
         Join Tripma today and save up to 20% on your flight
         using code TRAVEL at checkout.
         Promotion valid for new users only.
       </p>
 
       <button
-        class="promo__close"
+        class="absolute right-[16px] bg-transparent border-0 text-white cursor-pointer text-[0.85rem]"
         @click="showPromo = false"
       >
         ✕
       </button>
     </div>
 
-    <nav class="navbar">
-      <span class="navbar__logo">Tripma</span>
+    <nav class="flex justify-between items-center [padding:14px_5%] bg-(--color-bg)">
+      <span class="font-bold text-[1.25rem] text-primary no-underline [cursor:default] [user-select:none]">Tripma</span>
 
-      <div class="navbar__right">
-        <div class="navbar__menu">
-          <NuxtLink to="/flights">Flights</NuxtLink>
-          <span class="navbar__static">Hotels</span>
-          <span class="navbar__static">Packages</span>
+      <div class="flex items-center gap-[2rem]">
+        <div class="flex gap-[1.75rem] items-center">
+          <NuxtLink class="no-underline text-muted font-medium text-[0.8rem] hover:text-primary" to="/flights">Flights</NuxtLink>
+          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">Hotels</span>
+          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">Packages</span>
         </div>
 
-        <div class="navbar__actions">
-          <span class="navbar__static">My trips</span>
+        <div class="flex items-center gap-[12px] relative">
+          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">My trips</span>
 
-          <div v-if="auth.isLoggedIn" class="user-menu">
+          <div v-if="auth.isLoggedIn" class="relative">
             <button
-              class="avatar-btn"
+              class="border-0 bg-transparent p-[0] cursor-pointer flex items-center justify-center rounded-[50%]"
               @click="showUserMenu = !showUserMenu"
               aria-label="User menu"
             >
               <img
                 :src="avatarUrl"
                 :alt="auth.user?.name || 'User'"
-                class="avatar-img"
+                class="w-[36px] h-[36px] rounded-[50%] [object-fit:cover] block [box-shadow:0_0_0_1px_#e0e3ef]"
               />
             </button>
 
             <div
               v-if="showUserMenu"
-              class="user-dropdown"
+              class="absolute right-[0] top-[42px] min-w-[180px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_8px_24px_rgba(0,0,0,0.12)] p-[8px] z-[50]"
             >
-              <div class="user-dropdown__email">
+              <div class="text-[0.68rem] text-[#6e7491] [padding:6px_8px] [border-bottom:1px_solid_#f0f1f7] mb-[4px] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">
                 {{ auth.user?.email }}
               </div>
 
               <button
-                class="user-dropdown__item user-dropdown__logout"
+                class="block w-full text-left p-[8px] text-[0.75rem] no-underline bg-transparent border-0 rounded-[4px] cursor-pointer text-[#d6336c] hover:bg-[#f0f0ff] hover:text-[#605dec]"
                 @click="logout"
               >
                 Logout
@@ -195,14 +194,14 @@ function logout() {
 
           <template v-else>
             <button
-              class="btn btn--ghost"
+              class="border-0 cursor-pointer font-medium text-[0.8rem] bg-transparent text-muted [padding:8px_4px]"
               @click="openModal('signin')"
             >
               Sign in
             </button>
 
             <button
-              class="btn btn--primary"
+              class="[padding:8px_16px] border-0 cursor-pointer font-medium text-[0.8rem] bg-primary text-white"
               @click="openModal('signup')"
             >
               Sign up
@@ -214,18 +213,18 @@ function logout() {
 
     <div
       v-if="showModal"
-      class="modal-overlay"
+      class="fixed [inset:0] bg-[rgba(0,0,0,0.45)] flex items-center justify-center z-[100] p-[1rem]"
       @click.self="closeModal"
     >
-      <div class="modal">
+      <div class="bg-white rounded-[8px] max-w-[380px] w-full [padding:20px_22px_22px] relative [box-shadow:0_12px_36px_rgba(0,0,0,0.18)] max-h-[92vh] [overflow-y:auto] text-[#27273f]">
         <button
-          class="modal__close"
+          class="absolute top-[14px] right-[16px] bg-transparent border-0 text-[1rem] cursor-pointer text-[#6e7491] leading-[1]"
           @click="closeModal"
         >
           ✕
         </button>
 
-        <h2 class="modal__title">
+        <h2 class="text-[1.15rem] font-semibold [margin:0_0_10px] text-[#27273f]">
           {{
             modalMode === 'signup'
               ? 'Sign up for Tripma'
@@ -233,7 +232,7 @@ function logout() {
           }}
         </h2>
 
-        <p class="modal__desc">
+        <p class="text-[0.78rem] text-[#6e7491] leading-[1.55] [margin:0_0_18px]">
           {{
             modalMode === 'signup'
               ? 'Tripma is totally free to use. Sign up using your email address or phone number below to get started.'
@@ -242,39 +241,39 @@ function logout() {
         </p>
 
         <form
-          class="modal__form"
+          class="flex flex-col gap-[12px]"
           @submit.prevent="submit"
         >
           <input
             v-model="email"
-            class="modal__input"
+            class="w-full [box-sizing:border-box] h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
             type="text"
             placeholder="Email or phone number"
             autocomplete="email"
           />
 
-          <div class="password-field">
+          <div class="relative">
             <input
               v-model="password"
-              class="modal__input"
+              class="w-full [box-sizing:border-box] h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
               :type="showPassword ? 'text' : 'password'"
               placeholder="Password"
               autocomplete="current-password"
             />
             <button
               type="button"
-              class="password-field__toggle"
+              class="absolute top-[0] right-[0] bottom-[0] m-[auto] h-[32px] w-[36px] flex items-center justify-center border-0 bg-transparent cursor-pointer"
               :aria-label="showPassword ? 'Hide password' : 'Show password'"
               @click="showPassword = !showPassword"
             >
-              <img :src="showPassword ? '/images/icons/eye-off.svg' : '/images/icons/eye.svg'" alt="" width="18" height="18" />
+              <img :src="showPassword ? '/img/icons/eye-off.svg' : '/img/icons/eye.svg'" alt="" width="18" height="18" />
             </button>
           </div>
 
-          <label class="profile-upload">
+          <label class="flex flex-col gap-[8px] text-[0.78rem] text-[#6e7491]">
             <span>Foto profil (opsional)</span>
 
-            <input
+            <input class="text-[0.75rem] max-w-[100%]"
               type="file"
               accept="image/*"
               @change="handlePhotoChange"
@@ -283,26 +282,26 @@ function logout() {
             <img
               v-if="selectedPhoto"
               :src="selectedPhoto"
-              class="photo-preview"
+              class="w-[64px] h-[64px] [object-fit:cover] border-2 border-solid border-[#605dec]"
               alt="Preview foto profil"
             />
           </label>
 
           <template v-if="modalMode === 'signup'">
-            <label class="modal__check">
-              <input
+            <label class="flex items-center gap-[8px] text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
+              <input class="[&[type='checkbox']]:w-[12px] [&[type='checkbox']]:h-[12px] [&[type='checkbox']]:m-[0] [&[type='checkbox']]:[accent-color:#605dec]"
                 v-model="agreeTerms"
                 type="checkbox"
               />
 
               <span>
                 I agree to the
-                <a href="#">terms and conditions</a>
+                <a class="text-[#605dec] [text-decoration:underline]" href="#">terms and conditions</a>
               </span>
             </label>
 
-            <label class="modal__check">
-              <input
+            <label class="flex items-center gap-[8px] text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
+              <input class="[&[type='checkbox']]:w-[12px] [&[type='checkbox']]:h-[12px] [&[type='checkbox']]:m-[0] [&[type='checkbox']]:[accent-color:#605dec]"
                 v-model="dealAlerts"
                 type="checkbox"
               />
@@ -313,14 +312,14 @@ function logout() {
 
           <p
             v-if="error"
-            class="modal__error"
+            class="text-[#d6336c] text-[0.72rem] m-[0]"
           >
             {{ error }}
           </p>
 
           <button
             type="submit"
-            class="modal__submit"
+            class="w-full h-[38px] bg-[#5c5ce6] text-white border-0 rounded-[4px] text-[0.8rem] font-semibold cursor-pointer mt-[4px] hover:bg-[#4b4ad6]"
           >
             {{
               modalMode === 'signup'
@@ -329,429 +328,38 @@ function logout() {
             }}
           </button>
 
-          <div class="modal__divider">
+          <div class="flex items-center gap-[12px] text-[0.72rem] text-[#6e7491] [margin:4px_0] before:[content:''] before:flex-1 before:h-[1px] before:bg-[#e0e3ef] after:[content:''] after:flex-1 after:h-[1px] after:bg-[#e0e3ef]">
             <span>or</span>
           </div>
 
           <button
             type="button"
-            class="modal__social"
+            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="social__icon">
-              Google
-            </span>
-            <span>Continue with Google</span>
+            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-google.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Google</span>
           </button>
 
           <button
             type="button"
-            class="modal__social"
+            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="social__icon">Apple</span>
-            <span>Continue with Apple</span>
+            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-apple.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Apple</span>
           </button>
 
           <button
             type="button"
-            class="modal__social"
+            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="social__icon">Facebook</span>
-            <span>Continue with Facebook</span>
+            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-facebook-color.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Facebook</span>
           </button>
         </form>
       </div>
     </div>
   </header>
 </template>
-
-<style scoped>
-.password-field {
-  position: relative;
-}
-.password-field__toggle {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  height: 32px;
-  width: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-.promo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--color-promo);
-  color: #fff;
-  font-size: 0.75rem;
-  padding: 10px 16px;
-  position: relative;
-  text-align: center;
-}
-
-.promo p {
-  max-width: 720px;
-  line-height: 1.4;
-}
-
-.promo__close {
-  position: absolute;
-  right: 16px;
-  background: transparent;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 5%;
-  background: var(--color-bg);
-}
-
-.navbar__logo {
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--color-primary);
-  text-decoration: none;
-  cursor: default;
-  user-select: none;
-}
-
-.navbar__right {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.navbar__menu {
-  display: flex;
-  gap: 1.75rem;
-  align-items: center;
-}
-
-.navbar__menu a {
-  text-decoration: none;
-  color: var(--color-muted);
-  font-weight: 500;
-  font-size: 0.8rem;
-}
-
-.navbar__menu a:hover {
-  color: var(--color-primary);
-}
-
-.navbar__static {
-  color: var(--color-muted);
-  font-weight: 500;
-  font-size: 0.8rem;
-  cursor: default;
-  user-select: none;
-}
-
-.navbar__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  position: relative;
-}
-
-.btn {
-  padding: 8px 16px;
-  border-radius: var(--radius);
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 0.8rem;
-}
-
-.btn--ghost {
-  background: transparent;
-  color: var(--color-muted);
-  padding: 8px 4px;
-}
-
-.btn--primary {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.user-menu {
-  position: relative;
-}
-
-.avatar-btn {
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-
-.avatar-img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  box-shadow: 0 0 0 1px #e0e3ef;
-}
-
-.user-dropdown {
-  position: absolute;
-  right: 0;
-  top: 42px;
-  min-width: 180px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  padding: 8px;
-  z-index: 50;
-}
-
-.user-dropdown__email {
-  font-size: 0.68rem;
-  color: #6e7491;
-  padding: 6px 8px;
-  border-bottom: 1px solid #f0f1f7;
-  margin-bottom: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.user-dropdown__item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 8px;
-  font-size: 0.75rem;
-  color: #27273f;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.user-dropdown__item:hover {
-  background: #f0f0ff;
-  color: #605dec;
-}
-
-.user-dropdown__logout {
-  color: #d6336c;
-}
-
-.profile-upload {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: #6e7491;
-}
-
-.profile-upload input {
-  font-size: 0.75rem;
-  max-width: 100%;
-}
-
-.photo-preview {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #605dec;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 1rem;
-}
-
-.modal {
-  background: #fff;
-  border-radius: 8px;
-  max-width: 380px;
-  width: 100%;
-  padding: 20px 22px 22px;
-  position: relative;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
-  max-height: 92vh;
-  overflow-y: auto;
-  color: #27273f;
-}
-
-.modal__close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: transparent;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-  color: #6e7491;
-  line-height: 1;
-}
-
-.modal__title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin: 0 0 10px;
-  color: #27273f;
-}
-
-.modal__desc {
-  font-size: 0.78rem;
-  color: #6e7491;
-  line-height: 1.55;
-  margin: 0 0 18px;
-}
-
-.modal__form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.modal__input {
-  width: 100%;
-  box-sizing: border-box;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #d7d9e6;
-  border-radius: 4px;
-  background: #fff;
-  font-size: 0.78rem;
-  color: #27273f;
-  outline: none;
-}
-
-.modal__input::placeholder {
-  color: #9aa1b9;
-}
-
-.modal__input:focus {
-  border-color: #605dec;
-}
-
-.modal__check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  color: #6e7491;
-  cursor: pointer;
-  margin: 0;
-}
-
-.modal__check input[type="checkbox"] {
-  width: 12px;
-  height: 12px;
-  margin: 0;
-  accent-color: #605dec;
-}
-
-.modal__check a {
-  color: #605dec;
-  text-decoration: underline;
-}
-
-.modal__error {
-  color: #d6336c;
-  font-size: 0.72rem;
-  margin: 0;
-}
-
-.modal__submit {
-  width: 100%;
-  height: 38px;
-  background: #5c5ce6;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 4px;
-}
-
-.modal__submit:hover {
-  background: #4b4ad6;
-}
-
-.modal__divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.72rem;
-  color: #6e7491;
-  margin: 4px 0;
-}
-
-.modal__divider::before,
-.modal__divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #e0e3ef;
-}
-
-.modal__social {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #d7d9e6;
-  border-radius: 4px;
-  background: #fff;
-  color: #605dec;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.modal__social:hover {
-  border-color: #605dec;
-  background: #f8f8ff;
-}
-
-.social__icon {
-  width: 65px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-shrink: 0;
-}
-
-.modal__social span:last-child {
-  flex: 1;
-  text-align: center;
-  padding-right: 22px;
-}
-</style>
