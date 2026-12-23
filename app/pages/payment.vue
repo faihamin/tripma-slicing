@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useFlightStore } from '~/stores/flight'
+import { useAuthStore } from '~/stores/auth'
 import { useBooking } from '~/composables/useBooking'
 
 const store = useFlightStore()
+const auth = useAuthStore()
 
 const methods = [
   { id: 'card', label: 'Credit card' },
@@ -62,7 +64,7 @@ const accountValid = computed(() => {
   const okContact = /^\S+@\S+\.\S+$/.test(email.value) || /^\+?[\d\s-]{7,}$/.test(email.value)
   return okContact && password.value.length >= 8
 })
-// Pesan peringatan per isian: muncul setelah isian ditinggalkan (blur)
+
 const touched = ref<Record<string, boolean>>({})
 const touch = (k: string) => { touched.value[k] = true }
 
@@ -87,6 +89,7 @@ const showErr = (k: string) => !!(touched.value[k] && errors.value[k])
 const FIELD_KEYS = ['cardName', 'cardNumber', 'expiry', 'ccv', 'email', 'password']
 
 const canPay = computed(() => method.value !== 'card' || (cardValid.value && accountValid.value))
+const needLogin = computed(() => !auth.isLoggedIn)
 
 const pwStrength = computed(() => {
   const p = password.value
@@ -98,6 +101,10 @@ const pwStrength = computed(() => {
 })
 
 function pay() {
+  if (needLogin.value) {
+    auth.openLoginModal()
+    return
+  }
   if (!canPay.value) {
     FIELD_KEYS.forEach(touch)
     return
@@ -254,13 +261,18 @@ function pay() {
           <a href="#" class="text-[#605dec] no-underline hover:[text-decoration:underline]">full cancellation policy</a> for this flight.
         </p>
 
-        <p v-if="!canPay && Object.values(touched).some(Boolean)" class="block text-[#e0455f] [margin:14px_0_0] text-[0.68rem]">
+        <p v-if="needLogin" class="block text-[#e0455f] [margin:14px_0_0] text-[0.68rem]">
+          You need to sign in before paying.
+          <button type="button" class="text-[#605dec] underline bg-transparent border-0 cursor-pointer p-0 text-[0.68rem]" @click="auth.openLoginModal()">Sign in</button>
+        </p>
+
+        <p v-else-if="!canPay && Object.values(touched).some(Boolean)" class="block text-[#e0455f] [margin:14px_0_0] text-[0.68rem]">
           Please complete the highlighted fields to continue.
         </p>
 
         <div class="flex gap-[12px] mt-[26px]">
           <button type="button" class="[padding:9px_16px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] bg-white border border-solid border-[#605dec] text-[#605dec] hover:bg-[#f0f0ff]" @click="navigateTo('/seats')">Back to seat select</button>
-          <button type="button" class="[padding:9px_16px] rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
+          <button type="button" class="[padding:9px_16px] rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay && !needLogin ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay || needLogin" @click="pay">
             Confirm and pay
           </button>
         </div>
@@ -297,7 +309,7 @@ function pay() {
           <div class="flex justify-between mb-[8px] text-[0.65rem] font-semibold text-[#27273f]"><dt class="m-[0]">Total</dt><dd class="m-[0]">{{ money(total) }}</dd></div>
         </dl>
 
-        <button type="button" class="rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] block ml-[auto] [padding:9px_14px] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay" @click="pay">
+        <button type="button" class="rounded-[4px] text-[0.72rem] font-semibold cursor-pointer [transition:background_0.15s] block ml-[auto] [padding:9px_14px] [&.btn--outline]:bg-white [&.btn--outline]:border [&.btn--outline]:border-solid [&.btn--outline]:border-[#605dec] [&.btn--outline]:text-[#605dec] [&.btn--outline:hover]:bg-[#f0f0ff] [&.btn--primary]:bg-[#605dec] [&.btn--primary]:border [&.btn--primary]:border-solid [&.btn--primary]:border-[#605dec] [&.btn--primary]:text-white [&.btn--primary:hover]:bg-[#4f4ad6] [&.btn--disabled]:bg-[#eceef5] [&.btn--disabled]:border [&.btn--disabled]:border-solid [&.btn--disabled]:border-[#dfe2ee] [&.btn--disabled]:text-[#8a91ab] [&.btn--disabled]:cursor-not-allowed" :class="canPay && !needLogin ? 'btn--primary' : 'btn--disabled'" :disabled="!canPay || needLogin" @click="pay">
           Confirm and pay
         </button>
       </aside>
