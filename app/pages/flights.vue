@@ -356,7 +356,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
     <div class="[padding:1rem_5%] [border-bottom:1px_solid_#e5e7eb]">
       <form class="flex border border-solid border-[#e5e7eb] rounded-[8px] max-w-[1000px] [margin:0_auto_12px] relative" @submit.prevent="onSearch">
         <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showFrom = !showFrom">
-          <span>✈</span>
+          <img src="/img/icons/plane-departure.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="store.searchParams.from" placeholder="From where?" readonly />
           <ul v-if="showFrom" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-[8px] min-w-[200px] max-h-[260px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-[4px]">
             <li class="[padding:8px_12px] cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
@@ -371,7 +371,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
         </div>
 
         <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showTo = !showTo">
-          <span>✈</span>
+          <img src="/img/icons/plane-arrival.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="store.searchParams.to" placeholder="Where to?" readonly />
           <ul v-if="showTo" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-[8px] min-w-[200px] max-h-[260px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-[4px]">
             <li class="[padding:8px_12px] cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
@@ -386,7 +386,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
         </div>
 
         <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showDates = !showDates">
-          <span>📅</span>
+          <img src="/img/icons/calendar.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
           <div v-if="showDates" class="absolute top-[100%] left-[0] mt-[4px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_4px_20px_rgba(0,0,0,0.1)] p-[16px] z-[30] w-[520px] text-left" @click.stop>
             <div class="flex items-center justify-between gap-[12px] mb-[16px]">
@@ -411,7 +411,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
         </div>
 
         <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showPassengers = !showPassengers">
-          <span>👤</span>
+          <img src="/img/icons/user.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="passengerLabel" placeholder="1 Adult" readonly />
           <div v-if="showPassengers" class="absolute top-[100%] left-[0] mt-[4px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] [padding:12px_16px] z-[20] min-w-[200px]" @click.stop>
             <div class="flex justify-between items-center mb-[8px] text-[0.8rem] last:mb-[0]">
@@ -698,7 +698,7 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
 
           <g transform="translate(520, 82)">
             <circle cx="0" cy="0" r="24" fill="#fff" stroke="#4b44d6" stroke-width="2.5" />
-            <text x="0" y="8" text-anchor="middle" class="text-[22px] [fill:#4b44d6]">✈</text>
+            <image href="/img/icons/plane-departure.svg" x="-12" y="-12" width="24" height="24" />
           </g>
         </svg>
       </div>

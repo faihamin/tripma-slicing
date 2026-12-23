@@ -127,7 +127,7 @@ function onSearch() {
 
     <form class="relative z-[1] mx-auto flex w-full max-w-[960px] items-stretch rounded-(--radius) border border-solid border-(--color-border) bg-(--color-bg) shadow-(--shadow-sm)" @submit.prevent="onSearch">
       <div :class="[fieldClass, 'flex-1']" @click="showFrom = !showFrom">
-        <span class="text-[0.9rem] text-muted">✈</span>
+        <img src="/img/icons/plane-departure.svg" alt="" width="16" height="16" />
         <input type="text" :class="inputClass" placeholder="From where?" :value="store.searchParams.from" readonly />
         <ul v-if="showFrom" :class="dropdownClass">
           <li
@@ -142,7 +142,7 @@ function onSearch() {
       </div>
 
       <div :class="[fieldClass, 'flex-1']" @click="showTo = !showTo">
-        <span class="text-[0.9rem] text-muted">✈</span>
+        <img src="/img/icons/plane-arrival.svg" alt="" width="16" height="16" />
         <input type="text" :class="inputClass" placeholder="Where to?" :value="store.searchParams.to" readonly />
         <ul v-if="showTo" :class="dropdownClass">
           <li
@@ -157,7 +157,7 @@ function onSearch() {
       </div>
 
       <div :class="[fieldClass, 'flex-[1.3]']" @click="showDates = !showDates">
-        <span class="text-[0.9rem] text-muted">📅</span>
+        <img src="/img/icons/calendar.svg" alt="" width="16" height="16" />
         <input type="text" :class="inputClass" placeholder="Depart - Arrive" :value="dateLabel" readonly />
 
         <div v-if="showDates" class="absolute top-full left-0 mt-1 border border-solid border-(--color-border) rounded-lg bg-(--color-bg) shadow-(--shadow-md) z-30 w-[560px] p-4 text-left" @click.stop>
@@ -173,7 +173,7 @@ function onSearch() {
               </label>
             </div>
             <div class="flex flex-1 items-center gap-1.5 rounded-md border border-solid border-(--color-border) px-2 py-1">
-              <span>📅</span>
+              <img src="/img/icons/calendar.svg" alt="" width="16" height="16" />
               <input type="text" class="w-full border-0 bg-transparent text-[0.75rem] text-text outline-none" placeholder="Depart - Arrive" :value="dateLabel" readonly />
             </div>
             <button type="button" class="cursor-pointer border-0 bg-primary font-semibold text-white hover:bg-(--color-primary-hover) rounded-md px-4 py-2 text-[0.75rem]" @click="showDates = false">Done</button>
@@ -209,7 +209,7 @@ function onSearch() {
       </div>
 
       <div :class="[fieldClass, 'flex-[0_0_170px]']" @click="showPassengers = !showPassengers">
-        <span class="text-[0.9rem] text-muted">👤</span>
+        <img src="/img/icons/user.svg" alt="" width="16" height="16" />
         <input type="text" :class="inputClass" :value="passengerLabel" readonly />
 
         <div v-if="showPassengers" class="absolute top-full left-0 mt-1 border border-solid border-(--color-border) rounded-lg bg-(--color-bg) shadow-(--shadow-md) z-20 min-w-[200px] px-4 py-3" @click.stop>
