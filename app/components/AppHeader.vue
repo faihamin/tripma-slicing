@@ -134,33 +134,33 @@ function logout() {
 
 <template>
   <header>
-    <div v-if="showPromo" class="flex justify-center items-center bg-(--color-promo) text-white text-[0.75rem] [padding:10px_16px] relative text-center">
-      <p class="max-w-[720px] leading-[1.4]">
+    <div v-if="showPromo" class="flex justify-center items-center bg-promo text-white text-[0.75rem] py-2.5 px-4 relative text-center">
+      <p class="max-w-180 leading-[1.4]">
         Join Tripma today and save up to 20% on your flight
         using code TRAVEL at checkout.
         Promotion valid for new users only.
       </p>
 
       <button
-        class="absolute right-[16px] bg-transparent border-0 text-white cursor-pointer text-[0.85rem]"
+        class="absolute right-4 bg-transparent border-0 text-white cursor-pointer text-[0.85rem]"
         @click="showPromo = false"
       >
         ✕
       </button>
     </div>
 
-    <nav class="flex justify-between items-center [padding:14px_5%] bg-(--color-bg)">
-      <span class="font-bold text-[1.25rem] text-primary no-underline [cursor:default] [user-select:none]">Tripma</span>
+    <nav class="flex justify-between items-center py-3.5 px-[5%] bg-bg">
+      <span class="font-bold text-[1.25rem] text-primary no-underline cursor-default select-none">Tripma</span>
 
       <div class="flex items-center gap-[2rem]">
         <div class="flex gap-[1.75rem] items-center">
           <NuxtLink class="no-underline text-muted font-medium text-[0.8rem] hover:text-primary" to="/flights">Flights</NuxtLink>
-          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">Hotels</span>
-          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">Packages</span>
+          <span class="text-muted font-medium text-[0.8rem] cursor-default select-none">Hotels</span>
+          <span class="text-muted font-medium text-[0.8rem] cursor-default select-none">Packages</span>
         </div>
 
-        <div class="flex items-center gap-[12px] relative">
-          <span class="text-muted font-medium text-[0.8rem] [cursor:default] [user-select:none]">My trips</span>
+        <div class="flex items-center gap-3 relative">
+          <span class="text-muted font-medium text-[0.8rem] cursor-default select-none">My trips</span>
 
           <div v-if="auth.isLoggedIn" class="relative">
             <button
@@ -171,20 +171,20 @@ function logout() {
               <img
                 :src="avatarUrl"
                 :alt="auth.user?.name || 'User'"
-                class="w-[36px] h-[36px] rounded-[50%] [object-fit:cover] block [box-shadow:0_0_0_1px_#e0e3ef]"
+                class="w-9 h-9 rounded-[50%] object-cover block shadow-[0_0_0_1px_#e0e3ef]"
               />
             </button>
 
             <div
               v-if="showUserMenu"
-              class="absolute right-[0] top-[42px] min-w-[180px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_8px_24px_rgba(0,0,0,0.12)] p-[8px] z-[50]"
+              class="absolute right-[0] top-10.5 min-w-45 bg-white border border-solid border-[#e5e7eb] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] p-2 z-[50]"
             >
-              <div class="text-[0.68rem] text-[#6e7491] [padding:6px_8px] [border-bottom:1px_solid_#f0f1f7] mb-[4px] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">
+              <div class="text-[0.68rem] text-[#6e7491] py-1.5 px-2 border-b border-b-[#f0f1f7] mb-1 overflow-hidden text-ellipsis whitespace-nowrap">
                 {{ auth.user?.email }}
               </div>
 
               <button
-                class="block w-full text-left p-[8px] text-[0.75rem] no-underline bg-transparent border-0 rounded-[4px] cursor-pointer text-[#d6336c] hover:bg-[#f0f0ff] hover:text-[#605dec]"
+                class="block w-full text-left p-2 text-[0.75rem] no-underline bg-transparent border-0 rounded-[4px] cursor-pointer text-[#d6336c] hover:bg-[#f0f0ff] hover:text-[#605dec]"
                 @click="logout"
               >
                 Logout
@@ -194,14 +194,14 @@ function logout() {
 
           <template v-else>
             <button
-              class="border-0 cursor-pointer font-medium text-[0.8rem] bg-transparent text-muted [padding:8px_4px]"
+              class="border-0 cursor-pointer font-medium text-[0.8rem] bg-transparent text-muted py-2 px-1"
               @click="openModal('signin')"
             >
               Sign in
             </button>
 
             <button
-              class="[padding:8px_16px] border-0 cursor-pointer font-medium text-[0.8rem] bg-primary text-white"
+              class="py-2 px-4 border-0 cursor-pointer font-medium text-[0.8rem] bg-primary text-white"
               @click="openModal('signup')"
             >
               Sign up
@@ -213,18 +213,18 @@ function logout() {
 
     <div
       v-if="showModal"
-      class="fixed [inset:0] bg-[rgba(0,0,0,0.45)] flex items-center justify-center z-[100] p-[1rem]"
+      class="fixed inset-0 bg-[rgba(0,0,0,0.45)] flex items-center justify-center z-[100] p-[1rem]"
       @click.self="closeModal"
     >
-      <div class="bg-white rounded-[8px] max-w-[380px] w-full [padding:20px_22px_22px] relative [box-shadow:0_12px_36px_rgba(0,0,0,0.18)] max-h-[92vh] [overflow-y:auto] text-[#27273f]">
+      <div class="bg-white rounded-[8px] max-w-95 w-full pt-5 px-5.5 pb-5.5 relative shadow-[0_12px_36px_rgba(0,0,0,0.18)] max-h-[92vh] overflow-y-auto text-[#27273f]">
         <button
-          class="absolute top-[14px] right-[16px] bg-transparent border-0 text-[1rem] cursor-pointer text-[#6e7491] leading-[1]"
+          class="absolute top-3.5 right-4 bg-transparent border-0 text-[1rem] cursor-pointer text-[#6e7491] leading-[1]"
           @click="closeModal"
         >
           ✕
         </button>
 
-        <h2 class="text-[1.15rem] font-semibold [margin:0_0_10px] text-[#27273f]">
+        <h2 class="text-[1.15rem] font-semibold mt-0 mx-0 mb-2.5 text-[#27273f]">
           {{
             modalMode === 'signup'
               ? 'Sign up for Tripma'
@@ -232,7 +232,7 @@ function logout() {
           }}
         </h2>
 
-        <p class="text-[0.78rem] text-[#6e7491] leading-[1.55] [margin:0_0_18px]">
+        <p class="text-[0.78rem] text-[#6e7491] leading-[1.55] mt-0 mx-0 mb-4.5">
           {{
             modalMode === 'signup'
               ? 'Tripma is totally free to use. Sign up using your email address or phone number below to get started.'
@@ -241,12 +241,12 @@ function logout() {
         </p>
 
         <form
-          class="flex flex-col gap-[12px]"
+          class="flex flex-col gap-3"
           @submit.prevent="submit"
         >
           <input
             v-model="email"
-            class="w-full [box-sizing:border-box] h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
+            class="w-full  h-9.5 py-0 px-3 border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
             type="text"
             placeholder="Email or phone number"
             autocomplete="email"
@@ -255,14 +255,14 @@ function logout() {
           <div class="relative">
             <input
               v-model="password"
-              class="w-full [box-sizing:border-box] h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
+              class="w-full  h-9.5 py-0 px-3 border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[0.78rem] text-[#27273f] outline-none placeholder:text-[#9aa1b9] focus:border-[#605dec]"
               :type="showPassword ? 'text' : 'password'"
               placeholder="Password"
               autocomplete="current-password"
             />
             <button
               type="button"
-              class="absolute top-[0] right-[0] bottom-[0] m-[auto] h-[32px] w-[36px] flex items-center justify-center border-0 bg-transparent cursor-pointer"
+              class="absolute top-[0] right-[0] bottom-[0] m-[auto] h-8 w-9 flex items-center justify-center border-0 bg-transparent cursor-pointer"
               :aria-label="showPassword ? 'Hide password' : 'Show password'"
               @click="showPassword = !showPassword"
             >
@@ -270,7 +270,7 @@ function logout() {
             </button>
           </div>
 
-          <label class="flex flex-col gap-[8px] text-[0.78rem] text-[#6e7491]">
+          <label class="flex flex-col gap-2 text-[0.78rem] text-[#6e7491]">
             <span>Foto profil (opsional)</span>
 
             <input class="text-[0.75rem] max-w-[100%]"
@@ -282,26 +282,26 @@ function logout() {
             <img
               v-if="selectedPhoto"
               :src="selectedPhoto"
-              class="w-[64px] h-[64px] [object-fit:cover] border-2 border-solid border-[#605dec]"
+              class="w-16 h-16 object-cover border-2 border-solid border-[#605dec]"
               alt="Preview foto profil"
             />
           </label>
 
           <template v-if="modalMode === 'signup'">
-            <label class="flex items-center gap-[8px] text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
-              <input class="[&[type='checkbox']]:w-[12px] [&[type='checkbox']]:h-[12px] [&[type='checkbox']]:m-[0] [&[type='checkbox']]:[accent-color:#605dec]"
+            <label class="flex items-center gap-2 text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
+              <input class="[&[type='checkbox']]:w-3 [&[type='checkbox']]:h-3 [&[type='checkbox']]:m-[0] [&[type='checkbox']]:accent-primary"
                 v-model="agreeTerms"
                 type="checkbox"
               />
 
               <span>
                 I agree to the
-                <a class="text-[#605dec] [text-decoration:underline]" href="#">terms and conditions</a>
+                <a class="text-[#605dec] underline" href="#">terms and conditions</a>
               </span>
             </label>
 
-            <label class="flex items-center gap-[8px] text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
-              <input class="[&[type='checkbox']]:w-[12px] [&[type='checkbox']]:h-[12px] [&[type='checkbox']]:m-[0] [&[type='checkbox']]:[accent-color:#605dec]"
+            <label class="flex items-center gap-2 text-[0.7rem] text-[#6e7491] cursor-pointer m-[0]">
+              <input class="[&[type='checkbox']]:w-3 [&[type='checkbox']]:h-3 [&[type='checkbox']]:m-[0] [&[type='checkbox']]:accent-primary"
                 v-model="dealAlerts"
                 type="checkbox"
               />
@@ -319,7 +319,7 @@ function logout() {
 
           <button
             type="submit"
-            class="w-full h-[38px] bg-[#5c5ce6] text-white border-0 rounded-[4px] text-[0.8rem] font-semibold cursor-pointer mt-[4px] hover:bg-[#4b4ad6]"
+            class="w-full h-9.5 bg-[#5c5ce6] text-white border-0 rounded-[4px] text-[0.8rem] font-semibold cursor-pointer mt-1 hover:bg-[#4b4ad6]"
           >
             {{
               modalMode === 'signup'
@@ -328,35 +328,35 @@ function logout() {
             }}
           </button>
 
-          <div class="flex items-center gap-[12px] text-[0.72rem] text-[#6e7491] [margin:4px_0] before:[content:''] before:flex-1 before:h-[1px] before:bg-[#e0e3ef] after:[content:''] after:flex-1 after:h-[1px] after:bg-[#e0e3ef]">
+          <div class="flex items-center gap-3 text-[0.72rem] text-[#6e7491] my-1 mx-0 before:content-[''] before:flex-1 before:h-0.25 before:bg-[#e0e3ef] after:content-[''] after:flex-1 after:h-0.25 after:bg-[#e0e3ef]">
             <span>or</span>
           </div>
 
           <button
             type="button"
-            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
+            class="flex items-center w-full h-9.5 py-0 px-3 border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative  hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-google.svg" alt="" class="block size-4" /></span>
-            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Google</span>
+            <span class="w-16.25 flex items-center justify-start shrink-0 last:flex-1 last:text-center last:pr-5.5"><img src="/img/icons/icon-google.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-5.5">Continue with Google</span>
           </button>
 
           <button
             type="button"
-            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
+            class="flex items-center w-full h-9.5 py-0 px-3 border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative  hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-apple.svg" alt="" class="block size-4" /></span>
-            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Apple</span>
+            <span class="w-16.25 flex items-center justify-start shrink-0 last:flex-1 last:text-center last:pr-5.5"><img src="/img/icons/icon-apple.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-5.5">Continue with Apple</span>
           </button>
 
           <button
             type="button"
-            class="flex items-center w-full h-[38px] [padding:0_12px] border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative [box-sizing:border-box] hover:border-[#605dec] hover:bg-[#f8f8ff]"
+            class="flex items-center w-full h-9.5 py-0 px-3 border border-solid border-[#d7d9e6] rounded-[4px] bg-white text-[#605dec] text-[0.78rem] font-medium cursor-pointer relative  hover:border-[#605dec] hover:bg-[#f8f8ff]"
             @click="submit"
           >
-            <span class="w-[65px] flex items-center [justify-content:flex-start] [flex-shrink:0] last:flex-1 last:text-center last:pr-[22px]"><img src="/img/icons/icon-facebook-color.svg" alt="" class="block size-4" /></span>
-            <span class="last:flex-1 last:text-center last:pr-[22px]">Continue with Facebook</span>
+            <span class="w-16.25 flex items-center justify-start shrink-0 last:flex-1 last:text-center last:pr-5.5"><img src="/img/icons/icon-facebook-color.svg" alt="" class="block size-4" /></span>
+            <span class="last:flex-1 last:text-center last:pr-5.5">Continue with Facebook</span>
           </button>
         </form>
       </div>

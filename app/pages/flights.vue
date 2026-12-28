@@ -353,13 +353,13 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
   <div class="bg-white">
     <AppHeader />
 
-    <div class="[padding:1rem_5%] [border-bottom:1px_solid_#e5e7eb]">
-      <form class="flex border border-solid border-[#e5e7eb] rounded-[8px] max-w-[1000px] [margin:0_auto_12px] relative" @submit.prevent="onSearch">
-        <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showFrom = !showFrom">
+    <div class="py-4 px-[5%] border-b border-b-[#e5e7eb]">
+      <form class="flex border border-solid border-[#e5e7eb] rounded-[8px] max-w-250 mt-0 mx-auto mb-3 relative" @submit.prevent="onSearch">
+        <div class="flex items-center gap-1.5 py-2.5 px-3.5 flex-1 border-r border-r-[#e5e7eb] relative cursor-pointer" @click="showFrom = !showFrom">
           <img src="/img/icons/plane-departure.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="store.searchParams.from" placeholder="From where?" readonly />
-          <ul v-if="showFrom" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-[8px] min-w-[200px] max-h-[260px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-[4px]">
-            <li class="[padding:8px_12px] cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
+          <ul v-if="showFrom" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-2 min-w-50 max-h-65 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-1">
+            <li class="py-2 px-3 cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
               v-for="a in airports"
               :key="a.code"
               :class="{ active: store.searchParams.from === a.code }"
@@ -370,11 +370,11 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
           </ul>
         </div>
 
-        <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showTo = !showTo">
+        <div class="flex items-center gap-1.5 py-2.5 px-3.5 flex-1 border-r border-r-[#e5e7eb] relative cursor-pointer" @click="showTo = !showTo">
           <img src="/img/icons/plane-arrival.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="store.searchParams.to" placeholder="Where to?" readonly />
-          <ul v-if="showTo" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-[8px] min-w-[200px] max-h-[260px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-[4px]">
-            <li class="[padding:8px_12px] cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
+          <ul v-if="showTo" class="absolute top-[100%] left-[0] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none p-2 min-w-50 max-h-65 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[20] mt-1">
+            <li class="py-2 px-3 cursor-pointer text-[0.8rem] text-text rounded-[6px] [&.active]:bg-primary [&.active]:text-white hover:bg-primary hover:text-white"
               v-for="a in airports"
               :key="a.code"
               :class="{ active: store.searchParams.to === a.code }"
@@ -385,132 +385,132 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
           </ul>
         </div>
 
-        <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showDates = !showDates">
+        <div class="flex items-center gap-1.5 py-2.5 px-3.5 flex-1 border-r border-r-[#e5e7eb] relative cursor-pointer" @click="showDates = !showDates">
           <img src="/img/icons/calendar.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" placeholder="Depart - Arrive" :value="dateLabel" readonly />
-          <div v-if="showDates" class="absolute top-[100%] left-[0] mt-[4px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_4px_20px_rgba(0,0,0,0.1)] p-[16px] z-[30] w-[520px] text-left" @click.stop>
-            <div class="flex items-center justify-between gap-[12px] mb-[16px]">
-              <div class="flex gap-[12px] text-[0.75rem]">
-                <label class="flex items-center gap-[4px] cursor-pointer"><input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="radio" :checked="store.searchParams.roundTrip" @change="store.setTripType(true)" /> Round trip</label>
-                <label class="flex items-center gap-[4px] cursor-pointer"><input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="radio" :checked="!store.searchParams.roundTrip" @change="store.setTripType(false)" /> One way</label>
+          <div v-if="showDates" class="absolute top-[100%] left-[0] mt-1 bg-white border border-solid border-[#e5e7eb] rounded-[8px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] p-4 z-[30] w-130 text-left" @click.stop>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex gap-3 text-[0.75rem]">
+                <label class="flex items-center gap-1 cursor-pointer"><input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="radio" :checked="store.searchParams.roundTrip" @change="store.setTripType(true)" /> Round trip</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="radio" :checked="!store.searchParams.roundTrip" @change="store.setTripType(false)" /> One way</label>
               </div>
-              <button type="button" class="bg-primary text-white border-0 rounded-[6px] [padding:8px_16px] text-[0.75rem] font-semibold cursor-pointer" @click="showDates = false">Done</button>
+              <button type="button" class="bg-primary text-white border-0 rounded-[6px] py-2 px-4 text-[0.75rem] font-semibold cursor-pointer" @click="showDates = false">Done</button>
             </div>
-            <div class="flex items-start gap-[12px] relative">
-              <button type="button" class="bg-transparent border-0 text-[1.25rem] text-muted cursor-pointer p-[4px] [align-self:center]" @click="prevMonth">‹</button>
+            <div class="flex items-start gap-3 relative">
+              <button type="button" class="bg-transparent border-0 text-[1.25rem] text-muted cursor-pointer p-1 self-center" @click="prevMonth">‹</button>
               <div v-for="(m, idx) in currentMonth" :key="idx" class="flex-1">
-                <div class="text-center text-[0.8rem] font-semibold mb-[8px]">{{ monthNames[m.month] }} {{ m.year }}</div>
-                <div class="grid [grid-template-columns:repeat(7,1fr)] gap-[4px] text-center">
-                  <span v-for="d in dayNames" :key="d" class="text-[0.7rem] font-semibold text-muted pb-[4px]">{{ d }}</span>
-                  <span v-for="(c, i) in m.cells" :key="i" class="text-[0.75rem] [padding:6px_0] rounded-[50%] cursor-pointer text-text [&.empty]:p-[24px] [&.empty]:text-center [&.empty]:text-muted [&.empty]:text-[0.8rem] [&.empty]:border [&.empty]:border-dashed [&.empty]:border-[#e5e7eb] [&.empty]:rounded-[8px] [&.empty]:[cursor:default] [&:hover:not(.empty)]:bg-[#f4f5fb] [&.selected]:bg-primary [&.selected]:text-white [&.selected]:font-semibold" :class="{ empty: !c.day, selected: c.day && isSelected(c.date) }" @click="c.day && selectDate(c.date)">{{ c.day || '' }}</span>
+                <div class="text-center text-[0.8rem] font-semibold mb-2">{{ monthNames[m.month] }} {{ m.year }}</div>
+                <div class="grid grid-cols-7 gap-1 text-center">
+                  <span v-for="d in dayNames" :key="d" class="text-[0.7rem] font-semibold text-muted pb-1">{{ d }}</span>
+                  <span v-for="(c, i) in m.cells" :key="i" class="text-[0.75rem] py-1.5 px-0 rounded-[50%] cursor-pointer text-text [&.empty]:p-6 [&.empty]:text-center [&.empty]:text-muted [&.empty]:text-[0.8rem] [&.empty]:border [&.empty]:border-dashed [&.empty]:border-[#e5e7eb] [&.empty]:rounded-[8px] [&.empty]:cursor-default [&:hover:not(.empty)]:bg-[#f4f5fb] [&.selected]:bg-primary [&.selected]:text-white [&.selected]:font-semibold" :class="{ empty: !c.day, selected: c.day && isSelected(c.date) }" @click="c.day && selectDate(c.date)">{{ c.day || '' }}</span>
                 </div>
               </div>
-              <button type="button" class="bg-transparent border-0 text-[1.25rem] text-muted cursor-pointer p-[4px] [align-self:center]" @click="nextMonth">›</button>
+              <button type="button" class="bg-transparent border-0 text-[1.25rem] text-muted cursor-pointer p-1 self-center" @click="nextMonth">›</button>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-[6px] [padding:10px_14px] flex-1 [border-right:1px_solid_#e5e7eb] relative cursor-pointer" @click="showPassengers = !showPassengers">
+        <div class="flex items-center gap-1.5 py-2.5 px-3.5 flex-1 border-r border-r-[#e5e7eb] relative cursor-pointer" @click="showPassengers = !showPassengers">
           <img src="/img/icons/user.svg" alt="" width="16" height="16" />
           <input class="border-0 outline-none w-full text-[0.8rem] cursor-pointer bg-transparent" type="text" :value="passengerLabel" placeholder="1 Adult" readonly />
-          <div v-if="showPassengers" class="absolute top-[100%] left-[0] mt-[4px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] [padding:12px_16px] z-[20] min-w-[200px]" @click.stop>
-            <div class="flex justify-between items-center mb-[8px] text-[0.8rem] last:mb-[0]">
+          <div v-if="showPassengers" class="absolute top-[100%] left-[0] mt-1 bg-white border border-solid border-[#e5e7eb] rounded-[8px] shadow-[0_4px_16px_rgba(0,0,0,0.1)] py-3 px-4 z-[20] min-w-50" @click.stop>
+            <div class="flex justify-between items-center mb-2 text-[0.8rem] last:mb-[0]">
               <span>Adults:</span>
-              <div class="flex items-center gap-[12px]">
-                <button class="w-[24px] h-[24px] border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.decAdults">−</button>
+              <div class="flex items-center gap-3">
+                <button class="w-6 h-6 border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.decAdults">−</button>
                 <span>{{ store.searchParams.adults }}</span>
-                <button class="w-[24px] h-[24px] border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.incAdults">+</button>
+                <button class="w-6 h-6 border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.incAdults">+</button>
               </div>
             </div>
-            <div class="flex justify-between items-center mb-[8px] text-[0.8rem] last:mb-[0]">
+            <div class="flex justify-between items-center mb-2 text-[0.8rem] last:mb-[0]">
               <span>Minors:</span>
-              <div class="flex items-center gap-[12px]">
-                <button class="w-[24px] h-[24px] border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.decMinors">−</button>
+              <div class="flex items-center gap-3">
+                <button class="w-6 h-6 border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.decMinors">−</button>
                 <span>{{ store.searchParams.minors }}</span>
-                <button class="w-[24px] h-[24px] border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.incMinors">+</button>
+                <button class="w-6 h-6 border border-solid border-[#e5e7eb] bg-white cursor-pointer text-[0.85rem] text-primary" type="button" @click="store.incMinors">+</button>
               </div>
             </div>
           </div>
         </div>
 
-        <button type="submit" class="bg-primary text-white border-0 [padding:0_24px] font-semibold text-[0.8rem] cursor-pointer [border-radius:0_8px_8px_0]">Search</button>
+        <button type="submit" class="bg-primary text-white border-0 py-0 px-6 font-semibold text-[0.8rem] cursor-pointer rounded-l-none rounded-r-lg">Search</button>
       </form>
 
-      <div class="flex gap-[8px] max-w-[1000px] [margin:0_auto] flex-wrap">
+      <div class="flex gap-2 max-w-250 my-0 mx-auto flex-wrap">
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Max price') }" @click="toggleFilterDropdown('Max price')">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Max price') }" @click="toggleFilterDropdown('Max price')">
             {{ filterLabel('Max price') }}
           </button>
-          <ul v-if="openFilter === 'Max price'" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-[8px] list-none min-w-[180px] max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" @click="setMaxPrice(null)">Any</li>
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="p in priceOptions" :key="p" @click="setMaxPrice(p)">Under ${{ p }}</li>
+          <ul v-if="openFilter === 'Max price'" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-2 list-none min-w-45 max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" @click="setMaxPrice(null)">Any</li>
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="p in priceOptions" :key="p" @click="setMaxPrice(p)">Under ${{ p }}</li>
           </ul>
         </div>
 
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Stops') }" @click="toggleFilterDropdown('Stops')">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Stops') }" @click="toggleFilterDropdown('Stops')">
             {{ filterLabel('Stops') }}
           </button>
-          <ul v-if="openFilter === 'Stops'" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-[8px] list-none min-w-[180px] max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="s in stopsOptions" :key="s" @click="setStops(s)">{{ s }}</li>
+          <ul v-if="openFilter === 'Stops'" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-2 list-none min-w-45 max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="s in stopsOptions" :key="s" @click="setStops(s)">{{ s }}</li>
           </ul>
         </div>
 
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Times') }" @click="toggleFilterDropdown('Times')">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Times') }" @click="toggleFilterDropdown('Times')">
             {{ filterLabel('Times') }}
           </button>
-          <ul v-if="openFilter === 'Times'" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-[8px] list-none min-w-[180px] max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="t in timeOptions" :key="t" @click="setTime(t)">{{ t }}</li>
+          <ul v-if="openFilter === 'Times'" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-2 list-none min-w-45 max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="t in timeOptions" :key="t" @click="setTime(t)">{{ t }}</li>
           </ul>
         </div>
 
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Airlines') }" @click="toggleFilterDropdown('Airlines')">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Airlines') }" @click="toggleFilterDropdown('Airlines')">
             {{ filterLabel('Airlines') }}
           </button>
-          <ul v-if="openFilter === 'Airlines'" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-[8px] list-none min-w-[180px] max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="a in availableAirlines" :key="a" @click="setAirline(a)">{{ a }}</li>
+          <ul v-if="openFilter === 'Airlines'" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-2 list-none min-w-45 max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="a in availableAirlines" :key="a" @click="setAirline(a)">{{ a }}</li>
           </ul>
         </div>
 
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Seat class') }" @click="toggleFilterDropdown('Seat class')">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: isFilterActive('Seat class') }" @click="toggleFilterDropdown('Seat class')">
             {{ filterLabel('Seat class') }}
           </button>
-          <ul v-if="openFilter === 'Seat class'" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-[8px] list-none min-w-[180px] max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
-            <li class="[padding:8px_10px] cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="s in seatOptions" :key="s" @click="setSeat(s)">{{ s }}</li>
+          <ul v-if="openFilter === 'Seat class'" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] p-2 list-none min-w-45 max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem]">
+            <li class="py-2 px-2.5 cursor-pointer rounded-[6px] hover:bg-[#f4f5fb] hover:text-primary" v-for="s in seatOptions" :key="s" @click="setSeat(s)">{{ s }}</li>
           </ul>
         </div>
 
         <div class="relative">
-          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] [padding:6px_14px] text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: showMore }" @click="showMore = !showMore">
+          <button class="bg-white border border-solid border-[#e5e7eb] rounded-[20px] py-1.5 px-3.5 text-[0.75rem] cursor-pointer whitespace-nowrap hover:border-primary hover:text-primary [&.active]:bg-primary [&.active]:text-white [&.active]:border-primary" :class="{ active: showMore }" @click="showMore = !showMore">
             More
           </button>
-          <div v-if="showMore" class="absolute top-[100%] left-[0] mt-[6px] bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none max-h-[240px] [overflow-y:auto] [box-shadow:0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem] p-[12px] min-w-[220px] flex flex-col gap-[4px]">
+          <div v-if="showMore" class="absolute top-[100%] left-[0] mt-1.5 bg-white border border-solid border-[#e5e7eb] rounded-[8px] list-none max-h-60 overflow-y-auto shadow-[0_4px_16px_rgba(0,0,0,0.1)] z-[30] text-[0.78rem] p-3 min-w-55 flex flex-col gap-1">
             <p class="m-[0] text-[0.72rem] text-muted"><strong>Active filters</strong></p>
             <p class="m-[0] text-[0.72rem] text-muted">Max price: {{ filterMaxPrice ? '$' + filterMaxPrice : 'Any' }}</p>
             <p class="m-[0] text-[0.72rem] text-muted">Stops: {{ filterStops }}</p>
             <p class="m-[0] text-[0.72rem] text-muted">Times: {{ filterTime }}</p>
             <p class="m-[0] text-[0.72rem] text-muted">Airlines: {{ filterAirline }}</p>
             <p class="m-[0] text-[0.72rem] text-muted">Seat: {{ filterSeat }}</p>
-            <button class="mt-[8px] bg-primary text-white border-0 rounded-[6px] [padding:8px_12px] text-[0.72rem] font-semibold cursor-pointer" @click="resetFilters">Reset all filters</button>
+            <button class="mt-2 bg-primary text-white border-0 rounded-[6px] py-2 px-3 text-[0.72rem] font-semibold cursor-pointer" @click="resetFilters">Reset all filters</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="grid [grid-template-columns:2fr_1fr] gap-[2rem] [padding:2rem_5%]">
+    <div class="grid grid-cols-[2fr_1fr] gap-[2rem] py-8 px-[5%]">
       <div class="flight-list">
         <h2 class="text-[1rem] font-semibold mb-[1rem]">
           Choose your <span class="text-primary">{{ step === 'departing' ? 'departing' : 'returning' }}</span> flight
         </h2>
 
-        <div class="max-h-[486px] [overflow-y:auto] border border-solid border-[#e6e7f8] rounded-[10px] bg-white [scrollbar-width:thin] [scrollbar-color:#cfd2ea_transparent] [&.flight-table--all]:max-h-[none] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-thumb]:bg-[#cfd2ea] [&::-webkit-scrollbar-thumb]:rounded-[6px]" :class="{ 'flight-table--all': showAllFlights }">
+        <div class="max-h-121.5 overflow-y-auto border border-solid border-[#e6e7f8] rounded-[10px] bg-white [scrollbar-width:thin] [scrollbar-color:#cfd2ea_transparent] [&.flight-table--all]:max-h-[none] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-[#cfd2ea] [&::-webkit-scrollbar-thumb]:rounded-[6px]" :class="{ 'flight-table--all': showAllFlights }">
           <div
             v-for="(f, idx) in displayFlights"
             :key="f.id"
-            class="relative grid [grid-template-columns:56px_minmax(0,1.05fr)_minmax(0,1.35fr)_minmax(0,1fr)_96px] items-center min-h-[72px] [padding:10px_16px_10px_18px] [border-bottom:1px_solid_#eceef8] text-[0.8rem] cursor-pointer [transition:background_0.15s] last:[border-bottom:none] hover:bg-[#f8f8ff] [&.selected]:bg-[#f1f0ff] [&.selected:hover]:bg-[#f1f0ff] [&.selected::before]:[content:''] [&.selected::before]:absolute [&.selected::before]:left-[0] [&.selected::before]:top-[0] [&.selected::before]:bottom-[0] [&.selected::before]:w-[3px] [&.selected::before]:bg-primary"
+            class="relative grid grid-cols-[56px_minmax(0,1.05fr)_minmax(0,1.35fr)_minmax(0,1fr)_96px] items-center min-h-18 pt-2.5 pr-4 pb-2.5 pl-4.5 border-b border-b-[#eceef8] text-[0.8rem] cursor-pointer transition-[background] duration-150 last:border-b-0 hover:bg-[#f8f8ff] [&.selected]:bg-[#f1f0ff] [&.selected:hover]:bg-[#f1f0ff] [&.selected::before]:content-[''] [&.selected::before]:absolute [&.selected::before]:left-[0] [&.selected::before]:top-[0] [&.selected::before]:bottom-[0] [&.selected::before]:w-0.75 [&.selected::before]:bg-primary"
             :class="{
               selected: step === 'departing'
                 ? (savedDeparting?.id === f.id || (!savedDeparting && idx === 0))
@@ -518,42 +518,42 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
             }"
             @click="chooseFlight(f)"
           >
-            <div class="w-[32px] h-[32px] flex items-center justify-center">
-              <img class="max-w-[100%] max-h-[100%] [object-fit:contain]" v-if="hasLogo(f)" :src="f.logoSrc" :alt="f.airline" @error="onLogoError(f)" />
+            <div class="w-8 h-8 flex items-center justify-center">
+              <img class="max-w-[100%] max-h-[100%] object-contain" v-if="hasLogo(f)" :src="f.logoSrc" :alt="f.airline" @error="onLogoError(f)" />
               <span v-else class="text-[1.25rem]">{{ f.logo }}</span>
             </div>
-            <div class="flex flex-col gap-[4px] min-w-[0]">
+            <div class="flex flex-col gap-1 min-w-[0]">
               <span class="text-[0.8rem] text-text whitespace-nowrap">{{ f.duration }}</span>
-              <span class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">{{ f.airline }}</span>
+              <span class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden text-ellipsis">{{ f.airline }}</span>
             </div>
-            <div class="flex flex-col gap-[4px] min-w-[0]">
+            <div class="flex flex-col gap-1 min-w-[0]">
               <span class="text-[0.8rem] text-text whitespace-nowrap">{{ f.time }}</span>
             </div>
-            <div class="flex flex-col gap-[4px] min-w-[0] items-end text-right">
+            <div class="flex flex-col gap-1 min-w-[0] items-end text-right">
               <span class="text-[0.8rem] text-text whitespace-nowrap">{{ f.stops }}</span>
-              <span v-if="f.stopDetail" class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">{{ f.stopDetail }}</span>
+              <span v-if="f.stopDetail" class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden text-ellipsis">{{ f.stopDetail }}</span>
             </div>
-            <div class="flex flex-col gap-[4px] min-w-[0] items-end text-right">
+            <div class="flex flex-col gap-1 min-w-[0] items-end text-right">
               <span class="text-[0.8rem] text-text whitespace-nowrap">{{ formatPrice(f.price) }}</span>
-              <span class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">round trip</span>
+              <span class="text-[0.75rem] text-[#7c8db0] whitespace-nowrap overflow-hidden text-ellipsis">round trip</span>
             </div>
           </div>
         </div>
 
-        <div v-if="!displayFlights.length" class="p-[24px] text-center text-muted text-[0.8rem] border border-dashed border-[#e5e7eb] rounded-[8px]">
+        <div v-if="!displayFlights.length" class="p-6 text-center text-muted text-[0.8rem] border border-dashed border-[#e5e7eb] rounded-[8px]">
           No flights match your filters.
         </div>
 
-        <div class="flex justify-end mt-[12px]">
-          <button class="bg-white border border-solid border-primary text-primary [padding:8px_18px] rounded-[6px] text-[0.75rem] font-semibold cursor-pointer hover:bg-primary hover:text-white" @click="toggleShowAll">{{ showAllFlights ? 'Show fewer flights' : 'Show all flights' }}</button>
+        <div class="flex justify-end mt-3">
+          <button class="bg-white border border-solid border-primary text-primary py-2 px-4.5 rounded-[6px] text-[0.75rem] font-semibold cursor-pointer hover:bg-primary hover:text-white" @click="toggleShowAll">{{ showAllFlights ? 'Show fewer flights' : 'Show all flights' }}</button>
         </div>
       </div>
 
       <aside v-if="step === 'departing'" class="sidebar">
-        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-[16px] mb-[16px]">
-          <h3 class="text-[0.85rem] font-semibold mb-[12px]">Price grid <span class="font-normal text-muted text-[0.7rem]">(flexible dates)</span></h3>
-          <div class="flex flex-col gap-[4px] text-[0.65rem]">
-            <div class="grid [grid-template-columns:42px_repeat(5,1fr)] gap-[4px] text-center items-center">
+        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-4 mb-4">
+          <h3 class="text-[0.85rem] font-semibold mb-3">Price grid <span class="font-normal text-muted text-[0.7rem]">(flexible dates)</span></h3>
+          <div class="flex flex-col gap-1 text-[0.65rem]">
+            <div class="grid grid-cols-[42px_repeat(5,1fr)] gap-1 text-center items-center">
               <span class="text-muted text-[0.6rem]"></span>
               <span class="text-muted text-[0.6rem]">JUL 7</span>
               <span class="text-muted text-[0.6rem]">JUL 8</span>
@@ -561,19 +561,19 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
               <span class="text-muted text-[0.6rem]">JUL 10</span>
               <span class="text-muted text-[0.6rem]">JUL 11</span>
             </div>
-            <div v-for="(row, i) in priceGridRows" :key="i" class="grid [grid-template-columns:42px_repeat(5,1fr)] gap-[4px] text-center items-center">
+            <div v-for="(row, i) in priceGridRows" :key="i" class="grid grid-cols-[42px_repeat(5,1fr)] gap-1 text-center items-center">
               <span class="text-left text-muted text-[0.6rem]">{{ row.label }}</span>
-              <span v-for="(p, j) in row.prices" :key="j" class="[padding:5px_0] rounded-[4px] bg-[#f7f8fc] [&.highlight]:bg-[#eef0ff] [&.highlight]:text-primary [&.highlight]:font-semibold" :class="{ highlight: p < 600 }">${{ p }}</span>
+              <span v-for="(p, j) in row.prices" :key="j" class="py-1.25 px-0 rounded-[4px] bg-[#f7f8fc] [&.highlight]:bg-[#eef0ff] [&.highlight]:text-primary [&.highlight]:font-semibold" :class="{ highlight: p < 600 }">${{ p }}</span>
             </div>
           </div>
         </div>
 
-        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-[16px] mb-[16px]">
-          <div class="flex justify-between items-center mb-[8px]">
+        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-4 mb-4">
+          <div class="flex justify-between items-center mb-2">
             <h3 class="text-[0.85rem] font-semibold mb-[0]">Price history</h3>
             <span class="text-[0.65rem] text-muted">World</span>
           </div>
-          <svg viewBox="0 0 320 140" class="w-full h-[140px] block">
+          <svg viewBox="0 0 320 140" class="w-full h-35 block">
             <defs>
               <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#605DEC" stop-opacity="0.28" />
@@ -584,28 +584,28 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
             <line x1="35" y1="55" x2="320" y2="55" stroke="#eef0f4" />
             <line x1="35" y1="90" x2="320" y2="90" stroke="#eef0f4" />
             <line x1="35" y1="125" x2="320" y2="125" stroke="#eef0f4" />
-            <text x="0" y="24" class="text-[7px] [fill:#9ca3af]">$1,000</text>
-            <text x="0" y="59" class="text-[7px] [fill:#9ca3af]">$750</text>
-            <text x="0" y="94" class="text-[7px] [fill:#9ca3af]">$500</text>
-            <text x="0" y="129" class="text-[7px] [fill:#9ca3af]">$250</text>
+            <text x="0" y="24" class="text-[7px] fill-[#9ca3af]">$1,000</text>
+            <text x="0" y="59" class="text-[7px] fill-[#9ca3af]">$750</text>
+            <text x="0" y="94" class="text-[7px] fill-[#9ca3af]">$500</text>
+            <text x="0" y="129" class="text-[7px] fill-[#9ca3af]">$250</text>
             <path :d="chartPath.area" fill="url(#grad)" />
             <path :d="chartPath.line" fill="none" stroke="#605DEC" stroke-width="2" />
           </svg>
         </div>
 
-        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-[16px] mb-[16px]">
-          <h3 class="text-[0.85rem] font-semibold mb-[12px]">Price rating</h3>
-          <span class="inline-block bg-[#2bb673] text-white text-[0.65rem] [padding:2px_8px] rounded-[4px] mb-[8px]">{{ activeFlight?.rating ?? 'Buy soon' }}</span>
-          <p class="text-[0.7rem] text-muted leading-[1.5] mb-[8px]">{{ activeFlight?.ratingText }}</p>
-          <p class="text-[0.7rem] text-muted leading-[1.5] mb-[8px]">Tripma analyzes thousands of flights, prices, and trends to ensure you get the best deal.</p>
+        <div class="border border-solid border-[#e5e7eb] rounded-[8px] p-4 mb-4">
+          <h3 class="text-[0.85rem] font-semibold mb-3">Price rating</h3>
+          <span class="inline-block bg-[#2bb673] text-white text-[0.65rem] py-0.5 px-2 rounded-[4px] mb-2">{{ activeFlight?.rating ?? 'Buy soon' }}</span>
+          <p class="text-[0.7rem] text-muted leading-[1.5] mb-2">{{ activeFlight?.ratingText }}</p>
+          <p class="text-[0.7rem] text-muted leading-[1.5] mb-2">Tripma analyzes thousands of flights, prices, and trends to ensure you get the best deal.</p>
         </div>
       </aside>
 
-      <aside v-else class="sidebar flex flex-col gap-[16px]">
-        <div v-if="savedDeparting" class="border border-solid border-[#e5e7eb] rounded-[8px] [padding:12px_16px]">
-          <div class="flex items-center gap-[8px] mb-[8px]">
-            <div class="w-[32px] h-[32px] flex items-center justify-center">
-              <img class="max-w-[100%] max-h-[100%] [object-fit:contain]" v-if="hasLogo(savedDeparting)" :src="savedDeparting.logoSrc" :alt="savedDeparting.airline" @error="onLogoError(savedDeparting)" />
+      <aside v-else class="sidebar flex flex-col gap-4">
+        <div v-if="savedDeparting" class="border border-solid border-[#e5e7eb] rounded-[8px] py-3 px-4">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 flex items-center justify-center">
+              <img class="max-w-[100%] max-h-[100%] object-contain" v-if="hasLogo(savedDeparting)" :src="savedDeparting.logoSrc" :alt="savedDeparting.airline" @error="onLogoError(savedDeparting)" />
               <span v-else class="text-[1.25rem]">{{ savedDeparting.logo }}</span>
             </div>
             <div>
@@ -613,17 +613,17 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
               <p class="text-[0.65rem] text-muted">FIG4312</p>
             </div>
           </div>
-          <div class="flex flex-col gap-[2px] text-[0.7rem] text-text">
+          <div class="flex flex-col gap-0.5 text-[0.7rem] text-text">
             <span>{{ savedDeparting.duration }} (+1d)</span>
             <span>{{ savedDeparting.time }}</span>
             <span>{{ savedDeparting.stopDetail }}</span>
           </div>
         </div>
 
-        <div v-if="savedReturning" class="border border-solid border-[#e5e7eb] rounded-[8px] [padding:12px_16px]">
-          <div class="flex items-center gap-[8px] mb-[8px]">
-            <div class="w-[32px] h-[32px] flex items-center justify-center">
-              <img class="max-w-[100%] max-h-[100%] [object-fit:contain]" v-if="hasLogo(savedReturning)" :src="savedReturning.logoSrc" :alt="savedReturning.airline" @error="onLogoError(savedReturning)" />
+        <div v-if="savedReturning" class="border border-solid border-[#e5e7eb] rounded-[8px] py-3 px-4">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 flex items-center justify-center">
+              <img class="max-w-[100%] max-h-[100%] object-contain" v-if="hasLogo(savedReturning)" :src="savedReturning.logoSrc" :alt="savedReturning.airline" @error="onLogoError(savedReturning)" />
               <span v-else class="text-[1.25rem]">{{ savedReturning.logo }}</span>
             </div>
             <div>
@@ -631,14 +631,14 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
               <p class="text-[0.65rem] text-muted">FIG4312</p>
             </div>
           </div>
-          <div class="flex flex-col gap-[2px] text-[0.7rem] text-text">
+          <div class="flex flex-col gap-0.5 text-[0.7rem] text-text">
             <span>{{ savedReturning.duration }} (+1d)</span>
             <span>{{ savedReturning.time }}</span>
             <span>{{ savedReturning.stopDetail }}</span>
           </div>
         </div>
 
-        <div class="[border-top:1px_solid_#e5e7eb] pt-[12px] flex flex-col gap-[8px]">
+        <div class="border-t border-t-[#e5e7eb] pt-3 flex flex-col gap-2">
           <div class="flex justify-between text-[0.75rem] text-muted">
             <span>Subtotal</span>
             <strong class="text-text">${{ summarySubtotal.toLocaleString('en-US') }}</strong>
@@ -653,15 +653,15 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
           </div>
         </div>
 
-        <div class="flex flex-col gap-[8px]">
-          <button class="[padding:10px_16px] text-[0.75rem] font-semibold cursor-pointer bg-primary border-0 text-white" @click="goPassengerInfo">Passenger information</button>
+        <div class="flex flex-col gap-2">
+          <button class="py-2.5 px-4 text-[0.75rem] font-semibold cursor-pointer bg-primary border-0 text-white" @click="goPassengerInfo">Passenger information</button>
         </div>
       </aside>
     </div>
 
-    <div class="[padding:0_5%_2rem]">
-      <div class="border-0 rounded-[0] overflow-hidden bg-transparent [box-shadow:none]">
-        <svg viewBox="0 0 1000 300" class="w-full [aspect-ratio:1000_/_300] block" preserveAspectRatio="xMidYMid meet">
+    <div class="pt-0 px-[5%] pb-8">
+      <div class="border-0 rounded-[0] overflow-hidden bg-transparent shadow-none">
+        <svg viewBox="0 0 1000 300" class="w-full aspect-[10/3] block" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="routeGradF" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#4b44d6" />
@@ -690,11 +690,11 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
 
           <circle cx="300" cy="210" r="10" fill="#4b44d6" stroke="#fff" stroke-width="2.5" />
           <circle cx="300" cy="210" r="17" fill="#605DEC" opacity="0.22" />
-          <text x="270" y="245" class="text-[16px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">{{ store.searchParams.from || 'NRT' }}</text>
+          <text x="270" y="245" class="text-[16px] font-extrabold fill-[#2a209c] tracking-[1px] [paint-order:stroke] stroke-[#ffffff] stroke-[3px]">{{ store.searchParams.from || 'NRT' }}</text>
 
           <circle cx="740" cy="165" r="10" fill="#4b44d6" stroke="#fff" stroke-width="2.5" />
           <circle cx="740" cy="165" r="17" fill="#605DEC" opacity="0.22" />
-          <text x="752" y="155" class="text-[16px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">{{ store.searchParams.to || 'SFO' }}</text>
+          <text x="752" y="155" class="text-[16px] font-extrabold fill-[#2a209c] tracking-[1px] [paint-order:stroke] stroke-[#ffffff] stroke-[3px]">{{ store.searchParams.to || 'SFO' }}</text>
 
           <g transform="translate(520, 82)">
             <circle cx="0" cy="0" r="24" fill="#fff" stroke="#4b44d6" stroke-width="2.5" />
@@ -704,33 +704,33 @@ const summaryTotal = computed(() => summarySubtotal.value + summaryTaxes.value)
       </div>
     </div>
 
-    <section class="[padding:2rem_5%]">
+    <section class="py-8 px-[5%]">
       <div class="flex justify-between items-center mb-[1.25rem]">
         <h2 class="text-[1.25rem] font-semibold">Find <span class="text-[#2bb673]">places to stay</span> in {{ store.searchParams.to || 'Japan' }}</h2>
         <a class="no-underline text-muted text-[0.85rem]" href="#">All →</a>
       </div>
-      <div class="grid [grid-template-columns:repeat(3,1fr)] gap-[20px]">
+      <div class="grid grid-cols-3 gap-5">
         <article v-for="h in store.hotels" :key="h.name" class="border border-solid border-[#e5e7eb] rounded-[12px] overflow-hidden bg-white">
-          <div class="h-[180px] [background-size:cover] [background-position:center] bg-[#d9dbe9]" :style="{ backgroundImage: `url(${h.img})` }"></div>
-          <div class="[padding:12px_16px]">
-            <h3 class="text-[0.9rem] font-semibold mb-[4px] text-primary">{{ h.name }}</h3>
+          <div class="h-45 bg-cover bg-center bg-[#d9dbe9]" :style="{ backgroundImage: `url(${h.img})` }"></div>
+          <div class="py-3 px-4">
+            <h3 class="text-[0.9rem] font-semibold mb-1 text-primary">{{ h.name }}</h3>
             <p class="text-[0.75rem] text-muted leading-[1.5]">{{ h.desc }}</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="[padding:2rem_5%]">
+    <section class="py-8 px-[5%]">
       <div class="flex justify-between items-center mb-[1.25rem]">
         <h2 class="text-[1.25rem] font-semibold">People in <span class="text-primary">{{ store.searchParams.from || 'San Francisco' }}</span> also searched for</h2>
         <a class="no-underline text-muted text-[0.85rem]" href="#">All →</a>
       </div>
-      <div class="grid [grid-template-columns:repeat(3,1fr)] gap-[20px]">
+      <div class="grid grid-cols-3 gap-5">
         <article v-for="d in store.alsoSearched" :key="d.name" class="border border-solid border-[#e5e7eb] rounded-[12px] overflow-hidden bg-white">
-          <div class="h-[180px] [background-size:cover] [background-position:center] bg-[#d9dbe9]" :style="{ backgroundImage: `url(${d.img})` }"></div>
-          <div class="[padding:12px_16px]">
+          <div class="h-45 bg-cover bg-center bg-[#d9dbe9]" :style="{ backgroundImage: `url(${d.img})` }"></div>
+          <div class="py-3 px-4">
             <div class="flex justify-between items-center">
-              <h3 class="text-[0.9rem] font-semibold mb-[4px] text-primary">{{ d.name }}</h3>
+              <h3 class="text-[0.9rem] font-semibold mb-1 text-primary">{{ d.name }}</h3>
               <strong class="text-[0.85rem]">{{ d.price }}</strong>
             </div>
             <p class="text-[0.75rem] text-muted leading-[1.5]">{{ d.desc }}</p>

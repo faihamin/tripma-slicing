@@ -103,32 +103,32 @@ function hideImg(e: Event) {
   <div class="bg-white text-[#27273f]">
     <AppHeader />
 
-    <main v-if="store.bookingRef" class="max-w-[1040px] [margin:0_auto] [padding:2rem_1.5rem_4rem] grid [grid-template-columns:1fr_280px] gap-[48px] [align-items:start] max-[901px]:[grid-template-columns:1fr]">
+    <main v-if="store.bookingRef" class="max-w-260 my-0 mx-auto pt-8 px-6 pb-16 grid grid-cols-[1fr_280px] gap-12 items-start max-[901px]:grid-cols-1">
       <div class="main">
-        <div class="[padding:10px_14px] mb-[20px] border border-solid border-[#9ee3cf] rounded-[4px] bg-[#e7faf4] text-[#1e8a6c] text-[0.68rem]">
+        <div class="py-2.5 px-3.5 mb-5 border border-solid border-[#9ee3cf] rounded-[4px] bg-[#e7faf4] text-[#1e8a6c] text-[0.68rem]">
           <span>
             Your flight has been booked successfully! Your confirmation number is
             <strong>#{{ store.bookingRef }}</strong>
           </span>
         </div>
 
-        <h1 class="text-[1rem] font-semibold text-[#605dec] [margin:0_0_6px]">Bon voyage, {{ firstName }}!</h1>
-        <p class="text-[0.72rem] [margin:0_0_8px]">Confirmation number: <strong>#{{ store.bookingRef }}</strong></p>
+        <h1 class="text-[1rem] font-semibold text-[#605dec] mt-0 mx-0 mb-1.5">Bon voyage, {{ firstName }}!</h1>
+        <p class="text-[0.72rem] mt-0 mx-0 mb-2">Confirmation number: <strong>#{{ store.bookingRef }}</strong></p>
 
-        <p class="text-[0.7rem] leading-[1.6] text-[#6e7491] [margin:0_0_24px]">
+        <p class="text-[0.7rem] leading-[1.6] text-[#6e7491] mt-0 mx-0 mb-6">
           Thank you for booking your travel with Tripma! Below is a summary of your trip to
           {{ toName }}. We've sent a copy of your booking confirmation to your email address.
           You can also find this page again in <a class="text-[#605dec]" href="#" @click.prevent>My trips</a>.
         </p>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Flight summary</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-6.5 mx-0 mb-2.5">Flight summary</h2>
 
-        <div v-for="l in legs" :key="l.leg" class="mb-[14px]">
-          <h3 class="text-[0.72rem] font-medium [margin:0_0_6px]">{{ l.leg === 'depart' ? 'Departing' : 'Arriving' }} {{ l.date }}</h3>
+        <div v-for="l in legs" :key="l.leg" class="mb-3.5">
+          <h3 class="text-[0.72rem] font-medium mt-0 mx-0 mb-1.5">{{ l.leg === 'depart' ? 'Departing' : 'Arriving' }} {{ l.date }}</h3>
 
-          <div class="flex items-center gap-[18px] [padding:8px_10px] border border-solid border-[#e0e3ef] rounded-[6px] text-[0.68rem]">
-            <span class="[flex:none] w-[26px] h-[26px] rounded-[50%] flex items-center justify-center text-[#605dec] font-bold [box-shadow:0_0_0_1px_#e0e3ef]">
-              <img class="w-[18px] h-[18px] [object-fit:contain]"
+          <div class="flex items-center gap-4.5 py-2 px-2.5 border border-solid border-[#e0e3ef] rounded-[6px] text-[0.68rem]">
+            <span class="flex-none w-6.5 h-6.5 rounded-[50%] flex items-center justify-center text-[#605dec] font-bold shadow-[0_0_0_1px_#e0e3ef]">
+              <img class="w-4.5 h-4.5 object-contain"
                 v-if="l.flight?.logoSrc"
                 :src="l.flight.logoSrc"
                 :alt="l.flight.airline"
@@ -137,50 +137,50 @@ function hideImg(e: Event) {
               <template v-else>{{ l.flight?.airline.charAt(0) }}</template>
             </span>
 
-            <div class="flex-1 flex flex-col gap-[2px]">
+            <div class="flex-1 flex flex-col gap-0.5">
               <strong>{{ l.flight?.time }}</strong>
               <span class="text-[0.6rem] text-[#7c8db0]">{{ l.flight?.airline }}</span>
             </div>
 
-            <div class="flex-1 flex flex-col gap-[2px]">
+            <div class="flex-1 flex flex-col gap-0.5">
               <strong>{{ l.flight?.duration }}</strong>
               <span class="text-[0.6rem] text-[#7c8db0]">{{ l.from }}-{{ l.to }}</span>
             </div>
 
-            <div class="flex-1 flex flex-col gap-[2px]">
+            <div class="flex-1 flex flex-col gap-0.5">
               <strong>{{ l.flight?.stops }}</strong>
             </div>
 
-            <div class="flex-1 flex flex-col gap-[2px] text-right">
+            <div class="flex-1 flex flex-col gap-0.5 text-right">
               <strong>{{ money(legPrice(l.flight?.price)) }}</strong>
               <span class="text-[0.6rem] text-[#7c8db0]">Seat {{ l.seat || '--' }}</span>
             </div>
           </div>
 
-          <p class="text-[0.62rem] text-[#7c8db0] [margin:6px_0_0]">
+          <p class="text-[0.62rem] text-[#7c8db0] mt-1.5 mx-0 mb-0">
             Seat number: {{ l.seat || '--' }}, {{ l.flight?.airline }}<template v-if="passengerName">, {{ passengerName }}</template>
           </p>
         </div>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Price breakdown</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-6.5 mx-0 mb-2.5">Price breakdown</h2>
 
-        <dl class="m-[0] max-w-[420px]">
-          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]" v-for="l in legs" :key="l.leg">
+        <dl class="m-[0] max-w-105">
+          <div class="flex justify-between mb-1.75 text-[0.7rem] text-[#6e7491]" v-for="l in legs" :key="l.leg">
             <dt class="m-[0]">{{ l.leg === 'depart' ? 'Departing Flight' : 'Arriving Flight' }}</dt>
             <dd class="m-[0]">{{ money(legPrice(l.flight?.price)) }}</dd>
           </div>
 
-          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]" v-if="seatUpgrade > 0">
+          <div class="flex justify-between mb-1.75 text-[0.7rem] text-[#6e7491]" v-if="seatUpgrade > 0">
             <dt class="m-[0]">Seat upgrade</dt>
             <dd class="m-[0]">{{ money(seatUpgrade) }}</dd>
           </div>
 
-          <div class="flex justify-between mb-[7px] text-[0.7rem] text-[#6e7491]">
+          <div class="flex justify-between mb-1.75 text-[0.7rem] text-[#6e7491]">
             <dt class="m-[0]">Taxes and Fees</dt>
             <dd class="m-[0]">{{ money(taxes) }}</dd>
           </div>
 
-          <div class="flex justify-between mb-[7px] text-[0.7rem] pt-[8px] [border-top:1px_solid_#e0e3ef] font-bold text-[#27273f]">
+          <div class="flex justify-between mb-1.75 text-[0.7rem] pt-2 border-t border-t-[#e0e3ef] font-bold text-[#27273f]">
             <dt class="m-[0]">Amount paid</dt>
             <dd class="m-[0]">{{ money(total) }}</dd>
           </div>
@@ -188,21 +188,21 @@ function hideImg(e: Event) {
 
         <TripExtras/>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Payment method</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-6.5 mx-0 mb-2.5">Payment method</h2>
 
-        <div class="relative w-[210px] h-[118px] [padding:14px_16px] rounded-[10px] [background:linear-gradient(135deg,#ee5f87,#f47ca0)] text-white flex flex-col justify-between">
-          <span class="[font-weight:800] [font-style:italic] text-[1.1rem]">VISA</span>
+        <div class="relative w-52.5 h-29.5 py-3.5 px-4 rounded-[10px] bg-[linear-gradient(135deg,#ee5f87,#f47ca0)] text-white flex flex-col justify-between">
+          <span class="font-extrabold italic text-[1.1rem]">VISA</span>
           <span class="text-[0.65rem]">{{ passengerName || 'Sofia Knowles' }}</span>
-          <span class="text-[0.6rem] [letter-spacing:1px]">•••• •••• •••• 3456</span>
+          <span class="text-[0.6rem] tracking-[1px]">•••• •••• •••• 3456</span>
         </div>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Share your travel itinerary</h2>
-        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-6.5 mx-0 mb-2.5">Share your travel itinerary</h2>
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] mt-0 mx-0 mb-3">
           You can email your itinerary to anyone by entering their email address here.
         </p>
 
-        <div class="flex flex-col gap-[8px] max-w-[320px]">
-          <input class="h-[32px] [padding:0_10px] border border-solid border-[#cbd2e9] rounded-[4px] text-[0.68rem] focus:outline-none focus:border-[#605dec]"
+        <div class="flex flex-col gap-2 max-w-80">
+          <input class="h-8 py-0 px-2.5 border border-solid border-[#cbd2e9] rounded-[4px] text-[0.68rem] focus:outline-none focus:border-[#605dec]"
             v-for="n in shownEmails"
             :key="n"
             v-model="emails[n - 1]"
@@ -210,12 +210,12 @@ function hideImg(e: Event) {
             placeholder="Email address"
           />
 
-          <div class="flex items-center gap-[14px] mt-[4px]">
-            <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-[#605dec] border border-solid border-[#605dec] text-white hover:bg-[#4f4ad6]" @click="sendItinerary">
+          <div class="flex items-center gap-3.5 mt-1">
+            <button type="button" class="h-8 py-0 px-4 text-[0.65rem] font-medium cursor-pointer bg-[#605dec] border border-solid border-[#605dec] text-white hover:bg-[#4f4ad6]" @click="sendItinerary">
               Email itinerary
             </button>
 
-            <button type="button" class="text-[#605dec] [background:none] border-0 text-[0.68rem] cursor-pointer" @click="addEmail">
+            <button type="button" class="text-[#605dec] bg-transparent bg-none border-0 text-[0.68rem] cursor-pointer" @click="addEmail">
               Add another
             </button>
           </div>
@@ -223,13 +223,13 @@ function hideImg(e: Event) {
           <p v-if="sent" class="text-[0.65rem] text-[#1e8a6c] m-[0]">Itinerary sent.</p>
         </div>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:26px_0_10px]">Flight route</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-6.5 mx-0 mb-2.5">Flight route</h2>
 
         <div class="p-[0]">
-          <div class="overflow-hidden bg-[#eef0ff] border border-solid border-[#d9dcff] [box-shadow:0_6px_24px_rgba(96,93,236,0.14)]">
+          <div class="overflow-hidden bg-[#eef0ff] border border-solid border-[#d9dcff] shadow-[0_6px_24px_rgba(96,93,236,0.14)]">
             <svg
               viewBox="0 0 1000 300"
-              class="w-full [aspect-ratio:1000_/_300] block"
+              class="w-full aspect-[10/3] block"
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
@@ -289,10 +289,10 @@ function hideImg(e: Event) {
                 stroke-width="2"
               />
 
-              <text :x="fromLabel.x" :y="fromLabel.y" class="text-[18px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">
+              <text :x="fromLabel.x" :y="fromLabel.y" class="text-[18px] font-extrabold fill-[#2a209c] tracking-[1px] [paint-order:stroke] stroke-[#ffffff] stroke-[3px]">
                 {{ sp.from || 'NRT' }}
               </text>
-              <text :x="toLabel.x" :y="toLabel.y" class="text-[18px] [font-weight:800] [fill:#2a209c] [letter-spacing:1px] [paint-order:stroke] [stroke:#ffffff] [stroke-width:3px]">
+              <text :x="toLabel.x" :y="toLabel.y" class="text-[18px] font-extrabold fill-[#2a209c] tracking-[1px] [paint-order:stroke] stroke-[#ffffff] stroke-[3px]">
                 {{ sp.to || 'SFO' }}
               </text>
             </svg>
@@ -303,9 +303,9 @@ function hideImg(e: Event) {
       </div>
 
       <aside class="aside">
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:0_0_6px]">Shop hotels</h2>
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-0 mx-0 mb-1.5">Shop hotels</h2>
 
-        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] mt-0 mx-0 mb-3">
           Tripma partners with thousands of hotels to get you the best deal.
           Save up to 30% when you add a hotel to your trip.
         </p>
@@ -314,32 +314,32 @@ function hideImg(e: Event) {
           v-for="h in hotels"
           :key="h.name"
           href="#"
-          class="block mb-[14px] rounded-[6px] [box-shadow:0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden [color:inherit] no-underline"
+          class="block mb-3.5 rounded-[6px] shadow-[0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden text-inherit no-underline"
           @click.prevent
         >
-          <div class="h-[104px] [background:linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
-            <img class="w-full h-full [object-fit:cover] block" :src="h.img" :alt="h.name" @error="hideImg" />
+          <div class="h-26 bg-[linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
+            <img class="w-full h-full object-cover block" :src="h.img" :alt="h.name" @error="hideImg" />
           </div>
 
-          <div class="[padding:8px_10px_10px]">
+          <div class="pt-2 px-2.5 pb-2.5">
             <div class="flex justify-between text-[0.68rem]">
               <strong>{{ h.name }}</strong>
               <span class="text-[#6e7491]">${{ h.price }}</span>
             </div>
 
-            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] [margin:4px_0_0]">{{ h.desc }}</p>
+            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] mt-1 mx-0 mb-0">{{ h.desc }}</p>
           </div>
         </a>
 
-        <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-[4px] hover:bg-[#f0f0ff]" @click.prevent>
+        <button type="button" class="h-8 py-0 px-4 text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-1 hover:bg-[#f0f0ff]" @click.prevent>
           Shop all hotels
         </button>
 
-        <h2 class="text-[0.9rem] font-semibold text-[#605dec] [margin:0_0_6px] mt-[28px]">
+        <h2 class="text-[0.9rem] font-semibold text-[#605dec] mt-0 mx-0 mb-1.5 mt-7">
           Find unique experiences
         </h2>
 
-        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] [margin:0_0_12px]">
+        <p class="text-[0.68rem] leading-[1.5] text-[#6e7491] mt-0 mx-0 mb-3">
           Find events and authentic cultural experiences available exclusively to Tripma users.
         </p>
 
@@ -347,24 +347,24 @@ function hideImg(e: Event) {
           v-for="x in experiences"
           :key="x.name"
           href="#"
-          class="block mb-[14px] rounded-[6px] [box-shadow:0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden [color:inherit] no-underline"
+          class="block mb-3.5 rounded-[6px] shadow-[0_1px_6px_rgba(39,39,63,0.12)] overflow-hidden text-inherit no-underline"
           @click.prevent
         >
-          <div class="h-[104px] [background:linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
-            <img class="w-full h-full [object-fit:cover] block" :src="x.img" :alt="x.name" @error="hideImg" />
+          <div class="h-26 bg-[linear-gradient(135deg,#c9c7fb,#e7e6ff)]">
+            <img class="w-full h-full object-cover block" :src="x.img" :alt="x.name" @error="hideImg" />
           </div>
 
-          <div class="[padding:8px_10px_10px]">
+          <div class="pt-2 px-2.5 pb-2.5">
             <div class="flex justify-between text-[0.68rem]">
               <strong>{{ x.name }}</strong>
               <span class="text-[#6e7491]">${{ x.price }}</span>
             </div>
 
-            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] [margin:4px_0_0]">{{ x.desc }}</p>
+            <p class="text-[0.6rem] leading-[1.4] text-[#6e7491] mt-1 mx-0 mb-0">{{ x.desc }}</p>
           </div>
         </a>
 
-        <button type="button" class="h-[32px] [padding:0_16px] text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-[4px] hover:bg-[#f0f0ff]" @click.prevent>
+        <button type="button" class="h-8 py-0 px-4 text-[0.65rem] font-medium cursor-pointer bg-white border border-solid border-[#605dec] text-[#605dec] w-full mt-1 hover:bg-[#f0f0ff]" @click.prevent>
           View all experiences
         </button>
       </aside>

@@ -5,7 +5,7 @@ import { useFlightStore, TAX_RATE } from '~/stores/flight'
 const store = useFlightStore()
 
 const inputClass = 'min-w-0 flex-1 rounded-md border border-solid border-[#e5e7eb] px-3 py-2.5 text-[0.75rem] outline-none focus:border-primary disabled:cursor-not-allowed disabled:bg-[#f9fafb] disabled:text-text'
-const btnClass = 'cursor-pointer rounded-md border border-solid px-[18px] py-2.5 text-[0.75rem] font-semibold'
+const btnClass = 'cursor-pointer rounded-md border border-solid px-4.5 py-2.5 text-[0.75rem] font-semibold'
 const outlineClass = 'border-primary bg-white text-primary hover:bg-primary hover:text-white'
 const primaryClass = 'border-primary bg-primary text-white hover:border-[#4b44c9] hover:bg-[#4b44c9]'
 const counterClass = 'h-6 w-6 cursor-pointer rounded-full border border-solid border-[#e5e7eb] bg-white text-[0.85rem] text-primary'
@@ -99,7 +99,7 @@ function selectSeats() {
 <template>
   <div class="bg-white">
     <AppHeader />
-    <div class="mx-auto grid max-w-[1200px] grid-cols-[2fr_1fr] gap-12 px-[5%] pt-8 pb-16 max-[901px]:grid-cols-1">
+    <div class="mx-auto grid max-w-300 grid-cols-[2fr_1fr] gap-12 px-[5%] pt-8 pb-16 max-[901px]:grid-cols-1">
       <div>
         <h1 class="mb-1.5 text-[1.25rem] font-semibold text-primary">Passenger information</h1>
         <p class="mb-6 text-[0.75rem] leading-normal text-muted">
@@ -219,7 +219,7 @@ function selectSeats() {
         </div>
 
         <button type="button" :class="[btnClass, isFormValid ? primaryClass : disabledClass]" :disabled="!isFormValid" @click="selectSeats">Select seats</button>
-        <img src="/img/illustrations/luggage.webp" alt="Baggage" class="mt-4 w-full max-w-[220px] self-end" />
+        <img src="/img/illustrations/luggage.webp" alt="Baggage" class="mt-4 w-full max-w-55 self-end" />
       </aside>
     </div>
     <AppFooter />

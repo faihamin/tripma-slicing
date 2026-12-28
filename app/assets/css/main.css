@@ -7,32 +7,28 @@
   --color-primary: #605DEC;
   --color-text: #1f2937;
   --color-muted: #6b7280;
-}
-
-:root {
   --color-primary-dark: #4b44c9;
   --color-promo: #5b50d6;
   --color-bg: #ffffff;
   --color-bg-soft: #f4f5fb;
+  --color-primary-hover: var(--color-primary-dark);
+  --color-primary-soft: #f0f0ff;
+  --color-subtle: #7c8db0;
+  --color-border: #e0e3ef;
+  --color-border-input: #cbd2e9;
+  --color-hero-bg: #eef0fb;
+  --color-map-bg: #eef0ff;
+  --color-map-border: #d9dcff;
+  --color-success: #1e8a6c;
+  --color-success-bg: #e7faf4;
+  --color-success-border: #9ee3cf;
+}
+
+:root {
   --radius: 8px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-
-  --color-primary-hover: var(--color-primary-dark);
-  --color-primary-soft: #f0f0ff;
-
-  --color-subtle: #7c8db0;
-  --color-border: #e0e3ef;
-  --color-border-input: #cbd2e9;
-
-  --color-hero-bg: #eef0fb;
-  --color-map-bg: #eef0ff;
-  --color-map-border: #d9dcff;
-
-  --color-success: #1e8a6c;
-  --color-success-bg: #e7faf4;
-  --color-success-border: #9ee3cf;
 
   --route-from: #4b44d6;
   --route-to: #7b5cff;

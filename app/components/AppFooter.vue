@@ -9,7 +9,7 @@ const support = ['Help Center', 'Contact us', 'Privacy policy', 'Terms of servic
 
 <template>
   <footer class="border-t border-[#e5e7eb] bg-white px-[5%] pt-12 pb-6">
-    <div class="mx-auto max-w-[1200px]">
+    <div class="mx-auto max-w-300">
       <div class="mb-10 grid grid-cols-[1.2fr_repeat(4,1fr)] gap-8 max-[901px]:grid-cols-[1fr_1fr]">
         <div>
           <h3 class="text-[1.1rem] font-extrabold text-primary">Tripma</h3>
